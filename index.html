@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4FAFF">
+<meta name="color-scheme" content="light">
+<title>마음 히어로즈</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 아침 하늘(편안함) + 살구·버터(따뜻함) — 밝고 채도 낮은 색 */
+  --page:#F5FAFF; --paper:#FFFFFF; --paper2:#F3F8FC; --ink:#454860; --ink-soft:#626780; --line:#E1EAF2;
+  --pink:#FFCDB8; --pink-d:#F0A68A; --sky:#CFEAFB; --sky-d:#8CC4E6; --butter:#FFEDB5; --butter-d:#EFCA68;
+  --mint:#CDEFDB; --mint-d:#84CAA3; --lilac:#E7E0FA; --lilac-d:#B8A8E6; --peach:#FFE0D2; --peach-d:#F2B59B;
+  --on:#454860; --stroke:#5D6386; --focus:#8CC4E6;
+  --sky-top:#DCF0FF; --sky-bot:#FFF3E7; --ground:#CDEFDB;
+  --shadow:0 14px 28px -18px rgba(70,110,160,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box} html,body{margin:0} [hidden]{display:none!important}
+body{min-height:100vh;color:var(--ink);background:var(--page);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(38vmax 30vmax at 6% 4%,color-mix(in srgb,var(--sky) 75%,transparent),transparent 70%),
+  radial-gradient(34vmax 28vmax at 98% 16%,color-mix(in srgb,var(--pink) 60%,transparent),transparent 70%),
+  radial-gradient(40vmax 30vmax at 92% 98%,color-mix(in srgb,var(--butter) 70%,transparent),transparent 70%),
+  radial-gradient(36vmax 26vmax at 2% 94%,color-mix(in srgb,var(--mint) 70%,transparent),transparent 70%)}
+h1,h2,h3,p{margin:0} button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:12px}
+.jua{font-family:'Jua',sans-serif;font-weight:400} .muted{color:var(--ink-soft)}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 112px}
+.onb{padding-bottom:40px;min-height:100vh;display:flex;flex-direction:column}
+.sticker{font-family:'Jua',sans-serif;font-weight:400;color:#fff;-webkit-text-stroke:6px var(--stroke);paint-order:stroke fill;text-shadow:0 4px 0 var(--stroke);letter-spacing:.5px}
+.card{position:relative;background:var(--paper);border-radius:26px;padding:18px 16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card::after{content:"";position:absolute;inset:7px;border:2px dashed var(--line);border-radius:20px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.sec{font-family:'Jua',sans-serif;font-weight:400;font-size:21px;margin-bottom:12px}
+.btn{--b:var(--pink);--bd:var(--pink-d);border:0;border-radius:18px;padding:12px 18px;background:var(--b);color:var(--on);font-family:'Jua',sans-serif;font-size:18px;box-shadow:0 5px 0 var(--bd),inset 0 -4px 0 rgba(0,0,0,.05),inset 0 3px 0 rgba(255,255,255,.55);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--bd)}
+.btn.big{width:100%;font-size:20px;padding:14px} .btn.sm{font-size:14px;padding:8px 12px;border-radius:13px;box-shadow:0 4px 0 var(--bd)}
+.btn.sky{--b:var(--sky);--bd:var(--sky-d)} .btn.mint{--b:var(--mint);--bd:var(--mint-d)} .btn.butter{--b:var(--butter);--bd:var(--butter-d)} .btn.lilac{--b:var(--lilac);--bd:var(--lilac-d)}
+.btn.ghost{--b:var(--paper2);--bd:var(--line);color:var(--ink)} .btn[disabled]{opacity:.45;cursor:default}
+
+/* 가입 화면 (동화책 한 페이지) */
+.brand{display:flex;align-items:center;gap:8px;font-family:'Jua',sans-serif;font-size:22px;margin:2px 4px 14px} .brand svg{width:24px;height:28px}
+.book{position:relative;flex:1;background:var(--paper);border-radius:34px;padding:26px 22px 24px;box-shadow:0 2px 0 var(--line),var(--shadow)}
+.book::after{content:"";position:absolute;inset:9px;border:2px dashed var(--line);border-radius:27px;pointer-events:none}
+.book>*{position:relative;z-index:1}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.steps i{width:12px;height:15px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:var(--paper2)}
+.steps i.done{background:var(--pink)} .steps i.now{background:var(--pink);transform:scale(1.25)}
+.title{font-family:'Jua',sans-serif;font-weight:400;font-size:30px;line-height:1.25;text-align:center}
+.lead{text-align:center;color:var(--ink-soft);margin:10px auto 0;max-width:30ch}
+.q{font-family:'Jua',sans-serif;font-weight:400;font-size:26px;line-height:1.3;margin-bottom:6px}
+.hint{color:var(--ink-soft);font-size:14px}
+.hero-egg{width:min(58vw,210px);margin:14px auto 4px;display:block}
+.nest{display:block;width:min(68vw,250px);margin:-30px auto 0}
+.field{margin-top:16px} .field label{display:block;font-size:15px;color:var(--ink-soft);margin-bottom:6px}
+.input,.text{width:100%;background:var(--page);border:2px solid var(--line);border-radius:18px;padding:12px 15px;font-size:16px;outline:none}
+.input:focus,.text:focus{border-color:var(--focus)} .text{min-height:120px;resize:vertical;line-height:1.7}
+.count{text-align:right;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.note{margin-top:12px;font-size:13.5px;color:var(--ink-soft);background:var(--paper2);border-radius:14px;padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:14.5px;color:var(--ink)}
+.chip .dot{width:20px;height:20px;border-radius:50%;flex:none} .chip[aria-pressed="true"]{background:var(--paper2);border-color:var(--pink-d)}
+.suggest{font-size:12px;color:var(--pink-d)}
+.eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.eggpick{background:var(--page);border:2px solid var(--line);border-radius:22px;padding:10px 6px 6px} .eggpick[aria-pressed="true"]{border-color:var(--pink-d);background:var(--paper2)}
+.eggpick svg{width:100%;height:auto;display:block}
+.actions{display:flex;gap:10px;margin-top:22px} .actions .btn{flex:1} .actions .btn.ghost{flex:0 0 auto}
+.link{background:none;border:0;color:var(--ink-soft);text-decoration:underline;font-size:14px;margin:14px auto 0;display:block}
+.preview{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;margin-top:16px;background:var(--page);border-radius:20px;padding:14px;text-align:left}
+.preview svg{width:90px;height:auto}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px} .tag{font-size:12px;background:var(--paper2);border-radius:999px;padding:2px 9px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.sentcard{display:flex;align-items:center;gap:12px;margin-top:20px;background:var(--page);border-radius:20px;padding:12px 16px;text-align:left;width:100%}
+.sentcard svg{width:46px;height:auto;flex:none}
+.wobble{animation:wobble 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wobble{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-6deg)}74%{transform:rotate(5deg)}82%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+.fly{animation:fly 1.4s cubic-bezier(.5,-.3,.6,1) forwards}
+@keyframes fly{30%{transform:translateY(8px) rotate(-4deg)}100%{transform:translateY(-120vh) rotate(8deg)}}
+.pop{animation:pop .5s cubic-bezier(.3,1.5,.6,1)} @keyframes pop{from{transform:scale(.6);opacity:0}}
+</style>
+<style>
+/* 쓰기 도우미: 어디서 · 언제 */
+.helper{margin-top:14px;background:var(--paper2);border-radius:20px;padding:12px}
+.helper.compact{margin:4px 0 6px;padding:10px}
+.h-row{display:flex;flex-wrap:wrap;gap:6px}
+.pchip,.wchip{display:inline-flex;align-items:center;gap:5px;border:2px solid transparent;background:var(--paper);border-radius:999px;padding:6px 11px;font-size:14px;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.helper.compact .pchip{font-size:13px;padding:4px 9px}
+.wchip{font-size:13px;padding:4px 11px}
+.pchip[aria-pressed="true"],.wchip[aria-pressed="true"]{border-color:var(--pink-d);background:var(--pink);color:var(--on)}
+.h-hint{margin-top:10px;background:var(--paper);border-radius:16px;padding:10px 12px;font-size:14.5px}
+.h-hint>b{font-family:'Jua';font-weight:400;font-size:16px}
+.h-hint ul{margin:6px 0 4px;padding-left:20px;color:var(--ink-soft)} .h-hint li{margin:2px 0}
+.h-one{color:var(--ink-soft);font-size:13.5px;margin:4px 0 0}
+.h-hint .when{margin:10px 0}
+/* 오늘의 질문 */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px} .qhead .pin{margin-left:auto;font-size:20px}
+.ava.t{background:var(--butter)}
+.qtext{font-family:'Jua';font-size:21px;line-height:1.4}
+.qex{margin-top:10px;background:var(--paper2);border-radius:14px;padding:9px 12px;font-size:14px;color:var(--ink-soft)}
+.qex b{font-family:'Jua';font-weight:400;color:var(--ink);margin-right:6px}
+.qmeta{margin-top:10px;font-size:13px;color:var(--ink-soft);text-align:right}
+.answer .text{margin-top:10px;min-height:96px}
+.flabel{font-family:'Jua';font-size:16px;margin:12px 0 0} .flabel small{font-family:'Gowun Dodum';font-size:12.5px}
+.faces.small .face svg{width:30px;height:30px}
+.answered{margin-top:12px;background:var(--mint);color:var(--on);border-radius:16px;padding:12px 14px}
+.inline{border:0;background:none;padding:0;color:var(--pink-d);text-decoration:underline;font:inherit}
+.qref{font-size:13px;color:var(--ink-soft);background:var(--paper2);display:inline-block;border-radius:10px;padding:2px 9px;margin-bottom:6px}
+.trio{font-size:20px;letter-spacing:4px} .trio span{opacity:.3;filter:grayscale(1)} .trio span.on{opacity:1;filter:none}
+.ctype{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 2px}
+.ctype button{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:6px 4px;font-family:'Jua';font-size:15px;line-height:1.25;color:var(--ink)}
+.ctype button small{display:block;font-family:'Gowun Dodum';font-size:11.5px;color:var(--ink-soft)}
+.ctype button.on{border-color:var(--pink-d);background:var(--pink);color:var(--on)} .ctype button.on small{color:var(--on)}
+.ctag{display:inline-block;font-size:11.5px;color:var(--on);border-radius:999px;padding:0 7px;margin-left:5px}
+.ctag.empathy{background:var(--sky)} .ctag.encourage{background:var(--mint)} .ctag.cheer{background:var(--peach)}
+/* 둥지: 오늘의 질문 배너, 퀘스트 단계 */
+.qbanner{display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:12px 14px;margin-bottom:6px;background:linear-gradient(135deg,var(--butter),var(--peach));color:var(--on);box-shadow:0 4px 0 var(--butter-d)}
+.qbanner:active{transform:translateY(3px);box-shadow:0 1px 0 var(--butter-d)}
+.qb-who{font-family:'Jua';font-size:14px;opacity:.8} .qb-text{display:block;font-family:'Jua';font-size:17px;line-height:1.4;margin:4px 0 6px} .qb-go{font-size:13px;text-decoration:underline}
+.qstep{display:flex;align-items:center;gap:8px;font-family:'Jua';font-weight:400;font-size:15px;color:var(--ink-soft);margin:14px 0 8px}
+.qstep span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--on);font-size:13px}
+/* 보호자 가이드 카드 */
+.guidecard{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--sky);color:var(--on);border-radius:20px;padding:12px 14px;text-align:left;width:100%}
+.guidecard .gc-ic{font-size:30px} .guidecard small{display:block;opacity:.8;line-height:1.45;margin-top:2px}
+.guidecard+.actions{width:100%;margin-top:10px}
+/* 동의 창 */
+.consent{text-align:left} .consent .m-title{text-align:center}
+.cbox{background:var(--paper2);border-radius:18px;padding:12px 12px 8px;margin-bottom:12px}
+.cbox h3{font-family:'Jua';font-weight:400;font-size:17px;margin:0 0 4px}
+.cbox.kid{background:color-mix(in srgb,var(--butter) 40%,var(--paper))}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;line-height:1.45;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--pink-d)}
+.ck b{font-weight:400;font-family:'Jua';color:var(--pink-d)}
+.cbox details{margin:0 0 6px 32px;font-size:13px} .cbox summary{cursor:pointer;color:var(--ink-soft);text-decoration:underline}
+.cbox details p{margin-top:6px;color:var(--ink-soft)}
+.cbox table{margin-top:6px}
+.grow{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 4px}
+.grow .input{padding:9px 12px;font-size:15px}
+.grow select{background:var(--page);border:2px solid var(--line);border-radius:14px;padding:9px;font-size:14px}
+.mlog{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .mlog span{display:inline-flex;flex-direction:column;align-items:center;font-size:11px;color:var(--ink-soft)} .mlog svg{width:28px;height:28px}
+.warnbox{background:var(--peach);color:var(--on);border-radius:12px;padding:8px 10px;font-size:13px;margin-top:6px}
+/* 보호자 가이드 시트 */
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(58,40,82,.45);display:flex;justify-content:center;align-items:flex-end}
+.sheet-in{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:0 18px 30px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);padding:14px 0 10px;z-index:2}
+.sheet-bar .mx{position:static}
+.guide h1{font-family:'Jua';font-weight:400;font-size:26px;line-height:1.25}
+.guide .g-head{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-bottom:10px} .guide .g-head svg{width:64px;height:auto}
+.guide section{margin-top:20px} .guide h2{font-family:'Jua';font-weight:400;font-size:19px;margin-bottom:8px}
+.guide p,.guide li{font-size:14.5px;line-height:1.65} .guide p+p{margin-top:8px}
+.guide ol,.guide ul{padding-left:20px;margin:0} .guide li+li{margin-top:4px} .guide li b{font-family:'Jua';font-weight:400}
+.guide .help{display:grid;gap:8px} .guide .help div{background:var(--paper2);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
+.guide .help b{font-family:'Jua';font-weight:400;font-size:16px;display:block}
+.g-note{color:var(--ink-soft);font-size:13.5px;margin-bottom:8px}
+.guide table{font-size:13px} .guide td,.guide th{vertical-align:top;line-height:1.5}
+@media print{
+  :root{--page:#fff;--paper:#fff;--paper2:#F3F8FC;--ink:#454860;--ink-soft:#5A5F76;--line:#D5E0EA;color-scheme:light}
+  .pguide{font-family:'Gowun Dodum',sans-serif;color:#454860;padding:0 4mm}
+  .pguide section,.pguide tr{break-inside:avoid}
+}
+</style>
+<style>
+/* 상단 바 + 무대 (게임 느낌) */
+.top{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:22px;padding:8px 10px;margin-bottom:16px;box-shadow:var(--shadow)}
+.top .mini{width:48px;height:52px;flex:none;background:var(--paper2);border-radius:16px;padding:3px} .top .mini svg{width:100%;height:100%}
+.top .mid{flex:1;min-width:0} .top .nm{font-family:'Jua';font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb{position:relative;height:20px;background:var(--paper2);border-radius:999px;overflow:hidden;margin-top:3px;box-shadow:inset 0 2px 0 rgba(0,0,0,.05)}
+.lb>span{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#FFCADA,#FF9DB8);box-shadow:inset 0 -4px 0 rgba(232,144,170,.45);border-radius:999px;transition:width .5s}
+.lb>b{position:relative;display:block;text-align:center;font-family:'Jua';font-weight:400;font-size:12px;line-height:20px;color:#fff;-webkit-text-stroke:3px var(--stroke);paint-order:stroke fill}
+.daypill{flex:none;text-align:center;background:var(--butter);color:var(--on);border-radius:14px;padding:4px 8px;font-family:'Jua';font-size:12px;line-height:1.25;box-shadow:0 3px 0 var(--butter-d)}
+.gear{flex:none;width:40px;height:40px;border:0;border-radius:13px;background:var(--paper2);box-shadow:0 3px 0 var(--line);font-size:18px}
+.arena{position:relative;border-radius:32px;padding:16px 14px 18px;margin-bottom:18px;text-align:center;overflow:hidden;box-shadow:var(--shadow);
+  background:radial-gradient(90% 60% at 50% 36%,color-mix(in srgb,var(--butter) 55%,transparent),transparent 70%),linear-gradient(180deg,var(--sky-top),var(--sky-bot))}
+.arena::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 18px,transparent 18px 36px)}
+.arena::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-78px;height:170px;background:var(--ground);border-radius:50%;box-shadow:inset 0 10px 0 rgba(255,255,255,.35)}
+.arena>*{position:relative;z-index:1}
+.bubble{position:relative;display:inline-block;max-width:92%;background:#fff;color:#4A3A5E;border-radius:18px;padding:8px 16px;font-family:'Gaegu';font-weight:700;font-size:19px;line-height:1.35;box-shadow:0 4px 0 rgba(110,90,138,.18)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.hero{display:block;width:200px;height:250px;margin:6px auto 0;border:0;background:none;padding:0;animation:bob 2.6s ease-in-out infinite} .hero svg{width:100%;height:100%}
+.hero.poke{animation:poke .45s ease}
+@keyframes bob{50%{transform:translateY(-7px)}} @keyframes poke{30%{transform:scale(1.1,.92)}60%{transform:scale(.95,1.06)}}
+.stage-name{font-size:27px;margin-top:-6px}
+.arena .lb{height:26px;margin:10px 10px 6px;background:rgba(255,255,255,.75)} .arena .lb>b{font-size:14px;line-height:26px}
+.arena .hint{font-family:'Jua';font-size:15px;color:#fff;-webkit-text-stroke:4px var(--stroke);paint-order:stroke fill}
+.pips{display:flex;justify-content:center;gap:7px;margin-top:8px}
+.pips i{width:14px;height:18px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:rgba(255,255,255,.75)} .pips i.on{background:var(--pink);box-shadow:0 2px 0 var(--pink-d)}
+/* 퀘스트, 성장 지도 */
+.quest{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;color:var(--ink);background:var(--paper2);border:0;border-radius:20px;padding:8px 10px;margin-bottom:10px;box-shadow:0 4px 0 var(--line)}
+.quest:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.quest .ic{width:46px;height:46px;display:grid;place-items:center;font-size:23px;border-radius:15px;background:var(--butter);box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)}
+.quest .t{font-family:'Jua';font-size:16px} .quest .d{font-size:13px;color:var(--ink-soft)}
+.quest.done{opacity:.6} .quest.done .ic{background:var(--mint)} .quest.best .ic{background:var(--peach)}
+.love{font-family:'Jua';font-size:13px;background:var(--pink);color:var(--on);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .road>div{text-align:center;font-size:12px;line-height:1.3}
+.road .th{position:relative;background:var(--paper2);border-radius:18px;padding:4px;margin-bottom:5px;aspect-ratio:4/5} .road .th svg{width:100%;height:100%}
+.road .lock svg{filter:brightness(0);opacity:.12}
+.road .lock .th::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-family:'Jua';font-size:26px;color:var(--ink-soft)}
+.road .now .th{background:var(--butter);box-shadow:0 4px 0 var(--butter-d)} .road small{color:var(--ink-soft)}
+.myegg{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center} .myegg svg{width:66px;height:auto}
+.giftrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--line)} .giftrow:last-child{border-bottom:0} .giftrow .e{font-size:28px}
+/* 알에게 (대화) */
+.storycard{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center} .storycard svg{width:78px;height:auto}
+.storycard h2{font-family:'Jua';font-weight:400;font-size:20px} .storycard p{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.thread{display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto;padding:2px}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:90%} .msg.me{align-self:flex-end}
+.msg .av{width:34px;height:42px;flex:none} .msg .av svg{width:100%;height:100%}
+.bub{padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.5}
+.me .bub{background:var(--pink);color:var(--on);border-bottom-right-radius:6px}
+.chick .bub{background:var(--paper2);font-family:'Gaegu';font-weight:700;font-size:18px;line-height:1.35;border-bottom-left-radius:6px}
+.bub small{display:block;font-family:'Gowun Dodum';font-weight:400;font-size:11px;opacity:.75}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper2);border-radius:999px;padding:5px;margin-bottom:6px}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 6px;font-family:'Jua';font-size:15px;color:var(--ink-soft)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.compose{display:flex;gap:8px;align-items:flex-end;margin-top:12px} .compose .text{min-height:70px;flex:1}
+/* 비밀 일기 */
+.notebook{background:var(--paper) repeating-linear-gradient(transparent 0 46px,color-mix(in srgb,var(--line) 70%,transparent) 46px 48px);background-position:0 70px}
+.nb-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.nb-head .lock{font-size:24px;width:46px;height:46px;display:grid;place-items:center;background:var(--pink);border-radius:15px;box-shadow:0 4px 0 var(--pink-d)}
+.nb-head h2{font-family:'Jua';font-weight:400;font-size:23px}
+.qrow{display:flex;gap:8px;align-items:flex-start;font-family:'Jua';font-size:17px;margin:14px 0 6px}
+.qn{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--butter);color:var(--on);font-size:14px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 18px}
+.face{background:var(--paper2);border:0;border-radius:16px;padding:6px 2px;font-size:12px;line-height:1.2;box-shadow:0 4px 0 var(--line);color:var(--ink)}
+.face svg{width:38px;height:38px;display:block;margin:0 auto 3px}
+.face.on{background:var(--butter);color:var(--on);transform:translateY(-4px);box-shadow:0 7px 0 var(--butter-d)}
+.entry p{font-size:16px;margin:4px 0 10px;padding-left:34px}
+.past{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:2px dashed var(--line)} .past:last-child{border-bottom:0}
+.past svg{width:32px;height:32px;flex:none} .past p{font-size:14px;line-height:1.5}
+/* 커뮤니티, 베스트 */
+.meters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .meter{flex:1;min-width:140px;background:var(--paper2);border-radius:16px;padding:8px 12px;font-size:14px}
+.hearts{font-size:17px;letter-spacing:2px}
+.filters{display:flex;gap:8px;margin-bottom:14px}
+.filters button{flex:1;border:0;background:var(--paper);color:var(--ink);border-radius:999px;padding:9px;font-family:'Jua';box-shadow:0 4px 0 var(--line)}
+.filters button.on{background:var(--butter);color:var(--on);box-shadow:0 4px 0 var(--butter-d)}
+.post header{display:flex;align-items:center;gap:8px;margin-bottom:10px} .post.mine::after{border-color:var(--pink)}
+.ava{width:36px;height:36px;flex:none;display:grid;place-items:center;font-size:20px;border-radius:13px} .ava.sm{width:28px;height:28px;font-size:15px;border-radius:10px}
+.post .when{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+.giftbadge{font-size:12px;background:var(--pink);color:var(--on);border-radius:999px;padding:1px 7px}
+.post .ln{font-size:16px;line-height:1.6}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.act{border:0;background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.act:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)} .act.on{background:var(--butter);color:var(--on)} .act.gift{background:var(--pink);color:var(--on)}
+.act.ghost{background:none;box-shadow:none;margin-left:auto;color:var(--ink-soft);text-decoration:underline} .act.sm{padding:3px 9px;font-size:13px}
+.comments{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.cm{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px} .cm>div{flex:1;background:var(--paper2);border-radius:4px 16px 16px 16px;padding:6px 10px;font-size:15px}
+.cm b{font-weight:400;font-size:12px;color:var(--ink-soft)}
+.cin{display:flex;gap:8px;margin-top:8px}
+.cin input{flex:1;min-width:0;background:var(--page);border:2px solid var(--line);border-radius:14px;padding:8px 11px;font-size:15px;outline:none}
+.empty{text-align:center;padding:20px 8px} .empty p{margin-bottom:14px}
+.best-hero{text-align:center;background:linear-gradient(180deg,var(--peach),var(--butter));color:var(--on)} .best-hero h2{font-size:28px;margin-bottom:6px}
+.rank{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)} .rank:last-child{border-bottom:0}
+.medal{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-family:'Jua';font-size:15px;color:var(--on)}
+.rank p{font-size:15px;line-height:1.45} .rank small{color:var(--ink-soft)}
+.me-tag{font-size:11px;background:var(--mint);color:var(--on);border-radius:999px;padding:0 6px;margin-left:4px}
+/* 탭, 모달, 토스트 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-top:2px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{border:0;background:none;border-radius:18px;color:var(--ink-soft);padding:5px 2px;font-family:'Jua';font-size:12px;line-height:1.2;transition:transform .15s}
+.tab .ti{display:block;font-size:21px;margin-bottom:1px}
+.tab.on{background:var(--pink);color:var(--on);transform:translateY(-6px);box-shadow:0 4px 0 var(--pink-d)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(58,40,82,.45);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal.hidden{display:none}
+.mbox{position:relative;width:100%;max-width:420px;max-height:88vh;overflow:auto;background:var(--paper);border-radius:28px;padding:22px 18px 20px;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.3,1.5,.6,1)}
+.mx{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:12px;background:var(--paper2);color:var(--ink);z-index:2}
+.m-art{width:130px;margin:0 auto 6px} .m-art.big{width:190px} .m-art svg{width:100%;height:auto;display:block}
+.m-title{font-family:'Jua';font-weight:400;font-size:22px;line-height:1.35;margin-bottom:8px}
+.m-sub{font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px} .mbox .btn+.btn{margin-top:10px}
+.pv{text-align:left;background:var(--paper2);border-radius:16px;padding:10px 12px;margin-bottom:14px;font-size:14px} .pv p{margin-top:4px;line-height:1.5}
+.acc{display:grid;gap:8px;text-align:left;margin:10px 0 16px}
+.acc>div{display:flex;gap:10px;align-items:center;background:var(--paper2);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35}
+.acc .e{font-size:22px} .acc .off{opacity:.45} .acc b{font-family:'Jua';font-weight:400}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px} .duo svg{width:100%;height:auto}
+.admin{text-align:left} .admin h3{font-family:'Jua';font-weight:400;font-size:17px;margin:18px 0 8px}
+.admin select{width:100%;background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:9px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1.5px solid var(--line);padding:6px;text-align:left;font-weight:400} th{background:var(--butter);color:var(--on)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toasts{position:fixed;top:14px;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:var(--butter);color:var(--on);border-radius:999px;padding:8px 16px;font-family:'Jua';font-size:15px;box-shadow:0 4px 0 var(--butter-d);animation:tin 2.2s ease forwards}
+.toast.warn{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+@keyframes tin{0%{transform:translateY(-20px) scale(.8);opacity:0}12%{transform:none;opacity:1}80%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+#print{display:none}
+.pcard{max-width:520px;margin:0 auto;padding:28px;border:3px dashed #E0C9D8;border-radius:28px;text-align:center;color:#4A3A5E;background:#FFFCF8}
+.pcard svg{width:260px;height:auto} .pcard h1{font-family:'Jua';font-weight:400;font-size:30px;margin:6px 0}
+@media print{body::before{display:none} body>*:not(#print){display:none!important} #print{display:block!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ===== v4: 밝은 아침 하늘 팔레트 (01 뒤에 들어가 덮어써요) ===== */
+body{background:linear-gradient(180deg,#EAF6FF 0%,#F7FBFF 46%,#FFF6EE 100%) fixed}
+body{padding-top:env(safe-area-inset-top)}   /* 휴대폰 위쪽 상태 표시줄 아래로 */
+.modal,.sheet{background:rgba(69,90,120,.28)}
+.mbox{box-shadow:0 24px 48px -24px rgba(60,90,130,.45)}
+.lb>span{background:linear-gradient(180deg,#FFDCCB,#F6AC90);box-shadow:inset 0 -4px 0 rgba(240,166,138,.45)}
+.bubble{color:var(--ink);box-shadow:0 4px 0 rgba(93,99,134,.14)}
+.pcard{border-color:#CFE3F2;color:#454860;background:#FFFFFF}
+.tab.on{background:var(--sky);box-shadow:0 4px 0 var(--sky-d)}
+.inline{color:#A65D45} .ck b,.suggest{color:#A65D45}
+/* 로그인 */
+.codein{text-align:center;font-family:'Jua',sans-serif;font-size:24px;letter-spacing:2px}
+/* 친구들에게 보이는 알 얼굴 */
+.eava{width:34px;height:40px;flex:none;display:inline-grid;place-items:center;background:var(--paper2);border-radius:13px;padding:2px;vertical-align:middle}
+.eava svg{width:100%;height:100%;display:block}
+.eava.sm{width:24px;height:28px;border-radius:9px;padding:1px}
+.eggcell{display:inline-flex;align-items:center;gap:6px}
+.pv .eggcell{font-family:'Jua';font-size:14px;margin-bottom:2px}
+
+/* ===== 관리자 ===== */
+.adm{max-width:1080px;margin:0 auto;padding:14px 16px 60px}
+.ahead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ahead .brand{margin:0;flex:1;min-width:200px}
+.atag{font-family:'Gowun Dodum',sans-serif;font-size:12px;background:var(--lilac);color:var(--on);border-radius:999px;padding:2px 9px;margin-left:6px}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px}
+.atabs button{flex:none;border:0;background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 15px;font-family:'Jua';font-size:15px;box-shadow:0 4px 0 var(--line)}
+.atabs button.on{background:var(--sky);box-shadow:0 4px 0 var(--sky-d)}
+.acard{background:var(--paper);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.acard.warn{background:#FFF6EE;border:2px solid var(--peach-d)}
+.acard .text{min-height:84px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats>div{background:var(--paper2);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink-soft)}
+.stats b{display:block;font-family:'Jua';font-weight:400;font-size:28px;color:var(--ink);line-height:1.2} .stats small{font-size:14px;color:var(--ink-soft)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.atable{min-width:680px;font-size:14px} .atable td,.atable th{vertical-align:middle;padding:8px} .atable th{background:var(--sky)}
+.atable tr.click{cursor:pointer} .atable tr.click:hover td{background:var(--paper2)}
+.atable .mlog svg{width:22px;height:22px}
+.arow{display:block;width:100%;text-align:left;border:0;background:var(--paper);border-radius:14px;padding:10px 12px;margin-bottom:6px;box-shadow:0 3px 0 var(--line);color:var(--ink);font-size:15px}
+.asel{width:100%;background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:10px;margin:6px 0 4px;font-size:15px}
+.kidhead{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center} .kidart svg{width:120px;height:auto;display:block}
+.story{background:var(--paper2);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.7}
+.aline{padding:10px 0;border-bottom:2px dashed var(--line);font-size:15px;line-height:1.55} .aline:last-child{border-bottom:0}
+.apost{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.apost header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.apost>p{font-size:15px;line-height:1.6}
+.realname{font-size:12px;background:var(--butter);color:var(--on);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.acmt{display:flex;gap:8px;align-items:flex-start;margin-top:8px;background:var(--paper2);border-radius:12px;padding:8px 10px;font-size:14px}
+.acmt>div{flex:1} .acmt .btn{flex:none}
+.dim{opacity:.5}
+.flag{font-size:12px;background:var(--peach);color:var(--on);border-radius:999px;padding:1px 8px}
+code.code{font-family:'Jua',sans-serif;font-size:16px;letter-spacing:1px;background:var(--paper2);border-radius:8px;padding:2px 8px}
+.nowrap{white-space:nowrap}
+/* 누구의 알? */
+.reveal{text-align:center;padding:24px 16px;background:linear-gradient(180deg,#E3F3FF,#FFF4EA)}
+.rv-count{font-family:'Jua';color:var(--ink-soft)}
+.rv-art{width:min(56vw,230px);margin:6px auto} .rv-art svg{width:100%;height:auto;display:block}
+.rv-name{font-family:'Jua';font-weight:400;font-size:34px}
+.rv-stage{color:var(--ink-soft);font-size:14px;margin-top:2px}
+.rv-q{font-family:'Jua';font-size:26px;margin:16px 0 12px;line-height:1.35}
+.rv-who{font-family:'Jua';font-size:40px;color:var(--on);background:var(--butter);display:inline-block;border-radius:20px;padding:4px 26px;margin-bottom:14px;box-shadow:0 5px 0 var(--butter-d);animation:pop .5s cubic-bezier(.3,1.5,.6,1)}
+.rv-nav{display:grid;grid-template-columns:58px 1fr 58px;gap:10px;max-width:420px;margin:0 auto}
+.rv-note{margin-top:12px;font-size:15px;color:var(--ink-soft)}
+.bigview{max-width:900px;margin:0 auto}
+.bigview .reveal{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.bigview .rv-art{width:min(70vw,340px)} .bigview .rv-name{font-size:48px} .bigview .rv-q{font-size:34px} .bigview .rv-nav{width:100%}
+.eggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.eggtile{border:2px solid var(--line);background:var(--paper2);border-radius:18px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.eggtile.on{border-color:var(--sky-d);background:#EAF6FF}
+.eggtile svg{width:70px;height:84px} .eggtile b{font-family:'Jua';font-weight:400;font-size:15px} .eggtile small{font-size:12px;color:var(--ink-soft)}
+/* 코드 쪽지 인쇄 */
+.pcodes{display:grid;grid-template-columns:1fr 1fr;font-family:'Gowun Dodum',sans-serif}
+.pslip{border:1.5px dashed #9FB3C8;padding:16px 12px;text-align:center;display:flex;flex-direction:column;gap:4px;break-inside:avoid;color:#454860}
+.pslip .pc{font-family:'Jua',sans-serif;font-size:30px;letter-spacing:2px}
+.pslip small{font-size:11px}
+@media (max-width:560px){ .kidhead{grid-template-columns:84px 1fr} .kidart svg{width:84px} .rv-name{font-size:28px} .rv-q{font-size:22px} }
+/* 초대코드 관리 */
+.ahead2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cell-in{width:100%;min-width:110px;background:var(--page);border:2px solid var(--line);border-radius:10px;padding:6px 9px;font-size:14px;outline:none}
+.cell-in:focus{border-color:var(--focus)}
+.bigcode{font-family:'Jua',sans-serif;font-size:34px;letter-spacing:2px;text-align:center;background:var(--butter);border-radius:18px;padding:10px 8px;margin:6px 0 12px;box-shadow:0 5px 0 var(--butter-d)}
+/* 한글은 낱말 단위로 줄을 바꿔요 (글자 하나만 다음 줄로 떨어지지 않게) */
+body{word-break:keep-all;overflow-wrap:break-word}
+.note b,.pc,.bigcode{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="onb" class="wrap onb">
+  <div class="brand"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M100 12C150 12 182 92 182 146C182 200 146 230 100 230C54 230 18 200 18 146C18 92 50 12 100 12Z" fill="#FFC8D8"/><ellipse cx="72" cy="70" rx="16" ry="26" fill="#fff" opacity=".7" transform="rotate(20 72 70)"/></svg>마음 히어로즈</div>
+  <main class="book" id="book" aria-live="polite"></main>
+</div>
+<div id="app" class="wrap" hidden>
+  <div id="top"></div>
+  <main id="view"></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="메뉴" hidden>
+  <div class="tabs-in">
+    <button class="tab" data-t="home" onclick="go('home')"><span class="ti">🐣</span>둥지</button>
+    <button class="tab" data-t="talk" onclick="go('talk')"><span class="ti">💌</span>알에게</button>
+    <button class="tab" data-t="diary" onclick="go('diary')"><span class="ti">🔒</span>비밀 일기</button>
+    <button class="tab" data-t="community" onclick="go('community')"><span class="ti">💬</span>커뮤니티</button>
+    <button class="tab" data-t="best" onclick="go('best')"><span class="ti">🏆</span>베스트</button>
+  </div>
+</nav>
+<div id="modal" class="modal hidden"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="print"></div>
+<script>
+'use strict';
+
+/* ===== 운영용 설정 (자동 생성) — 코드는 해시와 암호문으로만 들어 있어요 ===== */
+const DEMO = false;
+const KEY = 'maeum-heroes-live';
+const DEFAULT_DAYS = 28;   // 4회기 = 4주
+const CODE_SALT = 'mh-e06093881f3ee2e6';
+const DEMO_ADMIN = '', DEMO_CODE = '';
+const SEED = {"admins": [{"id": "a1", "label": "운영진 1", "hash": "392b40576219cb753d363eb2d092bcc9d3adfd4fd1f85839553fc289c3687941", "wrap": "068862a75dc67c88725cd84fbb4a1c53c0149edb9a66e78ca52008e586b20807", "enc": "33e2bb80f28cbb6eec3d1a61"}, {"id": "a2", "label": "운영진 2", "hash": "7cb64f23fe7630f7af9546c885a849971a724a0455112cf84d299a33401655b2", "wrap": "3da9658b333a68f8f822c48089ef10a4aa5822ba182789e7d7a11f735da9aae3", "enc": "40e718f3826359f19fb4f870"}, {"id": "a3", "label": "운영진 3", "hash": "635011b513209e16e8ccaaeede160f833027f9724f9df9a6dcd4c1d00c5df2d7", "wrap": "a508cdae571838306fce18123c92c367dfa0c02e7ed707a94aef0bc3ad55dfaf", "enc": "5c04cf0388be1e0a0763c9c2"}, {"id": "a4", "label": "운영진 4", "hash": "5a855706676d64c87e5c90fc858c519d175660eaf3724bcb586b0b19f1bac7f6", "wrap": "e56a90f2092d4e1cc5a5faa096d9e49035671af8fd167e99579e70305ef4e5db", "enc": "ed19d237a1d74c209760386f"}, {"id": "a5", "label": "운영진 5", "hash": "c13eb154035a57012f4bbb13c4aa763070825fd32135194cb1a7b7d3155b0e27", "wrap": "adbdd98855e8bc91aaa40330c6f0eb6c8f12e41d87fd6bc27cf2295ea410137b", "enc": "b64e06ad9f8a404c271905cc"}], "kids": [{"id": "k01", "slot": "아동 01", "hash": "1e9d11343821f032e0ab9a06eb7d5e0dd936ed06dbcf2dc3b1596bf83fe20046", "enc": "4040aaf0c8dcdaaa5a1f818f9963"}, {"id": "k02", "slot": "아동 02", "hash": "7b914d525d7618dd65f2b1cf6dc8d94ea94f0c369d2e20b3e06a879c39d10f8a", "enc": "e5578ef9e9c4ed20459b2f"}, {"id": "k03", "slot": "아동 03", "hash": "c6790251fc70fdaef6ba46e770b3f48b0edc9fd1d3d07ed0e173420df67c840e", "enc": "7b2d2a869b0cda3367e8d8"}, {"id": "k04", "slot": "아동 04", "hash": "27705c05b553eb01921a05f0ceb9cbd780769a68f6c0266439455adbe33e3104", "enc": "0d840ef53b98fb2389d840"}, {"id": "k05", "slot": "아동 05", "hash": "82188b356b29823c4202f968290640cdd4ce8ecec0e0bc42a582c49e548a750e", "enc": "89ef917f20d6c9df954a0d"}, {"id": "k06", "slot": "아동 06", "hash": "d1cc15e6f70809c6cf87a3956ccfab955bc54429aeb0332c3720b815c60ff5e2", "enc": "333bd02b39369a57d5d277"}, {"id": "k07", "slot": "아동 07", "hash": "8c30ea5a32aae24fe2003a6b0d47b4cb6f48036cbbc23c64b14732fb01bf1aff", "enc": "052f4557aa186a11d87344"}, {"id": "k08", "slot": "아동 08", "hash": "6ee680b51e48daa90c1d21ede7a913d0f19e759f31f40d91329cdd43e8ad06ab", "enc": "d90b443f716f626c4869fc"}, {"id": "k09", "slot": "아동 09", "hash": "c0e8eb134e81a21185e186d2a8175c3fe46897c7152da0548958f74c50fef06a", "enc": "5cc3f1a8d44585f156303f"}, {"id": "k10", "slot": "아동 10", "hash": "f6bfb17faba07fbbe8ab73905d5cca49756bc1648f8c5c832c09c781fe2a76c3", "enc": "32e4a724d9c84caecb64f8"}]};
+
+/* ===== 게임 설정 ===== */
+// 호감도: 요청한 순서(댓글 > 공감 > 오늘의 질문 답 > 마음 체크 > 일기)를 유지하고, 알에게 말 걸기를 댓글만큼 둔다
+// 하루 과제는 두 가지: 알에게 말 걸기, 마음 댓글 남기기. 많이 할수록 호감도가 쌓여요 (하루 처음 3번은 ♥30, 그다음부터 ♥10씩 끝없이)
+// 공감(💛)은 숨은 보너스: 하루 3번까지 ♥10
+const LOVE = { talk:30, comment:30, more:10, like:10, weekly:150 };
+const LIMIT = { talk:3, comment:3, like:3 };
+const STAGE_NAMES = ['망설이는 알', '빼꼼 눈뜬 알', '아기 동물', '다 자란 동물'];   // 2·3단계는 태어난 동물 이름으로 바뀌어요 (stageName)
+const PACE = 170;  // 꾸준히 참여한 아이가 하루에 모으는 호감도
+function stageMins(days){ const t = PACE * days, r = x => Math.round(t * x / 50) * 50; return [0, r(.1), r(.43), r(.92)]; }
+
+/* ===== 알 재료: 마음(색), 관련된 일(가운데 무늬), 띠 무늬 ===== */
+const MOODS = [
+  { id:'sad',     label:'속상해요',   base:'#BFE1F5', light:'#F3FAFF', dark:'#8CBEE0', band:'#86B6DC', emb:'#FFFFFF' },
+  { id:'angry',   label:'화가 나요',  base:'#FFCDB6', light:'#FFF4EE', dark:'#F0A07E', band:'#F39A84', emb:'#FFF1D2' },
+  { id:'shy',     label:'창피해요',   base:'#FFC8D8', light:'#FFF2F6', dark:'#F29CB6', band:'#FFFFFF', emb:'#F07EA3' },
+  { id:'scared',  label:'무서워요',   base:'#D9CBF4', light:'#F7F2FF', dark:'#B19DE2', band:'#A08AD8', emb:'#FFF5C4' },
+  { id:'lonely',  label:'외로워요',   base:'#C6EDD9', light:'#F2FFF8', dark:'#90D0B1', band:'#74C29E', emb:'#FFFFFF' },
+  { id:'letdown', label:'실망했어요', base:'#FFE7A2', light:'#FFFBEA', dark:'#F3CB5E', band:'#F4B04E', emb:'#FFFFFF' },
+];
+const TOPICS = [
+  { id:'study',  label:'공부·시험',   emblem:'sparkle', words:['시험','받아쓰기','수학','점수','공부','숙제','단원평가','문제','학원'] },
+  { id:'sport',  label:'운동·체육',   emblem:'star',    words:['줄넘기','축구','달리기','피구','수영','태권도','운동','체육','경기','시합'] },
+  { id:'friend', label:'친구',        emblem:'wings',   words:['친구','짝','단짝','놀','싸웠','말다툼'] },
+  { id:'family', label:'가족',        emblem:'heart',   words:['엄마','아빠','동생','형','언니','누나','오빠','할머니','할아버지','가족'] },
+  { id:'stage',  label:'발표·무대',   emblem:'crown',   words:['발표','무대','노래','공연','리코더','악기','피아노','대회'] },
+  { id:'make',   label:'그림·만들기', emblem:'sakura',  words:['그림','만들','미술','종이접기','블록','레고'] },
+  { id:'game',   label:'게임·놀이',   emblem:'clover',  words:['게임','놀이','보드게임','카드'] },
+  { id:'etc',    label:'그 밖의 일',  emblem:'sun',     words:[] },
+];
+const BANDS = ['lace', 'zigzag', 'plaid', 'dots', 'plain'];
+
+/* ===== 알 속 친구의 말 ({s}는 태어난 동물의 소리로 바뀌어요) ===== */
+const CHICK_IDLE = [
+  ['톡톡… 누가 와 줬구나.', '따뜻한 말을 들으면 용기가 날 것 같아.', '밖은… 무섭지 않을까?'],
+  ['빼꼼! 바깥이 조금 궁금해졌어.', '아직은 눈만 살짝 내밀어 볼게…', '네 이야기 또 들려줄래?'],
+  ['{s}! 알 밖은 생각보다 따뜻해.', '네 덕분에 다시 해 볼 용기가 생겼어.', '오늘은 어떤 하루였어?'],
+  ['{s}! 이제 내가 응원할 차례야!', '넘어져도 다시 일어나면 돼.', '함께해 줘서 정말 고마워!'],
+];
+const CHICK_REPLY = [
+  ['(알이 살짝 흔들렸어요) …정말 그렇게 생각해?', '톡! 네 말이 껍질까지 따뜻하게 했어.', '조금… 아주 조금 용기가 났어.'],
+  ['빼꼼… 고마워. 한 뼘 더 나와 볼게.', '네 말 들으니까 나만 그런 게 아니구나.', '두근두근! 그 말 또 들려줘.'],
+  ['{s}! 힘이 불끈 나!', '나도 너처럼 다시 해 볼래.', '네 말은 꼭 햇살 같아.'],
+  ['{s}! 그 말, 오래오래 기억할게.', '이제 나도 친구에게 그렇게 말해 줄래.', '넌 정말 멋진 응원 히어로야!'],
+];
+const CHICK_STORY_REPLY = ['그 뒤로 그렇게 해 봤구나! 나도 따라 해 보고 싶어.', '네 하루 이야기 들려줘서 고마워. 같이 있는 것 같았어.',
+  '그때 어떻게 다시 힘을 냈어? 나도 배우고 싶어.', '네 이야기 덕분에 바깥세상이 조금 궁금해졌어.'];
+const TALK_TIPS = ['실수해도 괜찮아', '넌 혼자가 아니야', '천천히 해도 돼'];
+const STORY_PROMPTS = [
+  { chip:'그 뒤로 해 본 것', ph:'예: 그 뒤로 쉬는 시간마다 줄넘기를 열 번씩 연습했어.' },
+  { chip:'오늘 내 하루', ph:'예: 오늘은 쉬는 시간에 친구랑 공기놀이를 했어. 다섯 번 만에 성공했어!' },
+  { chip:'속상할 때 나는', ph:'예: 속상할 땐 좋아하는 노래를 들으면서 숨을 크게 쉬어.' },
+];
+
+/* ===== 비밀 일기, 커뮤니티 ===== */
+const FACES = [{ v:1, l:'괜찮아' }, { v:2, l:'조금' }, { v:3, l:'속상해' }, { v:4, l:'많이' }, { v:5, l:'엄청' }];
+const BAD = ['바보','멍청','죽어','꺼져','찐따','병신','시발','씨발','ㅅㅂ','ㅂㅅ','못생','닥쳐','한심'];
+
+/* ===== 도우미 ===== */
+const $ = s => document.querySelector(s);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let _seq = 1; const nid = () => 'x' + Date.now().toString(36) + (_seq++);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const moodOf = id => MOODS.find(m => m.id === id) || MOODS[0];
+const topicOf = id => TOPICS.find(t => t.id === id) || TOPICS[TOPICS.length - 1];
+const hasBad = t => BAD.some(b => t.includes(b));
+function shade(hex, amt){
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+  r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function lum(hex){ const n = parseInt(hex.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; }
+
+/* ===== 운영 정보 (가이드·동의 창에 쓰여요. 실제 운영에 맞게 고쳐 주세요) ===== */
+const ORG = {
+  team:'가천대학교 사회복지학과 「마음히어로즈 작전!」 팀',
+  place:'논현다함께키움센터',
+  schedule:'매주 수·목요일 오후 5시 30분부터 35분씩 (한 회기를 이틀에 나누어 진행)',
+  contact:'[운영진 연락처]',
+  keep:'프로그램이 끝나고 결과 보고서를 쓴 뒤 1개월 안에',
+};
+
+/* ===== 쓰기 도우미: 어디서 있었던 일인지부터 떠올리기 ===== */
+const PLACES = [
+  { id:'class',   icon:'🏫', label:'교실',        start:'교실에서 ',      topic:'study',  hints:['발표하다가 말이 막혔던 일', '받아쓰기나 시험 점수 때문에 속상했던 일', '모둠 활동이 마음대로 안 됐던 일'] },
+  { id:'break',   icon:'🔔', label:'쉬는 시간',   start:'쉬는 시간에 ',   topic:'friend', hints:['같이 놀고 싶었는데 끼지 못했던 일', '친구 말에 서운했던 일', '놀이 규칙 때문에 다툰 일'] },
+  { id:'field',   icon:'⚽', label:'운동장·체육', start:'체육 시간에 ',   topic:'sport',  hints:['경기에서 지거나 실수했던 일', '줄넘기나 달리기가 생각만큼 안 된 일', '팀을 나눌 때 서운했던 일'] },
+  { id:'lunch',   icon:'🍱', label:'급식·간식',   start:'급식 시간에 ',   topic:'friend', hints:['같이 앉고 싶은 친구 옆에 못 앉은 일', '음식을 쏟거나 실수해서 창피했던 일', '줄 서다가 억울했던 일'] },
+  { id:'academy', icon:'📚', label:'학원·숙제',   start:'학원에서 ',      topic:'study',  hints:['숙제를 다 못 해서 걱정했던 일', '시험이나 레벨 테스트가 잘 안 된 일', '친구들보다 늦게 끝나서 속상했던 일'] },
+  { id:'home',    icon:'🏠', label:'집',          start:'집에서 ',        topic:'family', hints:['혼나서 억울했던 일', '형제자매와 다퉈서 속상했던 일', '하고 싶은 걸 못 하게 돼서 실망한 일'] },
+  { id:'game',    icon:'🎮', label:'게임·놀이',   start:'게임하다가 ',    topic:'game',   hints:['계속 져서 화가 났던 일', '친구와 규칙 때문에 다툰 일', '열심히 했는데 기록이 안 나온 일'] },
+  { id:'stage',   icon:'🎤', label:'발표·대회',   start:'발표할 때 ',     topic:'stage',  hints:['떨려서 준비한 걸 다 못 한 일', '대회나 시험에서 떨어진 일', '친구들이 웃어서 창피했던 일'] },
+  { id:'make',    icon:'🎨', label:'그림·만들기', start:'만들기 하다가 ', topic:'make',   hints:['그림이 번지거나 망가진 일', '생각한 대로 안 만들어진 일', '친구 작품과 비교돼서 속상했던 일'] },
+  { id:'road',    icon:'🚌', label:'오가는 길',   start:'오는 길에 ',     topic:'etc',    hints:['버스나 차를 놓쳐서 늦은 일', '물건을 잃어버린 일', '넘어져서 창피했던 일'] },
+];
+const WHENS = [{ id:'today', label:'오늘', w:'오늘 ' }, { id:'yday', label:'어제', w:'어제 ' }, { id:'week', label:'이번 주', w:'이번 주에 ' }, { id:'lately', label:'요즘', w:'요즘 ' }];
+
+/* ===== 선생님이 올리는 오늘의 질문 (관리자 도구에서 고르거나 직접 쓰기) ===== */
+const QBANK = [
+  { place:'break', text:'오늘 쉬는 시간에 마음대로 되지 않았던 일이 있었나요? 어디서, 무슨 일이 있었는지 들려주세요.', short:'오늘 쉬는 시간에 마음대로 안 된 일이 있었어?',
+    ex:'선생님은 오늘 쉬는 시간에 커피를 쏟아서 서류가 다 젖었어요. 속상했지만 닦고 다시 뽑았어요.' },
+  { place:'class', text:'수업 시간에 발표하거나 문제를 풀다가 속상했던 적이 있나요? 요즘 떠오르는 일을 한두 줄로 적어 주세요.', short:'수업 시간에 속상했던 일이 있었어?',
+    ex:'선생님은 발표 수업에서 순서를 헷갈려 얼굴이 빨개졌어요. 그 뒤로 순서를 메모해 둬요.' },
+  { place:'field', text:'체육 시간이나 운동장에서 생각만큼 잘 안 된 일이 있었나요?', short:'체육 시간이나 운동장에서 잘 안 된 일이 있었어?',
+    ex:'선생님은 피구에서 제일 먼저 아웃됐어요. 아쉬웠지만 다음 판에는 끝까지 살아남았어요.' },
+  { place:'lunch', text:'급식 시간이나 간식 시간에 서운하거나 창피했던 일이 있었나요?', short:'급식이나 간식 시간에 서운했던 일이 있었어?',
+    ex:'선생님은 식당에서 국을 쏟아서 옷이 젖었어요. 창피했지만 친구가 휴지를 건네줘서 고마웠어요.' },
+  { place:'home', text:'어제나 오늘, 집에서 속상하거나 억울했던 일이 있었나요?', short:'집에서 속상하거나 억울했던 일이 있었어?',
+    ex:'선생님은 동생과 텔레비전 채널 때문에 다퉜어요. 억울했지만 다음 날 먼저 말을 걸었어요.' },
+  { place:'academy', text:'학원이나 숙제 때문에 마음이 무거웠던 순간이 있었나요?', short:'학원이나 숙제 때문에 마음이 무거웠던 적 있어?',
+    ex:'선생님은 과제 마감을 잊을 뻔해서 밤늦게까지 했어요. 그 뒤로 달력에 꼭 적어 둬요.' },
+  { place:'game', text:'게임이나 놀이에서 져서 속상했던 적이 있나요? 그때 어떻게 했는지도 알려 주세요.', short:'게임이나 놀이에서 져서 속상했던 적 있어?',
+    ex:'선생님은 보드게임에서 다섯 번 연속 졌어요. 화가 났지만 잠깐 쉬었다가 다시 하니 재미있었어요.' },
+  { place:'stage', text:'발표나 대회처럼 사람들 앞에서 떨렸던 일이 있었나요?', short:'사람들 앞에서 떨렸던 일이 있었어?',
+    ex:'선생님은 처음 여러분 앞에 섰을 때 목소리가 떨렸어요. 그래도 끝까지 해냈어요.' },
+  { place:'make', text:'그림, 만들기, 악기 연습이 마음대로 안 돼서 속상했던 적이 있나요?', short:'만들기나 연습이 마음대로 안 된 적 있어?',
+    ex:'선생님은 포스터를 만들다 물감을 쏟았어요. 번진 곳을 꽃으로 그려서 더 예쁘게 바꿨어요.' },
+  { place:'road', text:'학교나 센터에 오가는 길에 마음대로 안 된 일이 있었나요?', short:'오가는 길에 마음대로 안 된 일이 있었어?',
+    ex:'선생님은 오늘 버스를 놓쳐서 늦을까 봐 조마조마했어요. 다음 버스를 기다리며 숨을 크게 쉬었어요.' },
+];
+
+/* 시연용 친구 답 (실제로는 아이들이 써요) */
+const BOT_ANSWERS = {
+  class:[['받아쓰기에서 70점을 받았어.', '엄마한테 보여 주기가 싫었어.', '다음엔 전날에 한 번 더 연습해 볼래.'],
+    ['수학 문제를 거의 다 틀렸어.', '속상해서 연필을 던질 뻔했어.', '심호흡하고 다시 풀어 볼래.'],
+    ['모둠 활동에서 내 의견이 안 뽑혔어.', '서운해서 입을 꾹 다물었어.', '다음엔 이유도 같이 말해 볼래.']],
+  break:[['같이 놀자고 했는데 벌써 편이 다 정해져 있었어.', '혼자 남은 것 같아서 서운했어.', '다음 쉬는 시간엔 먼저 말해 볼래.'],
+    ['친구가 내 말을 따라 하면서 장난쳤어.', '창피하고 화가 났어.', '선생님께 말씀드렸더니 마음이 좀 풀렸어.'],
+    ['공기놀이에서 내 차례를 건너뛰었어.', '억울했는데 말을 못 했어.', '다음엔 내 차례라고 말할 거야.']],
+  field:[['피구할 때 제일 먼저 맞아서 아웃됐어.', '친구들이 웃어서 창피했어.', '그래도 다음 판엔 공을 한 번 잡았어!'],
+    ['줄넘기 2단 뛰기가 계속 안 돼.', '서른 번 넘게 했는데 발이 걸려.', '내일 또 해 볼 거야.'],
+    ['축구 시합에서 우리 팀이 졌어.', '내가 골을 못 넣어서 그런 것 같았어.', '다 같이 열심히 했으니 괜찮아.']],
+  lunch:[['급식 우유를 쏟았어.', '옷이 젖어서 하루 종일 찝찝했어.', '그래도 옆자리 친구가 휴지를 줘서 고마웠어.'],
+    ['같이 앉고 싶은 친구 옆자리가 다 찼어.', '괜히 서운했어.', '내일은 먼저 같이 가자고 할래.']],
+  academy:[['학원 단어 시험에서 재시험을 봤어.', '친구들은 다 통과해서 창피했어.', '틀린 단어를 다섯 번씩 써 봤어.'],
+    ['숙제를 다 못 해서 남아서 했어.', '집에 늦게 가서 속상했어.', '이제 전날 밤에 미리 할 거야.']],
+  home:[['동생이 내 그림을 망가뜨렸어.', '너무 화나서 소리를 질렀어.', '다음엔 그림을 높은 곳에 둘래.'],
+    ['게임을 더 하고 싶었는데 혼났어.', '억울해서 방문을 쾅 닫았어.', '나중에 엄마랑 시간을 정하기로 했어.']],
+  game:[['보드게임에서 계속 졌어.', '화가 나서 그만한다고 했어.', '다음엔 쉬었다가 다시 할래.'],
+    ['게임 중에 친구가 규칙을 바꿔서 다퉜어.', '억울했어.', '시작 전에 규칙을 같이 정하기로 했어.']],
+  stage:[['발표할 때 목소리가 떨렸어.', '다들 나만 보는 것 같아서 무서웠어.', '그래도 끝까지 말한 내가 대견해.'],
+    ['리코더 시험에서 삑사리가 났어.', '친구들 앞이라 얼굴이 빨개졌어.', '연습하면 나아질 거라 믿어.']],
+  make:[['미술 시간에 그림에 물감이 번졌어.', '다시 그릴 시간이 없어서 속상했어.', '번진 곳을 구름으로 바꿔 봤어.'],
+    ['종이접기가 자꾸 찢어졌어.', '짜증이 나서 그만두고 싶었어.', '천천히 다시 접었더니 됐어!']],
+  road:[['버스를 놓쳐서 학원에 늦었어.', '혼날까 봐 조마조마했어.', '다음엔 5분 일찍 나가기로 했어.'],
+    ['비가 와서 운동화가 다 젖었어.', '하루 종일 찝찝했어.', '내일은 장화를 신을 거야.']],
+};
+
+/* ===== 마음 댓글: 공감 · 위로 · 응원 ===== */
+const CMT = {
+  empathy:   { icon:'🤝', label:'공감', say:'마음을 알아줘요', tips:['나도 그런 적 있어', '정말 속상했겠다', '그 마음 알 것 같아'], ph:'예: 나도 그런 적 있어. 속상했겠다' },
+  encourage: { icon:'🤗', label:'위로', say:'토닥토닥 달래 줘요', tips:['괜찮아, 누구나 그럴 수 있어', '많이 속상했지? 토닥토닥', '네 잘못이 아니야'], ph:'예: 괜찮아, 누구나 그럴 수 있어' },
+  cheer:     { icon:'💪', label:'응원', say:'힘을 보태요', tips:['힘내! 내가 응원할게', '넌 할 수 있어!', '다음엔 꼭 잘될 거야, 파이팅!'], ph:'예: 힘내! 다음엔 꼭 잘될 거야' },
+};
+const CMT_ORDER = ['empathy', 'encourage', 'cheer'];
+
+/* ===== 보호자 가이드 ===== */
+const SESSIONS = [
+  { n:1, name:'작전 개시', center:'프로젝트와 앱 사용법 안내, 회복탄력성 이야기, 마인드맵, 마시멜로 챌린지', app:'초대코드로 들어가기, 동의하기, 내 사연을 담은 알 만들기' },
+  { n:2, name:'다시 도전', center:'녹음 키링 과제 발표, 알 키우기 묻고 답하기, 타겟 숫자게임', app:'매일 과제: 내 알에게 말 걸기, 마음 댓글 남기기' },
+  { n:3, name:'중간보고회', center:'지금까지 키운 알의 모습과 건넨 말 발표', app:'남은 기간 알 키우기' },
+  { n:4, name:'최종성과회', center:'동화책 전달, "○○알을 키운 사람은 누구일까요?"(원하는 아이만 손들기), 시상', app:'내 동물 카드 받기, 보호자께 아이가 건넨 말 전달' },
+];
+const INFO = [
+  { what:'이름과 초대코드', why:'앱에 들어가기, 운영진이 아이 확인하기', who:'운영진만 (친구들에게는 알 이름만 보여요)' },
+  { what:'보호자 성함과 동의 기록', why:'동의 확인', who:'운영진' },
+  { what:'내 알의 사연 (요즘 속상했던 일)', why:'내 알 만들기, 동화책 만들기', who:'아이 본인, 운영진' },
+  { what:'오늘의 질문 답, 마음 댓글, 공감', why:'친구끼리 응원 주고받기', who:'친구들(알 이름으로만), 운영진(누가 썼는지 알아요)' },
+  { what:'알에게 건넨 말과 이야기', why:'알 키우기, 동화책, 보호자 전달', who:'아이 본인, 보호자, 운영진' },
+  { what:'마음 표정 (1~5단계)', why:'아이 마음 살피기, 위기 때 돕기', who:'운영진' },
+  { what:'비밀 일기 내용', why:'스스로 마음 돌아보기', who:'아이만 (운영진도 읽지 않아요. 아이가 커뮤니티에 나누기로 고른 일기만 다른 답처럼 보여요)' },
+];
+const PARENT_HELP = [
+  { t:'장소를 짚어 물어봐 주세요', d:'"오늘 쉬는 시간에 마음대로 안 된 일 있었어?"처럼 학교, 학원, 집 같은 장소로 물어보면 속상했던 일을 떠올리기 쉬워요. 앱의 쓰기 도우미도 같은 방식이에요.' },
+  { t:'대신 써 주지는 말아 주세요', d:'무엇을 쓸지는 아이가 정해요. 맞춤법을 고치거나 내용을 평가하지 않고, 들어 주시는 것만으로 충분해요.' },
+  { t:'보호자님의 실패 이야기를 들려주세요', d:'"엄마도 그때 속상했는데 이렇게 다시 해 봤어." 어른이 실패를 대하는 모습은 아이가 실패를 바라보는 눈이 돼요.' },
+  { t:'녹음 키링 과제를 함께해 주세요', d:'키링을 받아 오면, 힘들 때 들을 응원 한마디를 녹음해 주세요. "결과보다 끝까지 해 본 네가 자랑스러워"처럼 과정을 응원하는 말이 좋아요.' },
+  { t:'하루 10분이면 충분해요', d:'앱은 센터에서 하루 10분 정도 써요. 집에서 쓴다면 시간을 함께 정해 주세요.' },
+  { t:'많이 힘들어 보이면 알려 주세요', d:'아이가 평소와 다르게 힘들어 보이면 운영진이나 센터 선생님께 말씀해 주세요.' },
+];
+
+/* ===== 초대코드 (실제 운영에서는 관리자 코드를 꼭 바꿔요) ===== */
+const CODE_WORDS = ['별빛', '구름', '햇살', '무지개', '바람', '새싹', '솜사탕', '달님', '꽃잎', '파도', '노을', '풀잎'];
+/* ===== 시연 친구들: 이미 알을 품고 있는 아이들 ===== */
+const DEMO_KIDS = [
+  { name:'시연 아동 1', egg:'두근알', moods:['shy', 'scared'], topic:'stage', band:'lace', story:'발표 시간에 목소리가 떨려서 친구들이 웃었어요. 그 뒤로 사람들 앞에 서는 게 무서워졌어요.' },
+  { name:'시연 아동 2', egg:'콩콩알', moods:['letdown', 'sad'], topic:'sport', band:'plaid', story:'줄넘기 대회 예선에서 혼자 2단 뛰기를 못 해서 떨어졌어요. 연습했는데도 안 돼서 많이 속상했어요.' },
+  { name:'시연 아동 3', egg:'몽글알', moods:['lonely', 'sad'], topic:'friend', band:'dots', story:'단짝 친구가 다른 친구랑만 놀아서 혼자 남은 것 같았어요. 먼저 말을 거는 게 어려웠어요.' },
+  { name:'시연 아동 4', egg:'방울알', moods:['letdown', 'angry'], topic:'study', band:'zigzag', story:'수학 단원평가를 또 망쳐서 속상하고 화가 났어요. 열심히 했는데 점수가 안 나와서 포기하고 싶었어요.' },
+  { name:'시연 아동 5', egg:'뭉게알', moods:['angry', 'sad'], topic:'game', band:'zigzag', story:'보드게임에서 계속 져서 화가 난 나머지 판을 엎어 버렸어요. 친구들이 다시는 같이 안 놀까 봐 걱정돼요.' },
+  { name:'시연 아동 6', egg:'반짝알', moods:['shy', 'letdown'], topic:'make', band:'plain', story:'미술 시간에 그린 그림이 번져서 망가졌어요. 친구들 그림이랑 비교돼서 창피했어요.' },
+];
+/* ===== 내 알에게 건넬 말 추천 (알의 마음 색에 맞춰) ===== */
+const MOOD_TIPS = {
+  sad:['속상했지? 그럴 수 있어', '울어도 괜찮아', '내일은 조금 나아질 거야'],
+  angry:['화날 땐 잠깐 쉬었다 해도 돼', '화가 난 건 나쁜 게 아니야', '숨 크게 쉬고 다시 해 보자'],
+  shy:['실수해도 괜찮아', '누구나 창피할 때가 있어', '떨려도 끝까지 한 게 멋져'],
+  scared:['무서웠지? 이제 괜찮아', '천천히 해도 돼', '무서워도 해 보는 게 용기래'],
+  lonely:['넌 혼자가 아니야', '먼저 다가가는 건 큰 용기야', '내가 네 편이야'],
+  letdown:['연습한 시간은 사라지지 않아', '어제보다 한 번 더 하면 성공이야', '다시 해 보면 돼'],
+};
+
+/* ===== 알에서 태어나는 동물: 아이가 알에게 건넨 말에 어울리는 동물로 태어나요 =====
+   words: 아이가 건넨 말(응원 한마디, 그 뒤 이야기)에 이 낱말이 있으면 그 동물 점수가 올라요 */
+const ANIMALS = {
+  tiger:{ name:'호랑이', trait:'용감한', sound:'어흥', power:'용기', line:'무서워도 한 걸음 내딛는',
+    words:['용기', '용감', '도전', '할 수 있', '해 보', '다시 해', '이겨', '무서워도', '떨려도', '겁내', '두려워도'] },
+  horse:{ name:'조랑말', trait:'힘찬', sound:'히히힝', power:'힘차게 나아가는 힘', line:'지쳐도 다시 힘차게 달려 나가는',
+    words:['힘내', '힘을 내', '파이팅', '화이팅', '달려', '달리', '뛰어', '출발', '힘차', '씩씩'] },
+  lion:{ name:'사자', trait:'당당한', sound:'어흐흥', power:'자신감', line:'나를 믿고 어깨를 활짝 펴는',
+    words:['멋져', '멋진', '멋있', '최고', '잘했', '잘하고', '잘할', '대단', '훌륭', '짱', '자랑', '당당', '자신', '충분히'] },
+  dog:{ name:'강아지', trait:'든든한', sound:'멍멍', power:'함께하는 마음', line:'언제나 친구 곁을 지켜 주는',
+    words:['같이', '함께', '친구', '네 편', '편이야', '옆에', '혼자가 아니', '놀자', '좋아해', '고마워', '다가가'] },
+  cat:{ name:'고양이', trait:'느긋한', sound:'야옹', power:'쉬어 가는 힘', line:'숨을 고르고 천천히 다시 해 보는',
+    words:['괜찮아', '천천히', '쉬어', '쉬었다', '쉬고', '잠깐', '숨', '편해', '편하게', '서두르지'] },
+  rabbit:{ name:'토끼', trait:'다정한', sound:'깡충깡충', power:'마음을 알아주는 힘', line:'속상한 마음을 먼저 알아주는',
+    words:['속상', '슬퍼', '슬펐', '울어도', '울고', '토닥', '안아', '위로', '힘들었', '그랬구나', '그럴 수 있', '누구나', '나쁜 게 아니', '마음 알아'] },
+  otter:{ name:'수달', trait:'명랑한', sound:'퐁당', power:'다시 웃는 힘', line:'속상한 일이 있어도 다시 웃음을 찾는',
+    words:['웃자', '웃어 봐', '웃으면', '웃음', '미소', '재밌', '재미있', '즐거', '신나', '신났', '행복', '기뻐', '기뻤', '좋았', '하하', '히히'] },
+  bird:{ name:'새', trait:'꿈꾸는', sound:'짹짹', power:'희망', line:'내일을 향해 날개를 활짝 펴는',
+    words:['내일', '다음엔', '다음에', '꿈', '희망', '날아', '나아질', '새로', '시작', '앞으로', '기대'] },
+  dragon:{ name:'용', trait:'끈기 있는', sound:'크앙', power:'끈기', line:'넘어져도 끝까지 해내는',
+    words:['포기', '끝까지', '연습', '노력', '계속', '꾸준', '한 번 더', '조금씩', '성공', '실패해도', '다시 일어'] },
+};
+const ANIMAL_ORDER = ['tiger', 'lion', 'horse', 'dog', 'cat', 'rabbit', 'otter', 'bird', 'dragon'];
+// 아이가 건넨 말이 아직 적을 때 기대는 곳: 알의 마음 (무서움 → 용기를 주는 호랑이처럼, 마음에 필요한 힘을 가진 동물)
+const MOOD_ANIMAL = { scared:'tiger', shy:'lion', lonely:'dog', angry:'cat', sad:'rabbit', letdown:'dragon' };
+
+/* ===== 알 그림 (사연 → 색·띠·무늬) ===== */
+let sid = 0;
+const EGG_PATH = 'M100 12C150 12 182 92 182 146C182 200 146 230 100 230C54 230 18 200 18 146C18 92 50 12 100 12Z';
+const MYSTERY = { mood:{ base:'#E3D7F7', light:'#FBF8FF', dark:'#BFAEE6', band:'#BFAEE6', emb:'#FFFFFF' }, band:'none', emblem:'', mystery:true };
+const QMARK = '<path d="M84 118c0-12 8-20 18-20s18 7 18 17c0 12-14 13-14 26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="106" cy="168" r="7" fill="#fff"/>';
+
+// 저장용 짧은 설계도 → 그림용 설계도
+function dz(c){
+  const m = moodOf(c.moods[0]), m2 = moodOf(c.moods[1] || c.moods[0]);
+  return { mood:m, mood2:m2, band:c.band, emblem:topicOf(c.topic).emblem };
+}
+function shadowDef(id){ return `<radialGradient id="sh${id}"><stop offset="0" stop-color="#6E5A8A" stop-opacity=".22"/><stop offset="1" stop-color="#6E5A8A" stop-opacity="0"/></radialGradient>`; }
+
+function emblemSVG(type, cx, cy, s, fill){
+  const st = shade(fill, -.18), hi = '#ffffff';
+  const g = inner => `<g transform="translate(${cx} ${cy}) scale(${s})">${inner}</g>`;
+  const deco = `stroke="${st}" stroke-width="2.4" stroke-linejoin="round"`;
+  switch (type){
+    case 'star': return g(`<path d="M0-30 9-9 31-8 13 6 20 28 0 15-20 28-13 6-31-8-9-9Z" fill="${fill}" ${deco}/><path d="M-3-20 2-8" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`);
+    case 'heart': return g(`<path d="M0 24C-30 4-28-20-12-22-5-23 0-17 0-13 0-17 5-23 12-22 28-20 30 4 0 24Z" fill="${fill}" ${deco}/><ellipse cx="-11" cy="-12" rx="5" ry="3" fill="${hi}" opacity=".6" transform="rotate(-30 -11 -12)"/>`);
+    case 'wings': {
+      const wing = `<path d="M-20 0C-30-14-52-18-60-6-54-5-50-2-48 2-54 3-56 8-52 13-46 10-42 10-40 14-44 17-44 22-38 24-30 18-24 10-20 0Z" fill="${fill}" ${deco}/>`;
+      return g(wing + `<g transform="scale(-1 1)">${wing}</g><path d="M0 20C-24 5-22-14-10-15-4-16 0-11 0-8 0-11 4-16 10-15 22-14 24 5 0 20Z" fill="${fill}" ${deco}/>`);
+    }
+    case 'crown': return g(`<path d="M-28 14-32-16-14 0 0-22 14 0 32-16 28 14Z" fill="${fill}" ${deco}/><rect x="-28" y="18" width="56" height="8" rx="4" fill="${fill}" ${deco}/><circle cx="-32" cy="-18" r="5" fill="${fill}" ${deco}/><circle cx="0" cy="-24" r="5" fill="${fill}" ${deco}/><circle cx="32" cy="-18" r="5" fill="${fill}" ${deco}/>`);
+    case 'sakura': { let p = ''; for (let i = 0; i < 5; i++) p += `<path transform="rotate(${i * 72})" d="M0-4C-12-10-12-26-4-30L0-24 4-30C12-26 12-10 0-4Z" fill="${fill}" ${deco}/>`; return g(p + `<circle r="4" fill="${hi}" opacity=".8"/>`); }
+    case 'sparkle': return g(`<path d="M0-30C3-8 8-3 28 0 8 3 3 8 0 30-3 8-8 3-28 0-8-3-3-8 0-30Z" fill="${fill}" ${deco}/>`);
+    case 'clover': return g(`<circle cx="0" cy="-13" r="12" fill="${fill}" ${deco}/><circle cx="-12" cy="4" r="12" fill="${fill}" ${deco}/><circle cx="12" cy="4" r="12" fill="${fill}" ${deco}/><path d="M0 4 2 28" stroke="${fill}" stroke-width="6" stroke-linecap="round"/>`);
+    case 'sun': {
+      let d = ''; for (let i = 0; i < 6; i++){ const a = i * 60 * Math.PI / 180, x = Math.sin(a) * 34, y = -Math.cos(a) * 34;
+        d += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="8" transform="rotate(${i * 60} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${fill}" ${deco}/>`; }
+      return g(d + `<circle r="20" fill="${fill}" ${deco}/><circle r="13" fill="none" stroke="${st}" stroke-width="2" opacity=".6"/>`);
+    }
+    default: return '';
+  }
+}
+
+function eggParts(d, id){
+  const m = d.mood, b = d.mood2 || m;
+  const bandC = b.band;
+  const embF = d.band === 'plain' ? shade(m.band === '#FFFFFF' ? m.dark : m.band, -.05) : (lum(bandC) > .8 ? shade(m.dark, -.05) : '#FFFFFF');
+  let deco = '';
+  if (d.band === 'lace'){
+    let sc = ''; for (let x = 0; x <= 200; x += 25) sc += `<circle cx="${x}" cy="126" r="14" fill="${bandC}"/><circle cx="${x}" cy="122" r="4" fill="${m.base}" opacity=".7"/>`;
+    deco = `<g clip-path="url(#c${id})"><rect x="0" y="126" width="200" height="120" fill="${bandC}"/>${sc}</g>`;
+  } else if (d.band === 'zigzag'){
+    let top = 'M0 128', bot = '';
+    for (let x = 0; x <= 200; x += 20) top += ` L${x + 10} 116 L${x + 20} 128`;
+    for (let x = 200; x >= 0; x -= 20) bot += ` L${x} 172 L${x - 10} 184`;
+    deco = `<g clip-path="url(#c${id})"><path d="${top} L200 172 ${bot} L0 172Z" fill="${bandC}"/></g>`;
+  } else if (d.band === 'plaid'){
+    let lines = ''; for (let q = -200; q < 400; q += 22) lines += `<path d="M${q} 0 L${q + 240} 240" stroke="${m.dark}" stroke-width="3" opacity=".35"/><path d="M${q + 240} 0 L${q} 240" stroke="${m.dark}" stroke-width="3" opacity=".35"/>`;
+    deco = `<g clip-path="url(#c${id})">${lines}<rect x="0" y="118" width="200" height="56" fill="${bandC}"/></g>`;
+  } else if (d.band === 'dots'){
+    let dots = ''; for (let x = 12; x < 200; x += 22) dots += `<circle cx="${x}" cy="108" r="5" fill="${m.dark}"/><circle cx="${x}" cy="186" r="5" fill="${m.dark}"/>`;
+    deco = `<g clip-path="url(#c${id})">${dots}<rect x="0" y="120" width="200" height="54" fill="${bandC}"/></g>`;
+  }
+  let emb = '';
+  if (d.emblem){
+    if (d.band === 'plain' || d.band === 'lace' || d.band === 'zigzag'){
+      emb = emblemSVG(d.emblem, 100, d.band === 'plain' ? 140 : 150, d.band === 'plain' ? 1.5 : 1.05, embF);
+    } else {
+      const f = m.emb === '#FFFFFF' ? m.base : m.emb;
+      emb = d.emblem === 'wings' ? emblemSVG('wings', 100, 147, .8, f)
+        : emblemSVG(d.emblem, 100, 147, .78, f) + emblemSVG(d.emblem, 40, 147, .62, f) + emblemSVG(d.emblem, 160, 147, .62, f);
+    }
+  }
+  const defs = `<radialGradient id="g${id}" cx="36%" cy="26%" r="80%"><stop offset="0" stop-color="${m.light}"/><stop offset=".55" stop-color="${m.base}"/><stop offset="1" stop-color="${m.dark}"/></radialGradient><clipPath id="c${id}"><path d="${EGG_PATH}"/></clipPath>`;
+  const shapes = `<path d="${EGG_PATH}" fill="url(#g${id})"/>${deco}${emb}${d.mystery ? QMARK : ''}
+    <g clip-path="url(#c${id})"><ellipse cx="150" cy="200" rx="70" ry="50" fill="${m.dark}" opacity=".18"/></g>
+    <ellipse cx="70" cy="66" rx="15" ry="26" fill="#fff" opacity=".75" transform="rotate(22 70 66)"/><ellipse cx="88" cy="40" rx="5" ry="7" fill="#fff" opacity=".6"/>`;
+  return { defs, shapes };
+}
+function eggSVG(d, o = {}){
+  const id = 'e' + (++sid), p = eggParts(d, id);
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${esc(o.label || '알')}"${o.cls ? ` class="${o.cls}"` : ''}><defs>${p.defs}${shadowDef(id)}</defs>
+    <ellipse cx="100" cy="238" rx="68" ry="9" fill="url(#sh${id})"/>${p.shapes}</svg>`;
+}
+
+const NEST = `<svg class="nest" viewBox="0 0 260 70" aria-hidden="true">
+  <ellipse cx="130" cy="40" rx="120" ry="26" fill="#E8C9A6"/><ellipse cx="130" cy="30" rx="104" ry="14" fill="#D9B38C"/>
+  <path d="M20 44c30 10 70 14 110 14s80-4 110-14M30 52c30 8 64 11 100 11s70-3 100-11" fill="none" stroke="#C99C72" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 36c20-6 40 4 60-2s40 6 60 0 40 4 60-2" fill="none" stroke="#F3DDC2" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+function faceSVG(v){
+  const c = ['#9EE6B5','#CDEB8B','#FFE08A','#FFC08A','#FF9EAE'][v - 1], ink = '#4A3A5E';
+  const m = ['M13 25Q22 36 31 25','M15 27Q22 32 29 27','M15 29L29 29','M15 31Q22 25 29 31','M14 33Q22 24 30 33'][v - 1];
+  const brow = v >= 4 ? `<path d="M11 13l8 3M33 13l-8 3" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>` : '';
+  const tear = v === 5 ? `<path d="M12 21q-4 7 0 9q4-2 0-9Z" fill="#86BDE0"/>` : '';
+  return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="${c}"/>${brow}<circle cx="16" cy="19" r="2.8" fill="${ink}"/><circle cx="28" cy="19" r="2.8" fill="${ink}"/><path d="${m}" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>${tear}</svg>`;
+}
+
+/* ===== 알에서 태어나는 동물 그림 (알의 색과 무늬를 이어받음) =====
+   어떤 동물이 태어날지는 아이가 알에게 건넨 말로 정해져요 (40_core.js의 animalOf). */
+const BIRD = { beak:'#FFB35C', leg:'#F2A04B', comb:'#FF8A9E', cheek:'#FF9EB5', eye:'#3E3150' };
+// 다 자란 동물의 소품: 아이가 키운 방식(멘트, 이야기, 사랑, 정성)에 따라 생김
+const ACC = [
+  { key:'scarf', metric:'ment',  icon:'🧣', name:'응원 목도리', from:'응원 한마디', unit:'번' },
+  { key:'bag',   metric:'story', icon:'🎒', name:'이야기 가방', from:'그 뒤 이야기', unit:'번' },
+  { key:'cape',  metric:'love',  icon:'💞', name:'하트 망토',   from:'공감·마음 댓글', unit:'번' },
+  { key:'medal', metric:'care',  icon:'🏅', name:'정성 메달',   from:'찾아온 날', unit:'일' },
+];
+const EMB_ITEM = { crown:['👑','왕관'], star:['⭐','별 머리핀'], heart:['💗','하트 머리핀'], wings:['🎀','날개 머리핀'],
+  sakura:['🌸','벚꽃 머리핀'], sparkle:['✨','반짝 머리핀'], clover:['🍀','클로버 머리핀'], sun:['🌞','해님 머리핀'] };
+function accLevels(mt, days){
+  const r = x => Math.max(1, Math.round(days * x));
+  const lv = (v, a, b) => v >= r(b) ? 2 : v >= r(a) ? 1 : 0;
+  return { scarf:lv(mt.ment, .5, 1.2), bag:lv(mt.story, .25, .6), cape:lv(mt.love, .5, 1.3), medal:lv(mt.care, .4, .75) };
+}
+const eyeSVG = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BIRD.eye}"/><circle cx="${x + r * .4}" cy="${y - r * .4}" r="${r * .36}" fill="#fff"/>`;
+const notWhite = (c, m) => c === '#FFFFFF' ? m.dark : c;
+// 두 번째 색: 두 번째 마음 색을 먼저 쓰고, 몸 색과 겹치지 않게 골라요
+function palette(d){
+  const m = d.mood, m2 = d.mood2 || m, t1 = notWhite(m2.band, m2), c3 = notWhite(m.band, m);
+  const alt = m2 !== m ? m2.base : shade(m.base, -.14), altD = m2 !== m ? m2.dark : shade(m.dark, -.1);
+  return { base:m.base, light:m.light, dark:m.dark, alt, altD, ear:m.id === 'shy' ? '#FFF3F7' : '#FFD3DF',
+    tuft:[t1, m.dark, c3 !== t1 && c3 !== m.dark ? c3 : m2.dark !== t1 && m2.dark !== m.dark ? m2.dark : shade(m.base, -.1)] };
+}
+
+// 1단계: 알 뚜껑이 살짝 열리고 틈 사이로 눈만 빼꼼 (누가 태어날지는 아직 비밀)
+function peekSVG(d){
+  const id = 'p' + (++sid), egg = eggParts(d, id);
+  const zig = 'M0 128 L20 118 L38 130 L56 116 L74 130 L92 116 L110 130 L128 116 L146 130 L164 116 L182 130 L200 120';
+  const peekEye = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="8" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="4.4" fill="${BIRD.eye}"/><circle cx="${x + 2.6}" cy="${y - .8}" r="1.6" fill="#fff"/>`;
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${STAGE_NAMES[1]}"><defs>${egg.defs}${shadowDef(id)}<clipPath id="lo${id}"><path d="${zig} L200 250 L0 250Z"/></clipPath><clipPath id="hi${id}"><path d="${zig} L200 0 L0 0Z"/></clipPath></defs>
+    <ellipse cx="100" cy="238" rx="66" ry="9" fill="url(#sh${id})"/>
+    <g transform="translate(10 18) scale(.9)"><path d="${EGG_PATH}" fill="#4A3F5C"/>
+      <g clip-path="url(#lo${id})">${egg.shapes}</g>${peekEye(84, 109)}${peekEye(116, 110)}
+      <g transform="translate(0 -28) rotate(-6 100 120)"><g clip-path="url(#hi${id})">${egg.shapes}</g></g></g></svg>`;
+}
+
+/* ---- 동물마다 다른 부분 (앞모습, 머리 중심 100,102 · 반지름 52) ----
+   back: 몸 뒤(꼬리, 날개, 갈기) · ears: 머리 뒤 · face: 얼굴 위 · body: 몸 무늬 · front: 머리 앞(늘어진 귀) */
+const MUZZLE = (c, big) => `<ellipse cx="100" cy="126" rx="21" ry="14" fill="${c.light}"/><path d="M93 117 Q100 113 107 117 Q104 123 100 124 Q96 123 93 117Z" fill="${shade(c.dark, -.3)}"/>
+  <path d="M100 124 v4 M100 128 q-5 5 -9 0 M100 128 q5 5 9 0" stroke="${BIRD.eye}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${big ? '<path d="M95 131 Q100 139 105 131Z" fill="#FF8FA3"/>' : ''}`;
+const PARTS = {
+  tiger:c => ({
+    back:`<path d="M136 206 C160 210 174 192 168 170" stroke="${c.base}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M152 205 l3 -9 M163 194 l7 -5" stroke="${c.dark}" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="169" r="5.5" fill="${c.dark}"/>`,
+    ears:`<circle cx="61" cy="62" r="17" fill="${c.base}"/><circle cx="61" cy="62" r="9" fill="${c.ear}"/><circle cx="139" cy="62" r="17" fill="${c.base}"/><circle cx="139" cy="62" r="9" fill="${c.ear}"/>`,
+    face:big => `<path d="M100 53 v13 M87 56 l3 11 M113 56 l-3 11" stroke="${c.dark}" stroke-width="5" stroke-linecap="round"/><path d="M48 100 h13 M50 112 h11 M152 100 h-13 M150 112 h-11" stroke="${c.dark}" stroke-width="4.5" stroke-linecap="round"/>${MUZZLE(c, big)}`,
+    body:`<path d="M62 178 q9 3 14 -2 M138 178 q-9 3 -14 -2" stroke="${c.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  }),
+  lion:c => {
+    let mane = ''; for (let i = 0; i < 14; i++){ const a = i / 14 * Math.PI * 2; mane += `<circle cx="${(100 + 58 * Math.cos(a)).toFixed(1)}" cy="${(104 + 56 * Math.sin(a)).toFixed(1)}" r="19" fill="${c.alt}"/>`; }
+    return {
+      back:`<path d="M136 206 C160 212 172 196 170 180" stroke="${c.base}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="170" cy="175" r="9" fill="${c.alt}"/>`,
+      ears:`${mane}<circle cx="66" cy="62" r="12" fill="${c.base}"/><circle cx="66" cy="62" r="6" fill="${c.ear}"/><circle cx="134" cy="62" r="12" fill="${c.base}"/><circle cx="134" cy="62" r="6" fill="${c.ear}"/>`,
+      face:big => MUZZLE(c, big),
+    };
+  },
+  cat:c => ({
+    back:`<path d="M134 210 C168 214 180 184 166 160" stroke="${c.base}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M166 160 C160 150 166 140 174 144" stroke="${c.dark}" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+    ears:`<path d="M57 84 L61 39 L93 60Z" fill="${c.base}" stroke="${c.base}" stroke-width="7" stroke-linejoin="round"/><path d="M64 73 L66 51 L83 62Z" fill="${c.ear}"/>
+      <path d="M143 84 L139 39 L107 60Z" fill="${c.base}" stroke="${c.base}" stroke-width="7" stroke-linejoin="round"/><path d="M136 73 L134 51 L117 62Z" fill="${c.ear}"/>`,
+    face:big => `<path d="M42 116 l17 2 M42 125 l17 -1 M158 116 l-17 2 M158 125 l-17 -1" stroke="${shade(c.dark, -.12)}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M95 117 L105 117 L100 122Z" fill="#FF8FA3" stroke="#FF8FA3" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M100 123 v3 M100 126 q-4 4 -8 0 M100 126 q4 4 8 0" stroke="${BIRD.eye}" stroke-width="2.3" fill="none" stroke-linecap="round"/>${big ? '<path d="M96 129 Q100 136 104 129Z" fill="#FF8FA3"/>' : ''}`,
+  }),
+  dog:c => ({
+    back:`<path d="M136 200 C152 198 162 186 158 172" stroke="${c.base}" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+    patch:`<ellipse cx="122" cy="101" rx="15" ry="13" fill="${shade(c.base, -.13)}"/>`,
+    front:`<path d="M58 62 C36 66 28 104 40 128 C52 126 60 104 66 80Z" fill="${c.dark}"/><path d="M142 62 C164 66 172 104 160 128 C148 126 140 104 134 80Z" fill="${c.dark}"/>`,
+    face:big => `<ellipse cx="100" cy="127" rx="22" ry="15" fill="${c.light}"/><ellipse cx="100" cy="118" rx="8" ry="6" fill="#4A3F5C"/><ellipse cx="97" cy="116" rx="2.6" ry="1.6" fill="#fff" opacity=".7"/>
+      <path d="M100 124 v3 M91 127 Q100 137 109 127" stroke="${BIRD.eye}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${big ? '<path d="M96 132 Q100 143 104 132Z" fill="#FF8FA3"/>' : ''}`,
+  }),
+  rabbit:c => ({
+    back:`<circle cx="146" cy="208" r="11" fill="${c.light}" stroke="${shade(c.base, -.04)}" stroke-width="3"/>`,
+    ears:`<ellipse cx="78" cy="38" rx="13" ry="34" fill="${c.base}" transform="rotate(-8 78 38)"/><ellipse cx="78" cy="42" rx="6.5" ry="24" fill="${c.ear}" transform="rotate(-8 78 42)"/>
+      <ellipse cx="122" cy="38" rx="13" ry="34" fill="${c.base}" transform="rotate(8 122 38)"/><ellipse cx="122" cy="42" rx="6.5" ry="24" fill="${c.ear}" transform="rotate(8 122 42)"/>`,
+    face:big => `<path d="M96 117 L104 117 L100 122Z" fill="#FF8FA3" stroke="#FF8FA3" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M100 122 v3 M100 125 q-4 4 -8 1 M100 125 q4 4 8 1" stroke="${BIRD.eye}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+      <rect x="96" y="128" width="8" height="${big ? 8 : 6}" rx="1.5" fill="#fff" stroke="#E3DDEA"/><path d="M100 128 v${big ? 8 : 6}" stroke="#E3DDEA"/>`,
+    pin:[66, 88],
+  }),
+  bird:c => ({
+    back:`<path d="M118 212 C136 226 156 232 174 226 C162 218 148 212 132 205Z" fill="${c.alt}"/><path d="M82 212 C64 226 44 232 26 226 C38 218 52 212 68 205Z" fill="${c.altD}"/>`,
+    ears:`<path d="M99 56 C92 42 98 29 107 30 C101 37 101 46 101 56Z" fill="${c.tuft[0]}"/><path d="M97 57 C85 50 82 37 88 32 C91 42 94 49 100 54Z" fill="${c.tuft[1]}"/><path d="M103 57 C110 46 121 43 126 47 C118 49 111 52 105 59Z" fill="${c.tuft[2]}"/>`,
+    face:big => big ? `<path d="M89 117 Q100 108 111 117 Q100 122 89 117Z" fill="${BIRD.beak}"/><path d="M92 120 Q100 135 108 120 Q100 124 92 120Z" fill="${shade(BIRD.beak, -.14)}"/><path d="M96 124 Q100 129 104 124Z" fill="#FF8FA3"/>`
+      : `<path d="M90 116 Q100 108 110 116 Q100 122 90 116Z" fill="${BIRD.beak}"/><path d="M93 119 Q100 127 107 119Z" fill="${shade(BIRD.beak, -.14)}"/>`,
+    wings:true, birdFeet:true,
+  }),
+  horse:c => ({
+    back:`<path d="M136 202 C158 196 176 206 180 228 C170 218 160 216 150 220 C154 212 148 206 136 206Z" fill="${c.alt}"/>`,
+    ears:`<path d="M68 66 C60 48 64 34 74 28 C82 40 86 54 84 64Z" fill="${c.base}"/><path d="M71 58 C68 48 70 41 74 37 C78 45 80 52 79 58Z" fill="${c.ear}"/>
+      <path d="M132 66 C140 48 136 34 126 28 C118 40 114 54 116 64Z" fill="${c.base}"/><path d="M129 58 C132 48 130 41 126 37 C122 45 120 52 121 58Z" fill="${c.ear}"/>`,
+    face:big => `<path d="M82 57 C84 42 98 36 112 42 C120 46 119 55 112 59 C110 51 102 49 96 55 C92 53 86 53 82 57Z" fill="${c.alt}"/>
+      <ellipse cx="100" cy="128" rx="25" ry="18" fill="${c.light}"/><ellipse cx="91" cy="126" rx="3" ry="4" fill="${shade(c.dark, -.25)}"/><ellipse cx="109" cy="126" rx="3" ry="4" fill="${shade(c.dark, -.25)}"/>
+      <path d="M92 135 Q100 ${big ? 144 : 140} 108 135" stroke="${BIRD.eye}" stroke-width="2.4" fill="${big ? '#FF8FA3' : 'none'}" stroke-linecap="round"/>`,
+    hooves:true,
+  }),
+  otter:c => ({
+    back:`<path d="M132 198 C156 204 174 194 182 170 C186 186 180 210 154 218 C144 220 136 216 132 210Z" fill="${shade(c.base, -.07)}"/>`,
+    ears:`<circle cx="57" cy="78" r="10" fill="${c.base}"/><circle cx="57" cy="78" r="5" fill="${c.ear}"/><circle cx="143" cy="78" r="10" fill="${c.base}"/><circle cx="143" cy="78" r="5" fill="${c.ear}"/>`,
+    face:big => `<ellipse cx="100" cy="125" rx="31" ry="21" fill="${c.light}"/>
+      <path d="M61 121 l14 2 M62 130 l13 -1 M139 121 l-14 2 M138 130 l-13 -1" stroke="${shade(c.dark, -.12)}" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="100" cy="116" rx="9" ry="6" fill="#4A3F5C"/><ellipse cx="97" cy="114" rx="2.6" ry="1.5" fill="#fff" opacity=".7"/>
+      <path d="M100 122 v3 M100 125 q-5 5 -9 0 M100 125 q5 5 9 0" stroke="${BIRD.eye}" stroke-width="2.3" fill="none" stroke-linecap="round"/>${big ? '<path d="M95 129 Q100 137 105 129Z" fill="#FF8FA3"/>' : ''}`,
+    pebble:true,
+  }),
+  dragon:c => ({
+    back:`<path d="M64 168 C40 146 20 150 16 170 C26 166 34 172 34 182 C42 176 50 178 54 188Z" fill="${c.alt}"/><path d="M136 168 C160 146 180 150 184 170 C174 166 166 172 166 182 C158 176 150 178 146 188Z" fill="${c.alt}"/>
+      <path d="M136 208 C160 214 178 200 178 182" stroke="${c.base}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M178 166 L187 179 L178 191 L169 179Z" fill="${c.altD}"/>`,
+    ears:`<path d="M72 64 L62 30 L88 54Z" fill="#FFF1C9" stroke="#EAD39A" stroke-width="2" stroke-linejoin="round"/><path d="M128 64 L138 30 L112 54Z" fill="#FFF1C9" stroke="#EAD39A" stroke-width="2" stroke-linejoin="round"/><path d="M90 54 L100 36 L110 54Z" fill="${c.altD}"/>`,
+    face:big => `<ellipse cx="100" cy="127" rx="23" ry="15" fill="${c.light}"/><circle cx="93" cy="122" r="2.4" fill="${c.dark}"/><circle cx="107" cy="122" r="2.4" fill="${c.dark}"/>
+      <path d="M88 130 Q100 ${big ? 142 : 138} 112 130" stroke="${BIRD.eye}" stroke-width="2.5" fill="${big ? '#FF8FA3' : 'none'}" stroke-linecap="round"/><path d="M104 133 l2.5 6 l3 -5.5Z" fill="#fff"/>`,
+    body:`<path d="M82 184 h36 M84 195 h32 M88 206 h24" stroke="${shade(c.light, -.1)}" stroke-width="3" stroke-linecap="round"/>`,
+  }),
+};
+
+// 동그란 앞모습 몸 + 동물마다 다른 부분 (2·3단계가 같이 써요)
+function animalBody(k, d, id, o){
+  const c = palette(d), p = PARTS[k](c), crown = d.emblem === 'crown', pin = p.pin || [66, 80];
+  const feet = p.birdFeet ? `<path d="M86 214 L86 230 m0 0 l-9 4 m9-4 l1 7 m-1-7 l9 3 M114 214 L114 230 m0 0 l-9 3 m9-3 l-1 7 m1-7 l9 4" stroke="${BIRD.leg}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`
+    : `<ellipse cx="84" cy="223" rx="14" ry="8" fill="${p.hooves ? shade(c.dark, -.22) : shade(c.base, -.08)}"/><ellipse cx="116" cy="223" rx="14" ry="8" fill="${p.hooves ? shade(c.dark, -.22) : shade(c.base, -.08)}"/>`;
+  const armR = o.cheer ? (p.wings ? `<path d="M142 160 C152 140 168 128 182 126 C178 142 168 158 154 170Z" fill="${c.dark}"/>` : `<ellipse cx="146" cy="152" rx="10" ry="17" fill="${c.base}" transform="rotate(38 146 152)"/>`)
+    : (p.wings ? `<path d="M146 168 C164 172 168 194 158 208 C150 198 142 190 138 178Z" fill="${c.dark}"/>` : `<ellipse cx="139" cy="187" rx="10" ry="15" fill="${c.base}" transform="rotate(-18 139 187)"/>`);
+  const armL = p.wings ? `<path d="M54 168 C36 172 32 194 42 208 C50 198 58 190 62 178Z" fill="${c.dark}"/>` : `<ellipse cx="61" cy="187" rx="10" ry="15" fill="${c.base}" transform="rotate(18 61 187)"/>`;
+  const head = crown ? emblemSVG('crown', 100, 40, .46, '#FFD45E') : emblemSVG(d.emblem, pin[0], pin[1], .27, shade(c.dark, -.15));
+  return `<defs><radialGradient id="ag${id}" gradientUnits="userSpaceOnUse" cx="78" cy="74" r="170"><stop offset="0" stop-color="${c.light}"/><stop offset=".45" stop-color="${c.base}"/><stop offset="1" stop-color="${shade(c.base, -.1)}"/></radialGradient></defs>
+    ${p.back || ''}${feet}
+    <ellipse cx="100" cy="184" rx="42" ry="38" fill="url(#ag${id})"/><ellipse cx="100" cy="192" rx="26" ry="24" fill="${c.light}" opacity=".85"/>${p.body || ''}
+    ${armL}${p.pebble ? '<ellipse cx="55" cy="203" rx="8.5" ry="6.5" fill="#CFC9DD"/><ellipse cx="52" cy="201" rx="2.6" ry="1.6" fill="#fff" opacity=".75"/>' : ''}${armR}${p.ears || ''}
+    <circle cx="100" cy="102" r="52" fill="url(#ag${id})"/><ellipse cx="80" cy="74" rx="14" ry="8" fill="#fff" opacity=".4" transform="rotate(-25 80 74)"/>
+    ${p.patch || ''}${p.face(o.big)}${p.front || ''}
+    ${eyeSVG(80, 104, 7.5)}${eyeSVG(120, 104, 7.5)}
+    <ellipse cx="62" cy="122" rx="8.5" ry="5" fill="${BIRD.cheek}" opacity=".7"/><ellipse cx="138" cy="122" rx="8.5" ry="5" fill="${BIRD.cheek}" opacity=".7"/>${head}`;
+}
+
+// 2단계: 알을 깨고 나온 아기 동물 (발밑엔 알 껍질 조각)
+function babySVG(k, d){
+  const id = 'b' + (++sid), m = d.mood;
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="아기 ${ANIMALS[k].name}"><defs>${shadowDef(id)}</defs>
+    <ellipse cx="100" cy="238" rx="56" ry="9" fill="url(#sh${id})"/>
+    <path d="M144 236 L148 220 L155 227 L162 216 L167 227 L173 220 L176 236Z" fill="${m.base}"/><path d="M24 236 L27 224 L34 230 L40 222 L44 236Z" fill="${m.dark}" opacity=".8"/>
+    <g transform="translate(100 232) scale(.8) translate(-100 -232)">${animalBody(k, d, id, { cheer:false, big:false })}</g></svg>`;
+}
+
+// 3단계: 다 자란 동물 (몸 = 알의 마음 색, 무늬·날개·갈기 = 두 번째 마음 색, 머리 장식 = 알 무늬, 소품 = 키운 방식)
+function grownSVG(k, d, acc){
+  const id = 'g' + (++sid), m = d.mood, sc = m.id === 'lonely' ? ['#A9D4F2', '#78B4E0'] : ['#9EDCC0', '#74C29E'];
+  const capeP = 'M66 146 C40 168 22 200 16 228 Q36 218 56 228 Q76 218 96 228 L104 228 Q124 218 144 228 Q164 218 184 228 C178 200 160 168 134 146Z';
+  const cape = acc.cape ? `<path d="${capeP}" fill="#FF9EB5"/><path d="M66 146 C40 168 22 200 16 228 Q36 218 56 228 C50 200 56 168 76 152Z" fill="#F483A2" opacity=".55"/>
+    ${emblemSVG('heart', 30, 208, .25, '#FFFFFF')}
+    ${acc.cape > 1 ? `<path d="M16 228 Q36 218 56 228 Q76 218 96 228 M104 228 Q124 218 144 228 Q164 218 184 228" fill="none" stroke="#FFD45E" stroke-width="4" stroke-linecap="round"/>
+    ${emblemSVG('sparkle', 180, 150, .2, '#FFD45E')}${emblemSVG('sparkle', 22, 160, .15, '#FFD45E')}` : ''}` : '';
+  const scarf = acc.scarf ? `<path d="M58 146 C78 160 122 160 142 146 L144 159 C122 174 78 174 56 159Z" fill="${sc[0]}"/>
+    <path d="M76 166 C72 180 74 194 80 206 L66 208 C61 194 62 178 66 162Z" fill="${sc[1]}"/>
+    ${acc.scarf > 1 ? '<path d="M68 157 l3 10 M85 162 l1 11 M100 164 l0 11 M115 163 l-1 11 M131 159 l-2 10" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>' : ''}` : '';
+  const medal = acc.medal ? `<path d="M94 168 L100 184 L106 168Z" fill="#FFB8CA"/><circle cx="100" cy="190" r="9.5" fill="${acc.medal > 1 ? '#FFD45E' : '#DCE0EC'}"/>
+    <circle cx="100" cy="190" r="5.5" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>` : '';
+  const bag = acc.bag ? `<path d="M64 152 L138 200" stroke="#C99670" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="126" y="183" width="18" height="14" rx="2" fill="#9CCBEA"/><path d="M129 188 h12 M129 192 h8" stroke="#fff" stroke-width="2"/>
+    <rect x="120" y="191" width="35" height="25" rx="8" fill="#E8B58F"/><path d="M120 199 Q137.5 211 155 199 L155 197 Q137.5 187 120 197Z" fill="#D49A70"/>
+    ${acc.bag > 1 ? emblemSVG('star', 137.5, 207, .19, '#FFD45E') : ''}` : '';
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${ANIMALS[k].trait} ${ANIMALS[k].name}"><defs>${shadowDef(id)}</defs>
+    <ellipse cx="100" cy="238" rx="66" ry="9" fill="url(#sh${id})"/>
+    ${cape}${animalBody(k, d, id, { cheer:true, big:true })}${scarf}${bag}${medal}</svg>`;
+}
+
+// 아직 태어나기 전: 누가 나올지 모르는 실루엣
+function mysterySVG(i){
+  const id = 'q' + (++sid), c = '#DDD7EA';
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="누가 태어날까요?"><defs>${shadowDef(id)}</defs><ellipse cx="100" cy="238" rx="56" ry="9" fill="url(#sh${id})"/>
+    <g transform="translate(100 232) scale(${i === 3 ? 1 : .8}) translate(-100 -232)"><ellipse cx="100" cy="184" rx="42" ry="38" fill="${c}"/><circle cx="100" cy="102" r="52" fill="${c}"/>
+    <ellipse cx="84" cy="223" rx="14" ry="8" fill="${c}"/><ellipse cx="116" cy="223" rx="14" ry="8" fill="${c}"/>
+    <path d="M84 96c0-12 8-20 18-20s18 7 18 17c0 12-14 13-14 26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="106" cy="142" r="7" fill="#fff"/></g></svg>`;
+}
+
+function artFor(stage, d, acc, k){
+  if (stage <= 0) return eggSVG(d, { label:STAGE_NAMES[0] });
+  if (stage === 1) return peekSVG(d);
+  if (!k) return mysterySVG(stage);
+  if (stage === 2) return babySVG(k, d);
+  return grownSVG(k, d, acc || { scarf:0, bag:0, cape:0, medal:0 });
+}
+
+/* ===== 저장소: 한 기기 안의 관리자 + 여러 아동 (실제 운영에서는 Firebase로 바꿔요) ===== */
+let DB, G, S = null;   // DB 전체 · G 모두가 함께 쓰는 정보 · S 지금 로그인한 아이
+function freshDB(){
+  return { v:4, users:{}, session:{ role:null, uid:null, aid:null, at:0, av:{ tab:'overview', kid:null, rv:0, shown:false, cf:'today', showCodes:false } },
+    g:{ day:1, days:DEFAULT_DAYS, start:null, autoQ:true, qIdx:0, questions:[], posts:[], hall:[], closed:{}, finished:false, admins:[] } };
+}
+function newUser(name, o = {}){
+  return { id:o.id || 'u' + nid(), name, slot:o.slot || '', hash:o.hash || '', enc:o.enc || '', demo:!!o.demo, consent:null, screen:'intro', seen:null,
+    story:'', moods:[], topic:null, topicGuess:null, variants:[], pick:0, eggName:'', egg:null, love:0,
+    tab:'home', filter:'today', mode:'talk', sp:0, tdraft:'', sdraft:'', adraft:'', aface:0,
+    ph:{ story:{}, answer:{}, diary:{} }, ctype:{}, cdraft:{}, open:{}, draft:{ a:['', '', ''], face:0 },
+    done:{}, cnt:{}, active:{}, talks:[], diaries:[], moodLog:[], notices:[], reveal:null };
+}
+function save(){ DB.session.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+function load(){ try { const t = JSON.parse(localStorage.getItem(KEY) || 'null'); if (t && t.v === 4 && t.g && Array.isArray(t.g.admins)) return t; } catch (e) {} return null; }
+const users = () => Object.values(DB.users);
+const userOf = id => DB.users[id];
+const norm = c => String(c || '').replace(/[\s\-_.]/g, '').toUpperCase();
+// 받침에 맞는 조사: jo('몽실알','이','가') → '몽실알이'
+const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 === 0 ? b : a); };
+// (으)로: 받침이 없거나 ㄹ 받침이면 '로' (수달로, 조랑말로), 나머지 받침은 '으로' (용으로)
+const ro = w => { const c = w.charCodeAt(w.length - 1), b = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0; return w + (b === 0 || b === 8 ? '로' : '으로'); };
+
+/* ===== 날짜와 하루 기록 (u를 안 주면 지금 아이) ===== */
+const wk = d => Math.ceil((d ?? G.day) / 7);
+const diw = () => (G.day - 1) % 7 + 1;
+const k = x => G.day + ':' + x;
+const isDone = (x, u = S) => !!u.done[k(x)];
+const cnt = (t, u = S) => u.cnt[k(t)] || 0;
+const bump = (t, u = S) => { u.cnt[k(t)] = cnt(t, u) + 1; };
+const mins = () => stageMins(G.days);
+function stageIdx(x){ x = x ?? S.love; let i = 0; mins().forEach((v, j) => { if (x >= v) i = j; }); return i; }
+function prog(u = S){
+  const i = stageIdx(u.love), m = mins();
+  if (i === 3) return { p:1, left:0, label:`♥ ${u.love} · 다 자랐어요` };
+  return { p:(u.love - m[i]) / (m[i + 1] - m[i]), left:m[i + 1] - u.love, label:`♥ ${u.love} / ${m[i + 1]}` };
+}
+// 다 자란 동물의 소품을 정하는 네 가지 척도: 멘트(응원 한마디), 이야기, 사랑(공감·마음 댓글), 정성(찾아온 날)
+function metrics(u = S){
+  const me = u.talks.filter(t => t.who === 'me');
+  const likes = Object.keys(u.cnt).filter(x => x.endsWith(':like')).reduce((a, x) => a + u.cnt[x], 0);
+  const cms = G.posts.reduce((a, p) => a + p.comments.filter(c => c.uid === u.id).length, 0);
+  return { ment:me.filter(t => t.kind === 'talk').length, story:me.filter(t => t.kind === 'story').length,
+    love:likes + cms, care:Object.keys(u.active).length };
+}
+const accNow = (u = S) => accLevels(metrics(u), G.days);
+const eggD = (u = S) => dz(u.egg.design);
+const art = (i, acc, u = S) => { const st = i ?? stageIdx(u.love); return artFor(st, eggD(u), acc || accNow(u), st >= 2 ? animalOf(u) : null); };
+
+/* ===== 알에서 태어날 동물: 아이가 알에게 건넨 말로 정해요 =====
+   말마다 동물 낱말이 들어 있으면 그 동물 점수 +1, 알의 마음에 필요한 힘을 가진 동물에 +0.5(+0.25)를 더해 가장 높은 동물.
+   2단계(알을 깨고 나올 때)에 한 번 정해지면 바뀌지 않아요. */
+function animalScore(u){
+  const mine = u.talks.filter(t => t.who === 'me').map(t => t.text), sc = {}, hits = {};
+  ANIMAL_ORDER.forEach(k => { sc[k] = 0; hits[k] = []; });
+  mine.forEach(l => ANIMAL_ORDER.forEach(k => { if (ANIMALS[k].words.some(w => l.includes(w))) { sc[k]++; hits[k].push(l); } }));
+  const [a, b] = u.egg.design.moods; sc[MOOD_ANIMAL[a]] += .5; if (b && b !== a) sc[MOOD_ANIMAL[b]] += .25;
+  return { sc, hits, mine, best:ANIMAL_ORDER.reduce((x, y) => sc[y] > sc[x] ? y : x, ANIMAL_ORDER[0]) };
+}
+function animalOf(u = S){
+  if (!u || !u.egg) return null;
+  if (u.animal) return u.animal;
+  if (stageIdx(u.love) < 2) return null;
+  const { hits, mine, best } = animalScore(u), why = [...new Set(hits[best].slice().reverse())];
+  u.animal = best; u.animalWhy = (why.length ? why : mine.slice(-1)).slice(0, 2);
+  return best;
+}
+const animalInfo = (u = S) => { const k = animalOf(u); return k ? ANIMALS[k] : null; };
+function stageName(i, u = S){
+  const a = i >= 2 && u && u.egg ? animalInfo(u) : null;
+  return i === 2 && a ? `아기 ${a.name}` : i === 3 && a ? `${a.trait} ${a.name}` : STAGE_NAMES[i];
+}
+const say = (line, u = S) => line.replace('{s}', (animalInfo(u) || {}).sound || '톡톡');
+const quote = s => `"${esc(s.length > 32 ? s.slice(0, 32) + '…' : s)}"`;
+// 아이가 건넨 말을 담아 짓는 짧은 이야기 (다 자란 모습, 카드, 동화책 자료)
+function animalStory(u = S){
+  const a = animalInfo(u); if (!a) return '';
+  const [l1, l2] = u.animalWhy || [], an = a.name;
+  return `${esc(u.egg.name)} 속에는 ${esc(fearOf(u))} 밖으로 나오기를 망설이던 친구가 있었어요. `
+    + `${l1 ? `${quote(l1)} 네가 건넨 이 말을 듣고,` : '네가 건넨 따뜻한 말을 듣고,'} ${jo(a.power, '을', '를')} 품은 아기 ${jo(an, '이', '가')} 알을 깨고 나왔지요. `
+    + `${l2 ? `${quote(l2)} 이 말까지 품고, ` : ''}아기 ${jo(an, '은', '는')} ${a.line} ${a.trait} ${ro(an)} 자랐답니다.`;
+}
+const FEAR = { sad:'또 속상한 일이 생길까 봐', angry:'또 화가 날까 봐', shy:'또 창피할까 봐', scared:'또 무서운 일이 생길까 봐', lonely:'또 혼자가 될까 봐', letdown:'또 실패할까 봐' };
+const fearOf = (u = S) => FEAR[(u.egg && u.egg.design.moods[0]) || 'sad'];
+
+/* ===== 친구들에게 보이는 모습: 이름 대신 알 ===== */
+const eggName = uid => { const u = userOf(uid); return u && u.egg ? u.egg.name : '알'; };
+function miniEgg(design){
+  const d = dz(design), m = d.mood, b = d.mood2 || m, band = b.band === '#FFFFFF' ? m.light : b.band;
+  return `<svg viewBox="0 0 200 250" aria-hidden="true"><path d="${EGG_PATH}" fill="${m.base}"/>
+    <path d="M22 122 Q100 110 178 122 L181 170 Q100 182 19 170Z" fill="${band}"/>
+    ${emblemSVG(d.emblem, 100, 146, .85, d.band === 'plain' ? m.dark : (lum(band) > .8 ? m.dark : '#FFFFFF'))}
+    <ellipse cx="70" cy="66" rx="15" ry="26" fill="#fff" opacity=".7" transform="rotate(22 70 66)"/></svg>`;
+}
+const eggAva = (uid, sm) => { const u = userOf(uid); return `<span class="eava${sm ? ' sm' : ''}">${u && u.egg ? miniEgg(u.egg.design) : ''}</span>`; };
+const when = d => { const g = G.day - d; return g === 0 ? '오늘' : g === 1 ? '어제' : `${g}일 전`; };
+
+/* ===== 알림, 팝업 ===== */
+function toast(msg, type){ const t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.textContent = msg; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2300); }
+let modalOpen = false; const MQ = [];
+function showModal(html, lock){
+  if (modalOpen){ MQ.push([html, lock]); return; }
+  modalOpen = true;
+  const m = $('#modal');
+  m.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${lock ? '' : '<button class="mx" onclick="closeModal()" aria-label="닫기">✕</button>'}${html}</div>`;
+  m.classList.remove('hidden');
+  m.onclick = e => { if (e.target === m && !lock) closeModal(); };
+}
+function closeModal(){
+  $('#modal').classList.add('hidden'); modalOpen = false;
+  if (MQ.length){ const [h, l] = MQ.shift(); setTimeout(() => showModal(h, l), 160); }
+}
+
+/* ===== 호감도 (지금 아이) ===== */
+function addLove(n, why){
+  const before = stageIdx();
+  S.love += n; S.active[G.day] = 1;
+  toast(`+${n} ♥ ${why}`);
+  const after = stageIdx();
+  render();
+  if (after > before) setTimeout(() => levelUp(after), 650);
+}
+function levelUp(i){
+  S.shownStage = Math.max(S.shownStage || 0, i);
+  if (i === 3) return grownReveal(true);
+  if (i === 2) return babyReveal();
+  showModal(`<div class="m-art big">${art(1)}</div><h2 class="sticker" style="font-size:28px;margin-bottom:8px">${STAGE_NAMES[1]}!</h2>
+    <p class="m-sub">네 따뜻한 말에 알에 금이 갔어요! 틈 사이로 누군가 빼꼼 눈을 떴어요. 네가 건넨 말을 듣고 어떤 동물로 태어날지 정한대요. 호랑이일까, 수달일까?</p>
+    <button class="btn big" onclick="closeModal()">두근두근!</button>`);
+}
+function babyReveal(){
+  const a = animalInfo(), why = S.animalWhy || [];
+  showModal(`<div class="m-art big">${art(2)}</div><h2 class="sticker" style="font-size:28px;margin-bottom:8px">아기 ${a.name} 탄생!</h2>
+    <p class="m-sub">${why[0] ? `네가 건넨 ${quote(why[0])} 같은 말을 듣고,` : '네가 건넨 따뜻한 말을 듣고,'} ${jo(a.power, '을', '를')} 품은 아기 ${jo(a.name, '이', '가')} 태어났어요! 계속 말을 건네면 ${a.line} ${a.trait} ${ro(a.name)} 자랄 거예요.</p>
+    <button class="btn big" onclick="closeModal()">반가워!</button>`);
+}
+function accListHTML(acc, u = S){
+  const mt = metrics(u), lv = acc || accNow(u), e = EMB_ITEM[eggD(u).emblem] || ['🎀', '머리핀'];
+  return `<div><span class="e">${e[0]}</span><span><b>${e[1]}</b><br><small class="muted">알 무늬에서 왔어요</small></span></div>` +
+    ACC.map(a => `<div class="${lv[a.key] ? '' : 'off'}"><span class="e">${a.icon}</span><span><b>${lv[a.key] > 1 ? '반짝 ' : ''}${a.name}</b><br>
+      <small class="muted">${a.from} ${mt[a.metric]}${a.unit}${lv[a.key] ? '' : ' · 조금 더 모이면 생겨요'}</small></span></div>`).join('');
+}
+function grownReveal(first){
+  const a = animalInfo();
+  showModal(`<div class="m-art big">${art(3)}</div>
+    <h2 class="sticker" style="font-size:27px;margin-bottom:8px">${first ? `${a.trait} ${a.name} 탄생!` : `내 ${a.name}`}</h2>
+    <p class="m-sub" style="text-align:left">${animalStory()}</p>
+    <div class="acc">${accListHTML()}</div>
+    <button class="btn big" onclick="printCard()">내 ${a.name} 카드 출력하기</button><button class="btn big ghost" onclick="closeModal()">닫기</button>`);
+}
+function printCard(id){
+  const u = id ? userOf(id) : S, st = stageIdx(u.love), lv = accNow(u);
+  const items = st === 3 ? ACC.filter(a => lv[a.key]).map(a => (lv[a.key] > 1 ? '반짝 ' : '') + a.name) : [];
+  $('#print').innerHTML = `<div class="pcard">${art(undefined, undefined, u)}<h1>${esc(u.egg.name)}의 ${stageName(st, u)}</h1>
+    <p>${items.length ? items.join(' · ') : st === 3 ? '아직 소품을 모으는 중' : '아직 자라는 중이에요'}</p>
+    ${st === 3 ? `<p style="margin-top:10px;text-align:left;line-height:1.6">${animalStory(u)}</p>` : '<p style="margin-top:10px">따뜻한 말이 알 속 친구를 세상 밖으로 데려와요.</p>'}
+    <p style="margin-top:14px;font-size:13px">마음 히어로즈 · ${G.day}일째</p></div>`;
+  doPrint(`${u.egg.name}_카드`);
+}
+
+/* ===== 초대코드 보호 =====
+   코드는 그대로 저장하지 않아요. 로그인 확인용 해시와, 운영진만 열 수 있는 암호문만 저장해요.
+   운영진이 들어오면 그 코드로 열쇠(MK)를 풀어 아이 코드를 보여 주고 인쇄할 수 있어요. 열쇠는 메모리에만 있어요. */
+const SHA_K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+  0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d,
+  0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+  0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+function sha256hex(str){
+  const m = new TextEncoder().encode(str), l = m.length, n = ((l + 9 + 63) >> 6) << 6, b = new Uint8Array(n), dv = new DataView(b.buffer);
+  b.set(m); b[l] = 0x80; dv.setUint32(n - 4, (l * 8) >>> 0); dv.setUint32(n - 8, Math.floor(l * 8 / 0x100000000));
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]), W = new Uint32Array(64);
+  const r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < n; o += 64){
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++){
+      const s0 = r(W[i - 15], 7) ^ r(W[i - 15], 18) ^ (W[i - 15] >>> 3), s1 = r(W[i - 2], 17) ^ r(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+      W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+    }
+    let a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++){
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[i] + W[i]) | 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    H[0] += a; H[1] += bb; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, '0')).join('');
+}
+const hex2b = h => Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16));
+const b2hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+const xorHex = (a, b) => { const x = hex2b(a), y = hex2b(b); return b2hex(x.map((v, i) => v ^ y[i])); };
+const randHex = n => b2hex(crypto.getRandomValues(new Uint8Array(n)));
+const rint = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+// 코드 → 500번 거듭 해시 (소스를 봐도 코드를 쉽게 거꾸로 알아낼 수 없게)
+function kdf(code){ let h = sha256hex(CODE_SALT + ':' + norm(code)); for (let i = 1; i < 500; i++) h = sha256hex(CODE_SALT + h); return h; }
+const idHash = d => sha256hex(d + '|id');
+const wrapHash = d => sha256hex(d + '|wrap');
+let MK = null;   // 운영진이 들어와 있는 동안만 메모리에 있는 열쇠
+function seal(id, code){ const ks = hex2b(sha256hex(MK + '|' + id)); return b2hex(new TextEncoder().encode(code).map((v, i) => v ^ ks[i])); }
+function unseal(x){ if (!MK || !x || !x.enc) return ''; const ks = hex2b(sha256hex(MK + '|' + x.id)); return new TextDecoder().decode(hex2b(x.enc).map((v, i) => v ^ ks[i])); }
+const ADMIN_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // 헷갈리는 0·O·1·I·L은 빼요
+function freshCode(admin){
+  const taken = new Set([...users().map(u => u.hash), ...G.admins.map(a => a.hash)]);
+  for (;;){
+    const c = admin ? 'MH-' + [0, 1].map(() => Array.from({ length:4 }, () => ADMIN_ABC[rint(ADMIN_ABC.length)]).join('')).join('-')
+      : CODE_WORDS[rint(CODE_WORDS.length)] + '-' + (1000 + rint(9000));
+    const d = kdf(c), hash = idHash(d);
+    if (!taken.has(hash)) return { code:c, d, hash };
+  }
+}
+function setKidCode(u){ const f = freshCode(false); u.hash = f.hash; u.enc = seal(u.id, f.code); return f.code; }
+function setAdminCode(a){ const f = freshCode(true); a.hash = f.hash; a.wrap = xorHex(MK, wrapHash(f.d)); a.enc = seal(a.id, f.code); return f.code; }
+
+/* ===== 날짜: 운영용은 기기 달력을 따라 하루씩 넘어가요 ===== */
+const dayNo = (t = new Date()) => Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5);
+const isoOf = n => new Date(n * 864e5).toISOString().slice(0, 10);
+function syncDay(){
+  if (DEMO || G.start == null || G.finished) return;
+  const target = Math.min(G.days + 1, dayNo() - G.start + 1);
+  while (G.day < target && !G.finished) stepDay();
+}
+
+/* ===== 함께 쓰는 기기: 15분 동안 아무것도 안 하면 저절로 나가요 ===== */
+const IDLE_MS = 15 * 60 * 1000;
+let lastAct = Date.now();
+function idleCheck(){
+  if (DB.session.role && Date.now() - lastAct > IDLE_MS){ logout(); toast('한동안 쉬어서 나갔어요. 다시 코드를 넣어 주세요.'); }
+}
+
+/* ===== 사이트(claude.ai에 올린 페이지)에서 돌아갈 때 =====
+   사이트 안에서는 인쇄 창과 파일 내려받기를 바로 열 수 없어요.
+   그래서 인쇄할 내용은 '인쇄용 파일'로 내려받게 하고, 그 파일을 열면 바로 인쇄 창이 떠요. */
+const HAS_RUNTIME = !!(window.claude && typeof window.claude.use === 'function');
+const IN_SITE = HAS_RUNTIME || window.self !== window.top;
+let DL = null;
+if (HAS_RUNTIME) window.claude.use('downloads').then(x => { DL = x; }, () => {});
+async function saveFile(name, data){
+  if (!DL){ toast('여기서는 파일을 받을 수 없어요. 컴퓨터 브라우저에서 사이트를 열어 주세요', 'warn'); return false; }
+  try { await DL.save({ filename:name, data }); return true; }
+  catch (e){
+    if (e && e.code === 'declined') return false;
+    toast(e && e.code === 'host_unavailable' ? '이 앱에서는 파일을 저장할 수 없어요. 컴퓨터 브라우저에서 열어 주세요' : '파일을 받지 못했어요. 잠시 뒤 다시 해 주세요', 'warn');
+    return false;
+  }
+}
+/* 일반 웹사이트(GitHub Pages 등)에서는 인쇄 창과 내려받기가 바로 열려요.
+   운영진이 들어올 때 이 기기의 기록을 브라우저가 함부로 지우지 않게 부탁해요. */
+function keepStore(){
+  try { const p = navigator.storage && navigator.storage.persist && navigator.storage.persist(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+function doPrint(title){
+  if (!IN_SITE){ try { window.print(); } catch (e) {} return; }
+  const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>${css}
+body{background:#fff!important} body::before{display:none!important} #print{display:block!important}</style></head>
+<body><div id="print">${$('#print').innerHTML}</div><script>window.addEventListener('load',function(){setTimeout(function(){window.print()},600)})<\/script></body></html>`;
+  saveFile(`${title}.html`, html).then(ok => { if (ok) toast('인쇄용 파일을 받았어요. 파일을 열면 인쇄 창이 떠요'); });
+}
+
+/* ===== 보호자 앱 가이드 ===== */
+function guideHTML(){
+  return `<article class="guide">
+  <div class="g-head">${eggSVG(dz({ moods:['shy', 'lonely'], topic:'friend', band:'lace' }), { label:'마음 히어로즈 알' })}
+    <div><h1>마음 히어로즈 보호자 앱 가이드</h1><p class="muted">${esc(ORG.team)}</p></div></div>
+  <p>마음 히어로즈는 아이들이 실패와 속상한 마음을 꺼내 보고, 친구를 응원하며 다시 일어서는 힘(회복탄력성)을 기르는 프로그램이에요. 센터 활동 4회기와 앱 활동을 함께 해요.</p>
+  <p>아이는 요즘 속상했던 일을 담아 자기만의 알을 만들고, 그 알을 직접 품어요. 친구를 위로하듯 자기 알에 따뜻한 말을 건네면 아이가 건넨 말에 어울리는 동물(${ANIMAL_ORDER.map(k => ANIMALS[k].name).join(', ')})이 알에서 태어나 자라고, 아이가 건넨 말은 마지막 날 동화책이 되어 아이와 보호자님께 전해져요.</p>
+  <p>친구들에게는 아이 이름 대신 아이가 지은 알 이름(예: 몽실알)만 보여요. 누가 썼는지는 운영진만 알아요.</p>
+
+  <section><h2>이렇게 진행돼요</h2><p class="g-note">${esc(ORG.place)} · ${esc(ORG.schedule)}</p>
+    <table><tr><th>회기</th><th>센터에서</th><th>앱에서</th></tr>
+    ${SESSIONS.map(s => `<tr><td>${s.n}회기<br>${s.name}</td><td>${s.center}</td><td>${s.app}</td></tr>`).join('')}</table>
+    <p class="g-note" style="margin-top:8px">3회기가 끝나면 운영진이 아이가 자기 알에게 건넨 말로 한 권씩 동화책을 만들어요. 회기를 마칠 때 "○○알을 키운 사람은 누구일까요?" 하고 묻는 시간이 있는데, 원하는 아이만 손을 들어요.</p></section>
+
+  <section><h2>앱에서는 하루 10분, 이렇게 해요</h2><ol>
+    <li><b>들어가기</b> 운영진이 나눠 드리는 아이별 초대코드로 들어가요. 함께 쓰는 기기라면 다 쓴 뒤 메뉴(☰)에서 '나가기'를 눌러 주세요. 15분 동안 아무것도 안 하면 저절로 나가요.</li>
+    <li><b>알에게 말 걸기 (매일 과제)</b> 내 알에게 응원 한마디를 건네거나 그 뒤 이야기를 들려줘요. 많이 건넬수록 알이 빨리 자라요.</li>
+    <li><b>마음 댓글 남기기 (매일 과제)</b> 친구 글에 공감, 위로, 응원을 담아 댓글을 남겨요. 많이 남길수록 알이 빨리 자라요. 친구 글에 💛 공감을 누르면 숨은 보너스가 있어요(하루 3번).</li>
+    <li><b>오늘의 질문 답하기 (선택)</b> 선생님이 "오늘 쉬는 시간에 마음대로 안 된 일이 있었나요?"처럼 질문을 올리면, 요즘 속상했던 일을 한두 줄로 써요. 친구들에게는 이름 대신 알 이름만 보여요.</li>
+    <li><b>비밀 일기 (선택)</b> 나만 보는 3줄 일기와 오늘의 마음 표정을 남겨요.</li></ol></section>
+
+  <section><h2>보호자께서 도와주실 수 있어요</h2><div class="help">${PARENT_HELP.map(h => `<div><b>${h.t}</b>${h.d}</div>`).join('')}</div></section>
+
+  <section><h2>이런 정보를 모으고, 이렇게 써요</h2>
+    <table><tr><th>모으는 정보</th><th>쓰는 곳</th><th>볼 수 있는 사람</th></tr>${INFO.map(r => `<tr><td>${r.what}</td><td>${r.why}</td><td>${r.who}</td></tr>`).join('')}</table>
+    <ul style="margin-top:10px"><li>아이들이 쓴 글과 알 기록은 센터 기기 안에만 저장되고, 다른 서버로 보내지 않아요.</li>
+      <li>모은 정보는 ${esc(ORG.keep)} 모두 지워요.</li>
+      <li>결과 보고서에는 이름 없이 참여 횟수 같은 통계와 아이들 글의 익명 예시만 담아요.</li>
+      <li>동의는 언제든 거두실 수 있어요. 운영진에게 말씀해 주시면 기록을 지워 드려요.</li></ul></section>
+
+  <section><h2>안전을 위해</h2><ul>
+    <li>친구들 사이에서는 이름 대신 알 이름만 보이고, 상처 주는 말은 걸러져요. 운영진은 누가 어떤 글을 썼는지 알 수 있어서 매일 글을 살피고, 신고된 글은 확인할 때까지 가려 둬요.</li>
+    <li>"○○알을 키운 사람은 누구일까요?" 시간에는 아이가 앱에서 '공개할래요'를 골랐거나 직접 괜찮다고 한 알만 주인을 밝혀요. 원하지 않는 아이의 알은 끝까지 비밀로 지켜요.</li>
+    <li>마음 표정에서 '엄청 속상해'가 이어지거나 위험한 신호가 보이면, 센터 선생님과 보호자님께 알리고 필요한 도움을 함께 찾아요. 급할 땐 청소년상담 1388(전화, 문자 #1388)에서도 도움을 받을 수 있어요.</li></ul></section>
+  <p class="g-note" style="margin-top:20px">궁금한 점은 ${esc(ORG.contact)}로 언제든 연락 주세요.</p>
+  </article>`;
+}
+function openGuide(){
+  let el = $('#sheet');
+  if (!el){ el = document.createElement('div'); el.id = 'sheet'; el.className = 'sheet'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="보호자 앱 가이드">
+    <div class="sheet-bar"><button class="btn sm ghost" onclick="printGuide()">인쇄·PDF로 저장</button><button class="mx" onclick="closeGuide()" aria-label="닫기">✕</button></div>
+    ${guideHTML()}</div>`;
+  el.hidden = false;
+  el.onclick = e => { if (e.target === el) closeGuide(); };
+}
+function closeGuide(){ const el = $('#sheet'); if (el) el.hidden = true; }
+function printGuide(){ $('#print').innerHTML = `<div class="pguide">${guideHTML()}</div>`; doPrint('마음히어로즈_보호자_가이드'); }
+
+/* ===== 앱을 처음 열 때: 보호자 동의 + 어린이 약속 ===== */
+const C_REQ = ['join', 'info', 'share', 'book', 'safe', 'k1', 'k2', 'k3'];
+const ck = (id, tag, text) => `<label class="ck"><input type="checkbox" data-c="${id}" onchange="cCheck()"><span>${tag ? `<b>${tag}</b> ` : ''}${text}</span></label>`;
+function consentHTML(){
+  return `<div class="consent">
+    <div class="m-art" style="width:84px">${eggSVG(dz({ moods:['shy', 'shy'], topic:'family', band:'lace' }), { label:'하트 알' })}</div>
+    <h2 class="m-title">시작하기 전에, 보호자님과 함께 읽어 주세요</h2>
+    <p class="m-sub" style="text-align:center">마음 히어로즈는 ${esc(ORG.place)}에서 진행하는 4회기 회복탄력성 프로그램과 함께 쓰는 앱이에요.</p>
+    <div class="cbox"><h3>보호자 동의</h3>
+      ${ck('join', '[필수]', '아이가 프로그램과 앱 활동에 참여하는 것에 동의합니다.')}
+      ${ck('info', '[필수]', '아래 정보를 모아 프로그램 운영과 동화책 만들기에 쓰는 것에 동의합니다.')}
+      <details><summary>모으는 정보와 볼 수 있는 사람</summary>
+        <table><tr><th>정보</th><th>볼 수 있는 사람</th></tr>${INFO.map(r => `<tr><td>${r.what}</td><td>${r.who}</td></tr>`).join('')}</table>
+        <p>모은 정보는 ${esc(ORG.keep)} 모두 지워요. 동의는 언제든 거둘 수 있어요.</p></details>
+      ${ck('share', '[필수]', '친구들에게는 아이 이름 대신 알 이름만 보이고, 운영진은 아이가 쓴 사연과 글을 볼 수 있다는 것에 동의합니다.')}
+      ${ck('book', '[필수]', '아이가 알에게 건넨 말이 마지막 날 동화책으로 만들어지고 보호자님께 전해지는 것에 동의합니다.')}
+      ${ck('safe', '[필수]', '위험한 신호가 보이면 운영진이 센터 선생님, 보호자님과 이야기 나누는 것에 동의합니다.')}
+      ${ck('photo', '[선택]', '활동 사진과 이름을 지운 결과를 결과 보고서에 쓰는 것에 동의합니다.')}
+      <div class="grow"><input id="gname" class="input" maxlength="12" placeholder="보호자 성함" aria-label="보호자 성함" oninput="cCheck()">
+        <select id="grel" aria-label="아이와의 관계">${['어머니', '아버지', '할머니', '할아버지', '그 밖의 보호자'].map(r => `<option>${r}</option>`).join('')}</select></div></div>
+    <div class="cbox kid"><h3>어린이 약속</h3>
+      ${ck('k1', '', '친구들에게는 내 이름 대신 알 이름이 보인다는 걸 알아요.')}
+      ${ck('k2', '', '쓰고 싶지 않은 이야기는 안 써도 된다는 걸 알아요.')}
+      ${ck('k3', '', '친구 글에는 따뜻한 말만 남길게요.')}</div>
+    <button class="btn big" id="cgo" onclick="cSubmit()" disabled>동의하고 시작하기</button>
+    <div class="row2" style="margin-top:12px"><button class="btn sm sky" onclick="openGuide()">보호자 앱 가이드</button><button class="btn sm ghost" onclick="cDecline()">동의하지 않아요</button></div>
+  </div>`;
+}
+const cOn = id => { const el = document.querySelector(`[data-c="${id}"]`); return !!(el && el.checked); };
+function cCheck(){ const b = $('#cgo'); if (b) b.disabled = !(C_REQ.every(cOn) && ($('#gname').value || '').trim().length >= 2); }
+function cSubmit(){
+  S.consent = { at:new Date().toISOString(), guardian:$('#gname').value.trim(), rel:$('#grel').value, photo:cOn('photo'), ver:'1.0' };
+  closeModal(); render(); toast('함께 읽어 주셔서 고마워요!');
+}
+function showConsent(){ showModal(consentHTML(), true); }
+function cDecline(){
+  closeModal();
+  showModal(`<div class="m-art">${eggSVG(MYSTERY, { label:'기다리는 알' })}</div><h2 class="m-title">괜찮아요</h2>
+    <p class="m-sub">동의하지 않으면 앱은 쓸 수 없지만, 센터 활동에는 언제든 함께할 수 있어요. 궁금한 점은 운영진이나 센터 선생님께 물어봐 주세요.</p>
+    <button class="btn big" onclick="closeModal();showConsent()">다시 읽어 볼게요</button><button class="btn big ghost" onclick="logout()">나가기</button>`, true);
+}
+
+/* ===== 쓰기 도우미: 어디서? 언제? → 이런 일은 없었나요? → 첫마디 넣기 ===== */
+function starter(ctx){
+  const h = S.ph[ctx] || {}, pl = PLACES.find(p => p.id === h.place), w = WHENS.find(x => x.id === h.when);
+  return pl ? ((w ? w.w : '') + pl.start) : '';
+}
+function helperHTML(ctx, target, compact){
+  const h = S.ph[ctx] || (S.ph[ctx] = {}), pl = PLACES.find(p => p.id === h.place);
+  const hint = !pl ? '' : `<div class="h-hint"><b>${pl.start.trim()} 이런 일은 없었나요?</b>
+      ${compact ? `<p class="h-one">${pl.hints.slice(0, 2).join(', ')}…</p>` : `<ul>${pl.hints.map(x => `<li>${x}</li>`).join('')}</ul>`}
+      <div class="h-row when" role="group" aria-label="언제였나요?">${WHENS.map(w => `<button class="wchip" aria-pressed="${h.when === w.id}" onclick="pickWhen('${ctx}','${w.id}')">${w.label}</button>`).join('')}</div>
+      <button class="btn sm butter" onclick="useStarter('${ctx}','${target}')">✏️ "${esc(starter(ctx).trim())}…"로 시작하기</button></div>`;
+  return `<div class="helper${compact ? ' compact' : ''}">
+    ${compact ? '' : '<p class="hint" style="margin-bottom:8px">잘 떠오르지 않으면, 어디서 있었던 일인지부터 골라 봐요.</p>'}
+    <div class="h-row" role="group" aria-label="어디서 있었던 일인가요?">${PLACES.map(p => `<button class="pchip" aria-pressed="${h.place === p.id}" onclick="pickPlace('${ctx}','${p.id}')"><span aria-hidden="true">${p.icon}</span>${p.label}</button>`).join('')}</div>
+    ${hint}</div>`;
+}
+function pickPlace(ctx, id){ const h = S.ph[ctx] || (S.ph[ctx] = {}); h.place = h.place === id ? null : id; render(); }
+function pickWhen(ctx, id){ const h = S.ph[ctx] || (S.ph[ctx] = {}); h.when = h.when === id ? null : id; render(); }
+function useStarter(ctx, target){
+  const el = document.getElementById(target); if (!el) return;
+  if (el.value.trim()){ toast('이미 쓰기 시작했어요. 이어서 써 봐요!', 'warn'); el.focus(); return; }
+  const s = starter(ctx); S.ph[ctx].st = s.trim();
+  el.value = s; el.dispatchEvent(new Event('input')); el.focus(); el.setSelectionRange(s.length, s.length);
+}
+// 첫마디만 넣고 내용을 안 쓴 경우
+const onlyStarter = (ctx, text) => !!(S.ph[ctx] && S.ph[ctx].st) && text.trim() === S.ph[ctx].st;
+
+/* ===== 초대코드로 들어가기 ===== */
+function loginHTML(){
+  return `<div class="center">
+    ${eggSVG(dz({ moods:['shy', 'lonely'], topic:'friend', band:'lace' }), { cls:'hero-egg wobble', label:'마음 히어로즈 알' })}${NEST}
+    <h1 class="title" style="margin-top:8px">마음 히어로즈</h1>
+    <p class="lead">선생님께 받은 초대코드를 입력해 주세요.</p>
+    <div class="field" style="width:100%"><label for="code">초대코드</label>
+      <input id="code" class="input codein" maxlength="20" autocomplete="off" spellcheck="false" placeholder="예: 별빛-2481" onkeydown="if(event.key==='Enter')login()"></div>
+    <div class="actions" style="width:100%"><button class="btn big" onclick="login()">들어가기</button></div>
+    <p class="hint" style="margin-top:12px">내 알은 이 기기 안에서 자라요. 늘 같은 기기로 들어와요!</p>
+    ${DEMO ? `<p class="note" style="text-align:left;width:100%">시연용 초대코드<br>운영진 <b>${esc(DEMO_ADMIN)}</b> · 처음 들어오는 아이 <b>${esc(DEMO_CODE)}</b><br>아이 코드는 관리자 페이지에서 더 만들 수 있어요.</p>` : ''}
+  </div>`;
+}
+function login(){
+  const raw = $('#code').value;
+  if (!norm(raw)) return toast('초대코드를 입력해 주세요', 'warn');
+  const d = kdf(raw), h = idHash(d), a = G.admins.find(x => x.hash === h);
+  lastAct = Date.now();
+  if (a){
+    MK = xorHex(a.wrap, wrapHash(d));   // 이 코드로만 열리는 열쇠
+    keepStore();
+    Object.assign(DB.session, { role:'admin', aid:a.id, uid:null }); Object.assign(DB.session.av, { big:false, showCodes:false }); S = null;
+    render(); window.scrollTo(0, 0); toast(`${a.label}, 관리자 페이지에 들어왔어요`); return;
+  }
+  const u = users().find(x => x.hash === h);
+  if (!u) return toast('코드를 다시 확인해 주세요. 모르면 선생님께 물어봐요!', 'warn');
+  DB.session.role = 'user'; DB.session.uid = u.id; S = u; S.seen = G.day; if (S.egg) S.active[G.day] = 1;
+  render(); window.scrollTo(0, 0);
+  if (!S.consent) showConsent(); else showNotices();
+}
+function logout(){ MQ.length = 0; closeModal(); closeGuide(); $('#print').innerHTML = ''; $('#toasts').innerHTML = ''; MK = null; DB.session.aid = null; DB.session.role = null; DB.session.uid = null; S = null; render(); window.scrollTo(0, 0); }
+
+/* ===== 처음 들어온 아이: 내 이야기를 담은 알 만들기 ===== */
+const steps = n => `<div class="steps" aria-label="5단계 중 ${n}단계">${[1, 2, 3, 4, 5].map(i => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>`;
+function guessTopic(text){ let best = null, sc = 0; for (const t of TOPICS){ const s = t.words.filter(w => text.includes(w)).length; if (s > sc){ sc = s; best = t.id; } } return best; }
+function variantsFor(){
+  let h = 0; for (const c of S.story) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return [0, 1, 2].map(i => ({ moods:[...S.moods], topic:S.topic, band:BANDS[(h + i * 2) % BANDS.length] }));
+}
+function eggNameProblem(n){
+  const nn = String(n || '').replace(/\s/g, '');
+  if (!nn) return '알 이름을 지어 줘요.';
+  // 내 이름도, 친구 이름도 넣지 않아요 (성을 뺀 이름까지 확인)
+  const hasName = users().some(u => { const me = (u.name || '').replace(/\s/g, ''); return me && (nn.includes(me) || (me.length >= 3 && nn.includes(me.slice(1)))); });
+  if (hasName) return '알 이름에는 사람 이름을 넣지 않아요. 친구들에게 보이는 이름이거든요.';
+  if (users().some(u => u.id !== S.id && u.egg && u.egg.name.replace(/\s/g, '') === nn)) return '다른 친구가 이미 쓰는 이름이에요. 다른 이름을 지어 줘요.';
+  return '';
+}
+const storyOk = () => S.story.trim().length >= 5 && !onlyStarter('story', S.story);
+
+const OV = {
+  intro: () => `
+    <h2 class="title">어떤 이야기를 가진 알을 만나게 될까요?</h2>
+    <p class="lead">요즘 속상했던 일을 담아 나만의 알을 만들어요. 그 알은 내가 직접 따뜻한 말로 품어 줄 거예요.</p>
+    ${eggSVG(MYSTERY, { cls:'hero-egg wobble', label:'아직 비어 있는 알' })}${NEST}
+    <p class="note">친구들에게는 내 이름 대신 알의 이름과 모습만 보여요.</p>
+    <div class="actions"><button class="btn big" onclick="ogo('story')">내 알 만들기</button></div>
+    <button class="link" onclick="logout()">내 코드가 아니에요 · 나가기</button>`,
+
+  story: () => `${steps(1)}
+    <h2 class="q">요즘 떠오르는 속상한 일이 있나요?</h2>
+    <p class="hint">최근에 속상했거나 마음대로 되지 않았던 일을 적어 주세요.</p>
+    ${helperHTML('story', 'story')}
+    <div class="field"><textarea id="story" class="text" maxlength="200" aria-label="나의 사연" placeholder="무슨 일이 있었는지, 그때 기분이 어땠는지 적어 봐요. 예: 이번 주 체육 시간에 줄넘기 2단 뛰기를 못 해서 예선에서 떨어졌어요. 너무 속상했어요."
+      oninput="S.story=this.value;$('#cnt').textContent=this.value.length+'/200';osync()">${esc(S.story)}</textarea><div class="count" id="cnt">${S.story.length}/200</div></div>
+    <p class="note">친구 이름은 쓰지 않아요. 내 이야기는 나와 선생님만 볼 수 있어요. 너무 아프거나 무서운 일은 여기보다 선생님께 직접 이야기해 주세요.</p>
+    <div class="actions"><button class="btn ghost" onclick="ogo('intro')">이전</button><button class="btn" id="next" onclick="toMoods()" ${storyOk() ? '' : 'disabled'}>다음</button></div>`,
+
+  moods: () => `${steps(2)}
+    <h2 class="q">그때 마음은 어땠나요?</h2>
+    <p class="hint">가장 가까운 마음을 두 개까지 골라 주세요. 알의 색이 돼요.</p>
+    <div class="chips">${MOODS.map(m => `<button class="chip" aria-pressed="${S.moods.includes(m.id)}" onclick="toggleMood('${m.id}')"><span class="dot" style="background:${m.base}"></span>${m.label}</button>`).join('')}</div>
+    <div class="actions"><button class="btn ghost" onclick="ogo('story')">이전</button><button class="btn" onclick="ogo('topic')" ${S.moods.length ? '' : 'disabled'}>다음</button></div>`,
+
+  topic: () => `${steps(3)}
+    <h2 class="q">어떤 일과 관련 있나요?</h2>
+    <p class="hint">알 가운데 들어갈 무늬가 돼요.</p>
+    <div class="chips">${TOPICS.map(t => `<button class="chip" aria-pressed="${S.topic === t.id}" onclick="S.topic='${t.id}';render()">
+      <svg width="22" height="22" viewBox="-40 -40 80 80" aria-hidden="true">${emblemSVG(t.emblem, 0, 0, 1, moodOf(S.moods[0]).dark)}</svg>${t.label}${S.topicGuess === t.id ? '<span class="suggest">추천</span>' : ''}</button>`).join('')}</div>
+    <div class="actions"><button class="btn ghost" onclick="ogo('moods')">이전</button><button class="btn" onclick="toEggs()" ${S.topic ? '' : 'disabled'}>다음</button></div>`,
+
+  eggs: () => `${steps(4)}
+    <h2 class="q">마음에 드는 알을 골라 주세요</h2>
+    <p class="hint">내 이야기와 마음으로 만든 알이에요.</p>
+    <div class="eggs">${S.variants.map((v, i) => `<button class="eggpick" aria-pressed="${S.pick === i}" aria-label="알 ${i + 1}" onclick="S.pick=${i};render()">${eggSVG(dz(v))}</button>`).join('')}</div>
+    <div class="field"><label for="ename">알 이름 (친구들에게 보이는 이름이에요)</label>
+      <input id="ename" class="input" maxlength="10" placeholder="예: 몽실알" value="${esc(S.eggName)}" oninput="S.eggName=this.value;osync()">
+      <p class="hint" id="enote" style="margin-top:6px">${esc(S.eggName ? eggNameProblem(S.eggName) : '')}</p></div>
+    <div class="actions"><button class="btn ghost" onclick="ogo('topic')">이전</button><button class="btn" id="next" onclick="ogo('confirm')" ${S.eggName.trim() && !eggNameProblem(S.eggName) ? '' : 'disabled'}>다음</button></div>`,
+
+  confirm: () => `${steps(5)}
+    <h2 class="q">이 알을 품어 줄까요?</h2>
+    <div class="preview">${eggSVG(dz(S.variants[S.pick]))}<div><h3 class="jua" style="font-size:22px">${esc(S.eggName)}</h3>
+      <p class="hint" style="margin-top:4px">${esc(S.story)}</p>
+      <div class="tags">${S.moods.map(id => `<span class="tag">${moodOf(id).label}</span>`).join('')}<span class="tag">${topicOf(S.topic).label}</span></div></div></div>
+    <p class="note">내 이야기는 나와 선생님만 볼 수 있어요. 친구들에게는 알의 모습과 이름만 보여요.</p>
+    <div class="actions"><button class="btn ghost" onclick="ogo('eggs')">이전</button><button class="btn" onclick="makeEgg()">알 품기</button></div>`,
+
+  hatch: () => `<div class="center">
+    ${eggSVG(eggD(), { cls:'hero-egg pop wobble', label:S.egg.name })}${NEST}
+    <h2 class="title" style="margin-top:8px">${esc(jo(S.egg.name, '이', '가'))} 둥지에 자리 잡았어요!</h2>
+    <p class="lead">알 속에는 네 이야기를 품은 친구가 있어요. ${esc(fearOf())} 밖으로 나오기를 망설이고 있대요. 친구에게 해 주듯 따뜻한 말을 건네 봐요. 네가 건넨 말에 어울리는 동물로 태어난대요!</p>
+    <div class="guidecard"><span class="gc-ic" aria-hidden="true">📮</span><div><b class="jua" style="font-size:17px">보호자 앱 가이드가 도착했어요</b>
+      <small>집에서 보호자님과 함께 읽어 보세요. 진행 순서, 도와주실 일, 앱이 모으는 정보를 담았어요.</small></div></div>
+    <div class="actions"><button class="btn sky" onclick="openGuide()">가이드 읽기</button><button class="btn ghost" onclick="printGuide()">인쇄</button></div>
+    <div class="actions" style="width:100%"><button class="btn big" onclick="startRaising()">알 품기 시작!</button></div></div>`,
+};
+function ogo(s){
+  S.screen = s; render(); window.scrollTo(0, 0);
+  const f = document.querySelector('#book input, #book textarea');
+  if (f && matchMedia('(hover:hover)').matches) f.focus();
+}
+function osync(){
+  const b = $('#next'); if (!b) return;
+  if (S.screen === 'eggs'){ const p = S.eggName.trim() ? eggNameProblem(S.eggName) : ''; $('#enote').textContent = p; b.disabled = !S.eggName.trim() || !!p; }
+  else if (S.screen === 'story') b.disabled = !storyOk();
+}
+function toggleMood(id){
+  const i = S.moods.indexOf(id);
+  if (i > -1) S.moods.splice(i, 1); else { if (S.moods.length >= 2) S.moods.shift(); S.moods.push(id); }
+  render();
+}
+function toMoods(){
+  const pl = PLACES.find(p => p.id === (S.ph.story || {}).place);
+  S.topicGuess = guessTopic(S.story) || (pl ? pl.topic : null);
+  if (!S.topic) S.topic = S.topicGuess;
+  ogo('moods');
+}
+function toEggs(){ S.variants = variantsFor(); S.pick = 0; ogo('eggs'); }
+function makeEgg(){
+  if (eggNameProblem(S.eggName)) return ogo('eggs');
+  S.egg = { name:S.eggName.trim(), story:S.story.trim(), design:S.variants[S.pick], day:G.day };
+  S.active[G.day] = 1; ogo('hatch');
+}
+function startRaising(){ S.screen = 'app'; S.tab = 'home'; render(); window.scrollTo(0, 0); toast(`${jo(S.egg.name, '을', '를')} 둥지에 품었어요!`); }
+
+/* ===== 아이 화면: 상단 바 ===== */
+function topHTML(){
+  const pr = prog();
+  return `<div class="top"><div class="mini">${art()}</div>
+    <div class="mid"><div class="nm">${esc(S.egg.name)} · ${stageName(stageIdx())}</div>
+      <div class="lb"><span style="width:${Math.min(100, pr.p * 100)}%"></span><b>${pr.label}</b></div></div>
+    <div class="daypill">${wk()}주차<br>${G.day}일째</div>
+    <button class="gear" onclick="kidMenu()" aria-label="메뉴">☰</button></div>`;
+}
+function kidMenu(){
+  showModal(`<h2 class="m-title">메뉴</h2>
+    <button class="btn big sky" onclick="closeModal();openGuide()">보호자 앱 가이드</button>
+    ${stageIdx() === 3 ? `<button class="btn big butter" onclick="closeModal();grownReveal()">내 ${animalInfo().name} 카드</button>` : ''}
+    <button class="btn big ghost" onclick="logout()">나가기</button>
+    <p class="hint" style="margin-top:12px">다른 친구가 이 기기를 쓸 차례라면 꼭 '나가기'를 눌러 주세요. 15분 동안 아무것도 안 하면 저절로 나가요.</p>`);
+}
+
+/* ===== 둥지 (홈) ===== */
+// 하루 과제는 두 가지. 많이 할수록 호감도가 쌓여요 (처음 3번은 ♥30, 그다음부터 ♥10씩)
+const talkCount = (u = S) => cnt('talk', u) + cnt('story', u);
+const nextLove = (n, lim, base = LOVE.talk) => n < lim ? base : LOVE.more;
+function quests(){
+  const nt = talkCount(), nc = cnt('comment');
+  return [
+    { ic:'💌', t:`알에게 말 걸기 · 오늘 ${nt}번`, d:'응원 한마디나 그 뒤 이야기를 건네요. 많이 건넬수록 호감도가 쌓여요', love:`+${nextLove(nt, LIMIT.talk)}`, done:nt > 0, go:"go('talk','talk')" },
+    { ic:'💬', t:`마음 댓글 남기기 · 오늘 ${nc}개`, d:'친구 글에 공감·위로·응원을 담아 댓글을 남겨요. 많이 남길수록 호감도가 쌓여요', love:`+${nextLove(nc, LIMIT.comment, LOVE.comment)}`, done:nc > 0, go:"go('community')" },
+  ];
+}
+const pipsDone = () => [talkCount(), cnt('comment')].filter(Boolean).length;
+const questBtn = q => `<button class="quest ${q.done ? 'done' : ''}" onclick="${q.go}"><span class="ic">${q.done ? '✔️' : q.ic}</span>
+  <span><span class="t">${q.t}</span><br><span class="d">${esc(q.d)}</span></span><span class="love">${q.love}</span></button>`;
+function idleLine(st){ return st < 2 && cnt('talk') === 0 ? `${fearOf()} 밖에 나가기가 망설여져… 말 걸어 줄래?` : say(pick(CHICK_IDLE[st])); }
+
+function homeHTML(){
+  const st = stageIdx(), pr = prog(), m = mins(), n = pipsDone(), tq = todayQ(), qs = quests();
+  return `
+  <section class="arena">
+    <div class="bubble" id="bubble">${esc(idleLine(st))}</div>
+    <button class="hero" id="hero" onclick="poke()" aria-label="내 친구 쓰다듬기">${art(st)}</button>
+    <h1 class="stage-name sticker">${stageName(st)}</h1>
+    <div class="lb"><span style="width:${Math.min(100, pr.p * 100)}%"></span><b>${pr.label}</b></div>
+    <p class="hint">${pr.left ? `다음 모습까지 ♥ ${pr.left}` : '세상 밖으로 나왔어요!'}</p>
+    <div class="pips" aria-label="오늘 과제 ${n}/2">${[0, 1].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
+    ${st === 3 ? `<button class="btn sm butter" style="margin-top:12px" onclick="grownReveal()">내 ${animalInfo().name} 카드 보기</button>` : ''}
+  </section>
+  <section class="card"><h2 class="sec">오늘의 마음 과제</h2>
+    ${qs.map(questBtn).join('')}
+    <p class="hint" style="margin:2px 0 6px">🤫 숨은 보너스도 있대요. 커뮤니티에서 찾아보세요!</p>
+    <h3 class="qstep"><span>+</span>하고 싶을 때</h3>
+    ${tq ? `<button class="qbanner" onclick="go('community')"><span class="qb-who">🧑‍🏫 선생님의 오늘 질문</span>
+      <span class="qb-text">${esc(tq.text)}</span><span class="qb-go">${isDone('answer') ? '답했어요! 친구들 답 보러 가기' : '답하러 가기'}</span></button>` : ''}
+    <button class="quest" onclick="go('diary')"><span class="ic">🔒</span><span><span class="t">비밀 일기</span><br><span class="d">나만 보는 3줄 일기</span></span><span class="love">선택</span></button>
+    <h3 class="qstep"><span>★</span>이번 주</h3>
+    <button class="quest best" onclick="go('best')"><span class="ic">🏆</span><span><span class="t">주간 마음 베스트</span><br><span class="d">공감을 가장 많이 받은 글과 댓글</span></span><span class="love">+${LOVE.weekly}</span></button>
+  </section>
+  <section class="card"><h2 class="sec">성장 지도</h2>
+    <div class="road">${STAGE_NAMES.map((name, i) => `<div class="${i < st ? '' : i === st ? 'now' : 'lock'}"><div class="th">${art(i)}</div>${i < 2 || animalOf() ? stageName(i) : i === 2 ? '누가 태어날까?' : '어떤 모습일까?'}<br><small>♥ ${m[i]}</small></div>`).join('')}</div>
+    <p class="hint" style="margin-top:10px">${animalOf() ? `${animalInfo().trait} ${animalInfo().name}의 옷과 소품은 네가 건넨 말, 들려준 이야기, 친구 응원, 찾아온 날에 따라 달라져요.` : `알에서 누가 태어날지는 네가 알에게 건넨 말에 달려 있어요. ${ANIMAL_ORDER.map(k => ANIMALS[k].name).join(', ')} 중에서 네 말에 어울리는 친구가 태어나요.`}</p>
+  </section>
+  <section class="card"><h2 class="sec">내 알에 담긴 이야기</h2>
+    <div class="myegg">${eggSVG(eggD(), { label:S.egg.name })}<div><p>${esc(S.egg.story)}</p><p class="hint" style="margin-top:6px">이 이야기는 나와 선생님만 볼 수 있어요.</p></div></div>
+  </section>
+  <section class="card"><h2 class="sec">누구의 알일까요?</h2>
+    <p class="muted">회기를 마칠 때 선생님이 "${esc(jo(S.egg.name, '을', '를'))} 키운 사람은 누구일까요?" 하고 물어볼 거예요. 내 알은 어떻게 할까요? 언제든 바꿀 수 있어요.</p>
+    <div class="row2" style="margin-top:12px">
+      <button class="btn sm ${S.reveal === 'yes' ? 'butter' : 'ghost'}" aria-pressed="${S.reveal === 'yes'}" onclick="setMyReveal('yes')">🙋 공개할래요</button>
+      <button class="btn sm ${S.reveal === 'no' ? 'sky' : 'ghost'}" aria-pressed="${S.reveal === 'no'}" onclick="setMyReveal('no')">🤫 비밀로 할래요</button></div>
+    ${S.reveal ? `<p class="hint" style="margin-top:8px">${S.reveal === 'yes' ? '좋아요! 그때 손을 번쩍 들어 주세요.' : '알겠어요. 끝까지 비밀로 지켜 줄게요.'}</p>` : ''}
+  </section>
+  <section class="card"><h2 class="sec">보호자 앱 가이드</h2>
+    <p class="muted">진행 순서, 집에서 도와주실 일, 앱이 모으는 정보를 담았어요. 보호자님과 함께 읽어 보세요.</p>
+    <div class="row2" style="margin-top:12px"><button class="btn sm sky" onclick="openGuide()">가이드 읽기</button><button class="btn sm ghost" onclick="printGuide()">인쇄</button></div>
+  </section>`;
+}
+function setMyReveal(v){ S.reveal = v; render(); toast(v === 'yes' ? '공개하기로 했어요!' : '끝까지 비밀로 지켜 줄게요'); }
+function poke(){
+  const h = $('#hero'); h.classList.remove('poke'); void h.offsetWidth; h.classList.add('poke');
+  $('#bubble').textContent = say(pick(CHICK_IDLE[stageIdx()]));
+}
+
+/* ===== 알에게 (응원 한마디 · 그 뒤 이야기) ===== */
+function msgHTML(m){
+  if (m.who === 'me') return `<div class="msg me"><div class="bub"><small>${m.kind === 'story' ? '그 뒤 이야기' : '응원 한마디'} · ${when(m.day)}</small>${esc(m.text)}</div></div>`;
+  return `<div class="msg chick"><span class="av">${art(m.stage ?? stageIdx())}</span><div class="bub">${esc(m.text)}</div></div>`;
+}
+function talkTips(){
+  const [a, b] = S.egg.design.moods, list = [...MOOD_TIPS[a], ...(b && b !== a ? MOOD_TIPS[b].slice(0, 1) : []), '넌 충분히 잘하고 있어'];
+  return list.filter((x, i) => list.indexOf(x) === i);
+}
+function talkHTML(){
+  const st = stageIdx(), d = S.egg.design, a = st >= 2 ? animalInfo() : null, who = a ? (st === 2 ? `아기 ${a.name}` : a.name) : '알 속 친구';
+  const thread = S.talks.length ? S.talks.slice(-30).map(msgHTML).join('')
+    : msgHTML({ who:'chick', text:`…나는 ${fearOf()} 밖으로 나가기가 무서워. 나한테 말 걸어 줄래?`, stage:st });
+  const talkMode = S.mode !== 'story';
+  const composer = talkMode
+    ? `<p class="hint">친구에게 해 주듯, ${who}에게 따뜻한 말을 건네 봐요.${st < 2 ? ' 네가 건넨 말에 어울리는 동물이 알에서 태어나요.' : ''}</p>
+      <div class="chips">${talkTips().map(s => `<button class="chip" onclick="chipTalk(this.textContent)">${esc(s)}</button>`).join('')}</div>
+      <div class="compose"><textarea id="tin" class="text" maxlength="80" aria-label="응원 한마디" placeholder="예: 떨려도 끝까지 해낸 건 정말 멋져!" oninput="S.tdraft=this.value">${esc(S.tdraft)}</textarea>
+        <button class="btn" onclick="sendTalk()">보내기</button></div>`
+    : `<p class="hint">그 일 뒤로 해 본 것이나 오늘 하루를 들려주면 ${jo(who, '이', '가')} 용기를 얻어요.</p>
+      <div class="chips">${STORY_PROMPTS.map((s, i) => `<button class="chip" aria-pressed="${S.sp === i}" onclick="S.sp=${i};render()">${s.chip}</button>`).join('')}</div>
+      <div class="compose"><textarea id="sin" class="text" maxlength="120" aria-label="그 뒤 이야기" placeholder="${esc(STORY_PROMPTS[S.sp].ph)}" oninput="S.sdraft=this.value">${esc(S.sdraft)}</textarea>
+        <button class="btn sky" onclick="sendStory()">들려주기</button></div>`;
+  return `
+  <section class="card"><div class="storycard">${art(st)}<div><h2>${esc(S.egg.name)}에 담긴 내 이야기</h2><p>${esc(S.egg.story)}</p>
+    <div class="tags">${d.moods.filter((x, i, a) => a.indexOf(x) === i).map(id => `<span class="tag">${moodOf(id).label}</span>`).join('')}<span class="tag">${topicOf(d.topic).label}</span></div></div></div></section>
+  <section class="card"><h2 class="sec">알과 나눈 이야기</h2><div class="thread" id="thread">${thread}</div></section>
+  <section class="card">
+    <div class="seg" role="tablist">
+      <button role="tab" aria-selected="${talkMode}" class="${talkMode ? 'on' : ''}" onclick="S.mode='talk';render()">💌 응원 한마디</button>
+      <button role="tab" aria-selected="${!talkMode}" class="${talkMode ? '' : 'on'}" onclick="S.mode='story';render()">📖 그 뒤 이야기</button></div>
+    ${composer}
+    <p class="hint" style="margin-top:8px">오늘 ${talkCount()}번 말을 건넸어요. 많이 건넬수록 호감도가 쌓여요 (다음 한마디 ♥ +${nextLove(talkCount(), LIMIT.talk)}).</p>
+    <p class="note">알에게 건넨 말은 마지막 날 나만의 동화책에 담기고, 우리 집 어른께도 전해져요. 선생님도 볼 수 있어요.</p>
+  </section>`;
+}
+function chipTalk(s){ S.tdraft = s; const el = $('#tin'); el.value = s; el.focus(); }
+function sendTalk(){
+  const t = (S.tdraft || '').trim();
+  if (!t) return toast('한마디를 써 줘!', 'warn');
+  if (t.replace(/\s/g, '').length < 3) return toast('조금만 더 길게 말해 줘!', 'warn');
+  if (hasBad(t)) return toast('내 친구가 상처받을 수 있는 말이 있어. 따뜻한 말로 바꿔 볼까?', 'warn');
+  S.tdraft = ''; sayToEgg('talk', t);
+}
+function sendStory(){
+  const t = (S.sdraft || '').trim();
+  if (t.replace(/\s/g, '').length < 5) return toast('조금만 더 들려줘!', 'warn');
+  if (hasBad(t)) return toast('조금 더 다정한 말로 바꿔 볼까?', 'warn');
+  S.sdraft = ''; sayToEgg('story', t);
+}
+// 알에게 건넨 말: 많이 건넬수록 호감도 (처음 3번 ♥30, 그다음부터 ♥10씩). 오늘 이미 한 똑같은 말은 호감도가 오르지 않아요
+function sayToEgg(kind, t){
+  const st = stageIdx(), dup = S.talks.some(x => x.who === 'me' && x.day === G.day && x.text === t), gain = dup ? 0 : nextLove(talkCount(), LIMIT.talk);
+  S.talks.push({ who:'me', kind, text:t, day:G.day }, { who:'chick', text:kind === 'story' ? pick(CHICK_STORY_REPLY) : say(pick(CHICK_REPLY[st])), day:G.day, stage:st });
+  if (gain){ bump(kind); addLove(gain, kind === 'story' ? '그 뒤 이야기' : '응원 한마디'); }
+  else { S.active[G.day] = 1; render(); toast('같은 말은 하루에 한 번만 호감도가 올라요. 다른 말도 건네 볼까?'); }
+}
+
+/* ===== 비밀 일기장 (첫 질문 = 선생님의 오늘 질문) ===== */
+const Q3S = ['다음엔 어떻게 해 보고 싶어?', '오늘 잘 버틴 나에게 한마디!', '내일의 나에게 응원 한마디!', '마음이 편해지는 나만의 방법은?', '나를 칭찬해 줄 점 하나!'];
+function todayQs(){
+  const q = todayQ();
+  return [q ? q.short : '요즘 마음대로 되지 않은 일이 있었어?', '그때 마음이 어땠어?', Q3S[(G.day - 1) % Q3S.length]];
+}
+function facesHTML(cur, fn, small){
+  return `<div class="faces${small ? ' small' : ''}" role="radiogroup" aria-label="얼마나 속상했나요?">${FACES.map(f => `<button class="face ${cur === f.v ? 'on' : ''}" data-v="${f.v}" role="radio" aria-checked="${cur === f.v}" onclick="${fn}(${f.v})">${faceSVG(f.v)}${f.l}</button>`).join('')}</div>`;
+}
+function markFaces(scope, v){
+  document.querySelectorAll(scope + ' .face').forEach(b => { const on = +b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+}
+function diaryHTML(){
+  const today = S.diaries.find(d => d.day === G.day);
+  const past = S.diaries.filter(d => d.day !== G.day).slice().reverse();
+  const pastHTML = past.length ? `<section class="card"><h2 class="sec">지난 일기</h2>${past.map(d => `<div class="past">${faceSVG(d.face)}<div>
+    <small class="muted">${d.day}일째${d.shared ? ' · 오늘의 질문에 나눔' : ''}</small>${d.a.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>`).join('')}</section>` : '';
+  if (today) return `<section class="card notebook entry">
+    <div class="nb-head"><span class="lock">🔒</span><div><h2>오늘 일기 완료!</h2><p class="muted">일기 내용은 나만 볼 수 있어요</p></div></div>
+    ${today.qs.map((q, i) => `<div class="qrow"><span class="qn">${i + 1}</span>${esc(q)}</div><p>${esc(today.a[i])}</p>`).join('')}
+    <div class="qrow" style="align-items:center">${faceSVG(today.face).replace('<svg', '<svg width="34" height="34"')} 오늘 마음: ${FACES[today.face - 1].l}</div>
+    <p class="muted" style="margin:12px 0">${today.shared ? `오늘의 질문에 ${esc(S.egg.name)} 이름으로 나눴어요. 친구들의 마음 댓글을 기다려 봐요!` : '일기장에만 꼭꼭 숨겨 뒀어요.'}</p>
+    ${today.shared ? `<button class="btn big sky" onclick="go('community')">친구들 답 보러 가기</button>` : `<button class="btn big" onclick="shareModal(true)">오늘의 질문에도 나누기</button>`}
+  </section>${pastHTML}`;
+  return `<section class="card notebook">
+    <div class="nb-head"><span class="lock">🔒</span><div><h2>비밀 일기장</h2><p class="muted">하루 3줄, 일기 내용은 나만 볼 수 있어요</p></div></div>
+    ${todayQs().map((q, i) => `<label class="qrow" for="a${i}"><span class="qn">${i + 1}</span>${esc(q)}</label>
+      ${i === 0 ? helperHTML('diary', 'a0', true) : ''}
+      <input id="a${i}" class="input" maxlength="40" placeholder="한 줄로 짧게 써 봐요" value="${esc(S.draft.a[i])}" oninput="S.draft.a[${i}]=this.value;$('#c${i}').textContent=this.value.length+'/40'">
+      <div class="count" id="c${i}">${S.draft.a[i].length}/40</div>`).join('')}
+    <h3 class="qrow">얼마나 마음이 상했었어? 솔직하게 골라 줘</h3>
+    ${facesHTML(S.draft.face, 'pickFace')}
+    <p class="hint" style="margin:-8px 0 14px">고른 표정은 선생님도 볼 수 있어요. 많이 힘들 때 도와주려고요.</p>
+    <button class="btn big" onclick="trySubmitDiary()">일기 제출하기</button>
+  </section>${pastHTML}`;
+}
+function pickFace(v){ S.draft.face = v; markFaces('.notebook', v); }
+function trySubmitDiary(){
+  const e = S.draft.a.findIndex(x => !x.trim());
+  if (e > -1){ toast(`${e + 1}번 질문에 한 줄만 써 줘!`, 'warn'); $('#a' + e).focus(); return; }
+  if (onlyStarter('diary', S.draft.a[0])){ toast('무슨 일이 있었는지 조금만 더 써 줘!', 'warn'); $('#a0').focus(); return; }
+  if (!S.draft.face) return toast('마음 표정을 하나 골라 줘!', 'warn');
+  shareModal(false);
+}
+function shareModal(later){
+  const lines = later ? S.diaries.find(d => d.day === G.day).a : S.draft.a;
+  showModal(`<div class="m-art">${art()}</div>
+    <h2 class="m-title">이번 과제에 대해 커뮤니티에서 함께 이야기해보면 어떨까?</h2>
+    <p class="m-sub">네가 썼다는 건 당연히 비밀이야! 아무도 모르게 할게. 함께 마음을 나누고 응원이 되어주자.</p>
+    <div class="pv"><span class="eggcell">${eggAva(S.id, true)} ${esc(S.egg.name)} 이름으로 오늘의 질문에 올라가요</span>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>
+    <p class="hint" style="margin:-6px 0 14px;text-align:left">친구들에게는 알 이름(${esc(S.egg.name)})만 보여요. 선생님은 너를 도우려고 누가 썼는지 알 수 있어요.</p>
+    <button class="btn big" onclick="finishDiary(true, ${later})">이름 없이 나누기</button>
+    <button class="btn big ghost" onclick="finishDiary(false, ${later})">${later ? '다음에 할래' : '일기장에만 둘래'}</button>`, true);
+}
+function finishDiary(share, later){
+  closeModal();
+  let d = S.diaries.find(x => x.day === G.day);
+  if (!later){
+    d = { day:G.day, qs:todayQs(), a:S.draft.a.map(x => x.trim()), face:S.draft.face, shared:false };
+    S.diaries.push(d); S.done[k('diary')] = 1; S.moodLog.push({ day:G.day, face:d.face, src:'일기' });
+    S.draft = { a:['', '', ''], face:0 }; S.ph.diary = {}; S.active[G.day] = 1;
+  }
+  if (share && d && !d.shared){
+    d.shared = true;
+    const q = todayQ();
+    G.posts.unshift(newPost(S.id, d.a, q ? q.id : null, 'diary'));
+    S.done[k('answer')] = 1;
+  }
+  render(); toast(share ? '이름 없이 나눴어요. 친구들의 마음 댓글을 기다려 봐요!' : '일기장에 꼭꼭 숨겨 뒀어요');
+  if (!later && d.face === 5) setTimeout(crisisModal, 200);
+}
+function crisisModal(){
+  showModal(`<div class="m-art">${faceSVG(5)}</div><h2 class="m-title">오늘 정말 많이 속상했구나</h2>
+    <p class="m-sub">그 마음을 솔직하게 적어 준 너는 정말 용감해. 마음이 계속 무겁다면 부모님이나 선생님처럼 믿을 수 있는 어른께 꼭 이야기해 줘. 누구에게도 말하기 어려울 땐 청소년상담 1388에 전화하거나 문자(#1388)를 보내도 돼.</p>
+    <button class="btn big" onclick="closeModal()">알겠어</button>`);
+}
+
+/* ===== 선생님의 오늘의 질문 ===== */
+const todayQ = () => G.questions.filter(q => q.day === G.day).slice(-1)[0] || null;
+const qById = id => G.questions.find(q => q.id === id);
+const newPost = (uid, lines, qid, src) => ({ id:nid(), uid, lines, day:G.day, qid, src, likes:0, likedBy:[], comments:[], reported:false, hidden:false });
+const visible = p => !p.reported && !p.hidden;
+const findP = id => G.posts.find(p => p.id === id);
+function postQuestion(b){
+  const q = { id:nid(), day:G.day, place:b.place, text:b.text, short:b.short || b.text, ex:b.ex || '' };
+  G.questions.push(q);
+  users().forEach(u => { u.ph.answer = { place:q.place }; u.filter = 'today'; });
+  demoAnswer(q);   // 시연 친구들이 답을 몇 개 올려요
+  return q;
+}
+
+/* ===== 커뮤니티: 질문 카드 → 친구들의 답 → 마음 댓글 (이름 대신 알 이름) ===== */
+function commHTML(){
+  const q = todayQ(), left = LIMIT.like - cnt('like');
+  const live = G.posts.filter(visible);
+  const isToday = p => q ? p.qid === q.id : p.day === G.day;
+  const list = S.filter === 'mine' ? live.filter(p => p.uid === S.id) : S.filter === 'past' ? live.filter(p => !isToday(p)) : live.filter(isToday);
+  const empty = { today:q ? '아직 답한 친구가 없어요. 첫 번째로 답해 볼까요?' : '선생님 질문이 올라오면 친구들의 답이 여기에 모여요.', past:'지난 질문의 답이 아직 없어요.', mine:'아직 쓴 글이 없어요. 오늘의 질문에 답해 봐요!' }[S.filter];
+  return `${q ? questionCard(q, live.filter(p => p.uid === S.id && p.qid === q.id)) : '<section class="card empty"><p>선생님이 오늘의 질문을 준비하고 있어요.</p></section>'}
+  <section class="card"><div class="meters" style="margin-top:0">
+    <div class="meter">오늘 남긴 마음 댓글<br><b class="jua" style="font-size:20px">${cnt('comment')}개</b></div>
+    <div class="meter">오늘 남은 공감<br><span class="hearts">${'💛'.repeat(Math.max(0, left))}${'🤍'.repeat(Math.min(LIMIT.like, cnt('like')))}</span></div></div>
+    <p class="hint" style="margin-top:10px">친구 글에 공감·위로·응원을 담아 댓글을 남길수록 호감도가 쌓여요 (다음 댓글 ♥ +${nextLove(cnt('comment'), LIMIT.comment, LOVE.comment)}).</p></section>
+  <div class="filters">${[['today', '오늘 답'], ['past', '지난 질문'], ['mine', '내 글']].map(([f, l]) => `<button class="${S.filter === f ? 'on' : ''}" onclick="S.filter='${f}';render()">${l}</button>`).join('')}</div>
+  ${list.length ? list.map(p => postHTML(p, S.filter !== 'today')).join('') : `<div class="card empty"><p>${empty}</p></div>`}`;
+}
+function questionCard(q, mine){
+  const answers = G.posts.filter(p => p.qid === q.id && visible(p)), cms = answers.reduce((a, p) => a + p.comments.filter(c => !c.hidden).length, 0);
+  const pl = PLACES.find(p => p.id === q.place);
+  return `<section class="card qcard">
+    <header class="qhead"><span class="ava t" aria-hidden="true">🧑‍🏫</span><span><b class="jua">선생님</b><br><small class="muted">오늘의 질문${pl ? ` · ${pl.icon} ${pl.label}` : ''}</small></span><span class="pin" aria-hidden="true">📌</span></header>
+    <p class="qtext">${esc(q.text)}</p>
+    ${q.ex ? `<p class="qex"><b>선생님 이야기</b>${esc(q.ex)}</p>` : ''}
+    ${mine.length ? '<div class="answered"><b class="jua">답을 올렸어요!</b> 이제 친구들의 답에 마음 댓글을 남겨 봐요.</div>' : `<div class="answer">
+      ${helperHTML('answer', 'ain')}
+      <textarea id="ain" class="text" maxlength="120" aria-label="오늘의 질문에 답하기" placeholder="무슨 일이 있었는지, 그때 기분이 어땠는지 한두 줄로 써 봐요" oninput="S.adraft=this.value">${esc(S.adraft)}</textarea>
+      <p class="flabel">그때 얼마나 속상했어? <small class="muted">고르지 않아도 돼요</small></p>
+      ${facesHTML(S.aface, 'pickAFace', true)}
+      <p class="hint" style="margin:-8px 0 12px">고른 표정은 친구들에게 보이지 않고, 선생님만 볼 수 있어요.</p>
+      <button class="btn big" onclick="sendAnswer()">${esc(S.egg.name)} 이름으로 답하기</button>
+      <p class="hint" style="margin-top:10px">친구들에게는 알 이름만 보이고, 누가 썼는지는 선생님만 알아요. 혼자만 간직하고 싶다면 <button class="inline" onclick="go('diary')">비밀 일기</button>에 써도 돼요.</p></div>`}
+    <p class="qmeta">답한 친구 ${answers.length}명 · 마음 댓글 ${cms}개</p></section>`;
+}
+function pickAFace(v){ S.aface = S.aface === v ? 0 : v; markFaces('.answer', S.aface); }
+function sendAnswer(){
+  const q = todayQ(); if (!q) return;
+  const t = (S.adraft || '').trim();
+  if (t.length < 5 || onlyStarter('answer', t)) return toast('무슨 일이 있었는지 한두 줄만 더 써 줘요!', 'warn');
+  if (hasBad(t)) return toast('조금 더 다정한 말로 바꿔 볼까요?', 'warn');
+  const lines = t.split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 4), face = S.aface;
+  G.posts.unshift(newPost(S.id, lines, q.id, 'answer'));
+  S.adraft = ''; S.aface = 0; S.ph.answer = { place:q.place };
+  if (face) S.moodLog.push({ day:G.day, face, src:'오늘의 질문' });
+  S.done[k('answer')] = 1; S.active[G.day] = 1; render();
+  toast('답을 올렸어요! 친구들이 마음 댓글을 남겨 줄 거예요');
+  if (face === 5) setTimeout(crisisModal, 300);
+}
+const ctag = t => t ? `<span class="ctag ${t}">${CMT[t].icon} ${CMT[t].label}</span>` : '';
+function postHTML(p, showQ){
+  const mine = p.uid === S.id, open = S.open[p.id], q = showQ && p.qid ? qById(p.qid) : null, sel = S.ctype[p.id] || 'empathy';
+  const cmts = p.comments.filter(c => !c.hidden);
+  const box = open ? `<div class="comments">${cmts.length ? cmts.map(c => `<div class="cm">${eggAva(c.uid, true)}<div><b>${c.uid === S.id ? '나' : esc(eggName(c.uid))}</b>${ctag(c.type)}<br>${esc(c.text)}</div>
+      <button class="act sm ${c.likedBy.includes(S.id) ? 'on' : ''}" onclick="likeComment('${p.id}','${c.id}')" aria-label="댓글 공감">💛 ${c.likes}</button></div>`).join('')
+    : `<p class="muted" style="margin-bottom:8px">${mine ? '친구들의 마음 댓글이 도착하면 여기에 보여요.' : '첫 번째 마음 댓글을 남겨 줘요!'}</p>`}
+    ${mine ? '' : `<p class="flabel" style="margin-top:4px">어떤 마음을 전할까요?</p>
+    <div class="ctype" role="radiogroup" aria-label="마음 댓글 종류">${CMT_ORDER.map(t => `<button role="radio" aria-checked="${sel === t}" class="${sel === t ? 'on' : ''}" onclick="S.ctype['${p.id}']='${t}';render()">${CMT[t].icon} ${CMT[t].label}<small>${CMT[t].say}</small></button>`).join('')}</div>
+    <div class="chips">${CMT[sel].tips.map(s => `<button class="chip" onclick="chip('${p.id}',this.textContent)">${s}</button>`).join('')}</div>
+    <div class="cin"><input id="ci-${p.id}" maxlength="60" aria-label="마음 댓글" placeholder="${CMT[sel].ph}" value="${esc(S.cdraft[p.id] || '')}" oninput="S.cdraft['${p.id}']=this.value" onkeydown="if(event.key==='Enter')sendComment('${p.id}')">
+      <button class="btn sm mint" onclick="sendComment('${p.id}')">보내기</button></div>`}</div>` : '';
+  return `<article class="card post ${mine ? 'mine' : ''}"><header>${eggAva(p.uid)}<span>${mine ? `나 (${esc(eggName(p.uid))})` : esc(eggName(p.uid))}</span><span class="when">${when(p.day)}</span></header>
+    ${q ? `<p class="qref">Q. ${esc(q.short)}</p>` : ''}
+    ${p.lines.map(l => `<p class="ln">${esc(l)}</p>`).join('')}
+    <div class="acts"><button class="act ${p.likedBy.includes(S.id) ? 'on' : ''}" onclick="likePost('${p.id}')">💛 공감 ${p.likes}</button>
+      <button class="act" onclick="S.open['${p.id}']=!S.open['${p.id}'];render()" aria-expanded="${!!open}">💬 마음 댓글 ${cmts.length}</button>
+      ${mine ? '' : `<button class="act ghost" onclick="report('${p.id}')">신고</button>`}</div>${box}</article>`;
+}
+function useLike(){
+  if (cnt('like') >= LIMIT.like){ toast('오늘 공감은 다 썼어요! 내일 다시 3번 할 수 있어요', 'warn'); return false; }
+  bump('like'); return true;
+}
+function likePost(id){
+  const p = findP(id);
+  if (p.uid === S.id) return toast('내 글에는 공감할 수 없어요', 'warn');
+  if (p.likedBy.includes(S.id)) return toast('이미 공감한 글이에요', 'warn');
+  if (!useLike()) return;
+  p.likes++; p.likedBy.push(S.id); addLove(LOVE.like, cnt('like') === 1 ? '숨은 보너스 발견! 공감' : '숨은 보너스 공감');
+}
+function likeComment(pid, cid){
+  const c = findP(pid).comments.find(x => x.id === cid);
+  if (c.uid === S.id) return toast('내 댓글에는 공감할 수 없어요', 'warn');
+  if (c.likedBy.includes(S.id)) return toast('이미 공감한 댓글이에요', 'warn');
+  if (!useLike()) return;
+  c.likes++; c.likedBy.push(S.id); addLove(LOVE.like, cnt('like') === 1 ? '숨은 보너스 발견! 공감' : '숨은 보너스 공감');
+}
+function chip(pid, s){ S.cdraft[pid] = s; const el = $('#ci-' + pid); el.value = s; el.focus(); }
+function sendComment(pid){
+  const text = (S.cdraft[pid] || '').trim(), type = S.ctype[pid] || 'empathy';
+  if (!text) return toast('마음 한마디를 써 줘요!', 'warn');
+  if (hasBad(text)) return toast('친구가 상처받을 수 있는 말이 있어요. 따뜻한 말로 바꿔 볼까요?', 'warn');
+  // 많이 남길수록 호감도 (처음 3개 ♥30, 그다음부터 ♥10씩). 같은 글에 똑같은 댓글은 한 번만
+  const p = findP(pid), dup = p.comments.some(c => c.uid === S.id && c.text === text);
+  p.comments.push({ id:nid(), uid:S.id, text, type, likes:0, likedBy:[], day:G.day, hidden:false });
+  S.cdraft[pid] = '';
+  if (dup){ S.active[G.day] = 1; render(); return toast('같은 글에 똑같은 댓글은 호감도가 한 번만 올라요'); }
+  const gain = nextLove(cnt('comment'), LIMIT.comment, LOVE.comment); bump('comment'); addLove(gain, `${CMT[type].label} 댓글`);
+}
+function report(pid){ findP(pid).reported = true; render(); toast('신고했어요. 선생님이 확인할게요.'); }
+
+/* ===== 주간 베스트 ===== */
+function weekItems(w){
+  const live = G.posts.filter(visible);
+  const posts = live.filter(p => wk(p.day) === w).sort((a, b) => b.likes - a.likes || a.day - b.day);
+  const comments = live.flatMap(p => p.comments).filter(c => !c.hidden && wk(c.day) === w).sort((a, b) => b.likes - a.likes || a.day - b.day);
+  return { posts, comments };
+}
+function bestHTML(){
+  const w = wk(), { posts, comments } = weekItems(w), left = 7 - diw();
+  const medal = i => `<span class="medal" style="background:${['#FFEDB5', '#E6ECF4', '#FFE0D2'][i]}">${i + 1}</span>`;
+  const row = (it, i, text) => `<div class="rank">${medal(i)}<div><p>${text}</p><small class="eggcell">${eggAva(it.uid, true)}${it.uid === S.id ? '나<span class="me-tag">내 글</span>' : esc(eggName(it.uid))}</small></div><span>💛 ${it.likes}</span></div>`;
+  return `<section class="card best-hero"><h2 class="sticker">${w}주차 마음 베스트</h2>
+    <p>${G.closed[w] ? '이번 주 발표가 끝났어요! 다음 주를 기다려 줘요.' : left ? `발표까지 ${left}일 남았어요` : '오늘 밤 발표!'}</p>
+    <p style="margin-top:6px">공감을 가장 많이 받은 글과 댓글의 주인공에게 ♥ +${LOVE.weekly}</p></section>
+  <section class="card"><h2 class="sec">가장 공감된 이야기</h2>${posts.slice(0, 3).map((p, i) => row(p, i, esc(p.lines.join(' ')))).join('') || '<p class="muted">아직 이번 주 이야기가 없어요.</p>'}</section>
+  <section class="card"><h2 class="sec">가장 위로가 된 댓글</h2>${comments.slice(0, 3).map((c, i) => row(c, i, `${ctag(c.type)} ${esc(c.text)}`)).join('') || '<p class="muted">첫 마음 댓글의 주인공이 되어 봐요!</p>'}</section>
+  <section class="card"><h2 class="sec">명예의 전당</h2>${G.hall.length ? G.hall.map(h => `<div class="rank"><span class="medal" style="background:var(--peach)">${h.week}주</span><div>
+    ${h.post ? `<p>📖 ${esc(h.post.text)}</p><small>${esc(eggName(h.post.uid))} · 💛 ${h.post.likes}</small>` : ''}
+    ${h.comment ? `<p style="margin-top:6px">💬 ${esc(h.comment.text)}</p><small>${esc(eggName(h.comment.uid))} · 💛 ${h.comment.likes}</small>` : ''}</div><span></span></div>`).join('')
+    : '<p class="muted">1주차가 끝나면 첫 주인공이 이곳에 올라와요.</p>'}</section>`;
+}
+// 한 주를 마감하면 뽑힌 아이에게 호감도를 주고, 아이들이 다음에 들어올 때 발표를 보여 줘요
+function closeWeek(w){
+  if (G.closed[w]) return;
+  G.closed[w] = true;
+  const { posts, comments } = weekItems(w);
+  const tp = posts[0] && posts[0].likes > 0 ? posts[0] : null, tc = comments[0] && comments[0].likes > 0 ? comments[0] : null;
+  G.hall.unshift({ week:w, post:tp && { uid:tp.uid, text:tp.lines.join(' '), likes:tp.likes }, comment:tc && { uid:tc.uid, text:tc.text, likes:tc.likes } });
+  [tp, tc].forEach(it => { const u = it && userOf(it.uid); if (u) u.love += LOVE.weekly; });
+  users().filter(u => u.egg).forEach(u => u.notices.push({ type:'week', week:w }));
+}
+function weekModal(w){
+  const h = G.hall.find(x => x.week === w); if (!h) return;
+  const wins = [h.post && h.post.uid === S.id ? '이야기' : null, h.comment && h.comment.uid === S.id ? '마음 댓글' : null].filter(Boolean);
+  showModal(`<div style="font-size:60px">🏆</div><h2 class="sticker" style="font-size:26px;margin:6px 0 12px">${w}주차 마음 베스트 발표!</h2>
+    ${h.post ? `<div class="pv">📖 ${esc(h.post.text)}<p class="muted">${esc(eggName(h.post.uid))} · 💛 ${h.post.likes}</p></div>` : ''}
+    ${h.comment ? `<div class="pv">💬 ${esc(h.comment.text)}<p class="muted">${esc(eggName(h.comment.uid))} · 💛 ${h.comment.likes}</p></div>` : ''}
+    <p class="m-sub">${wins.length ? `축하해요! 네가 쓴 ${wins.join('과 ')}이 뽑혔어요. ♥ +${LOVE.weekly * wins.length}!` : '이번 주 주인공에게 박수! 다음 주엔 네 따뜻한 말이 뽑힐지도 몰라요.'}</p>
+    <button class="btn big" onclick="closeModal()">박수 짝짝!</button>`);
+}
+function finale(){
+  const mt = metrics(), st = stageIdx(), nm = esc(S.egg.name);
+  showModal(`<div class="m-art big">${art(st)}</div><h2 class="sticker" style="font-size:25px;margin-bottom:8px">마음 히어로즈 여정 완료!</h2>
+    <p class="m-sub">응원 한마디 ${mt.ment}번, 그 뒤 이야기 ${mt.story}번, 공감·마음 댓글 ${mt.love}번, 찾아온 날 ${mt.care}일.
+    ${st === 3 ? `${nm} 속 친구가 네 덕분에 ${ro(stageName(3))} 자랐어요!` : `${nm} 속 친구는 '${stageName(st)}'까지 자랐어요. 남은 이야기는 선생님들이 동화책으로 이어 줄 거예요.`}
+    최종성과회에서 네가 건넨 말이 담긴 동화책으로 만나요!</p>
+    ${st === 3 ? `<button class="btn big" onclick="printCard()">내 ${animalInfo().name} 카드 출력하기</button>` : ''}<button class="btn big ghost" onclick="closeModal()">고마워!</button>`);
+}
+function showNotices(){
+  if (!S || S.screen !== 'app') return;
+  while (S.notices.length){ const n = S.notices.shift(); if (n.type === 'week') weekModal(n.week); else if (n.type === 'finale') finale(); }
+  // 접속하지 않은 사이 자랐다면 (주간 베스트 등) 그 모습을 보여 줘요
+  if (S.egg && stageIdx() > (S.shownStage || 0)) levelUp(stageIdx());
+  save();
+}
+
+/* ===== 시연 친구들 (실제 운영에서는 없어요) ===== */
+function demoAnswer(q){
+  const kids = users().filter(u => u.demo && u.egg).sort(() => Math.random() - .5).slice(0, rnd(2, 3));
+  const pool = [...(BOT_ANSWERS[q.place] || BOT_ANSWERS.class)].sort(() => Math.random() - .5);
+  kids.forEach((u, i) => {
+    if (!pool[i]) return;
+    G.posts.unshift(newPost(u.id, pool[i], q.id, 'answer'));
+    u.done[k('answer')] = 1;
+    u.active[G.day] = 1; u.seen = G.day;
+  });
+}
+function demoTurn(){
+  const today = G.posts.filter(p => visible(p) && p.day === G.day);
+  users().filter(u => u.demo && u.egg).forEach(u => {
+    const others = today.filter(p => p.uid !== u.id).sort(() => Math.random() - .5);
+    others.slice(0, rnd(0, 2)).forEach(p => {
+      const t = pick(CMT_ORDER);
+      p.comments.push({ id:nid(), uid:u.id, text:pick(CMT[t].tips), type:t, likes:0, likedBy:[], day:G.day, hidden:false });
+      u.love += cnt('comment', u) < LIMIT.comment ? LOVE.comment : LOVE.more; bump('comment', u);
+    });
+    others.slice(0, rnd(1, 2)).forEach(p => { if (p.likedBy.includes(u.id) || cnt('like', u) >= LIMIT.like) return; p.likedBy.push(u.id); p.likes++; bump('like', u); u.love += LOVE.like; });
+    for (let i = rnd(0, 2); i > 0; i--){
+      const st = stageIdx(u.love);
+      u.talks.push({ who:'me', kind:'talk', text:pick(MOOD_TIPS[u.egg.design.moods[0]]), day:G.day }, { who:'chick', text:say(pick(CHICK_REPLY[st]), u), day:G.day, stage:st });
+      u.love += cnt('talk', u) < LIMIT.talk ? LOVE.talk : LOVE.more; bump('talk', u);
+    }
+    if (Math.random() < .6) u.moodLog.push({ day:G.day, face:rnd(1, 4), src:'오늘의 질문' });
+    u.active[G.day] = 1; u.seen = G.day;
+  });
+}
+// 하루 넘기기: 운영용은 달력에 맞춰 syncDay가, 시연은 버튼이 불러요
+function stepDay(){
+  const prevW = wk();
+  if (G.day >= G.days){
+    G.finished = true; closeWeek(prevW);
+    users().filter(u => u.egg).forEach(u => u.notices.push({ type:'finale' }));
+    return;
+  }
+  G.day++;
+  if (G.autoQ){ G.qIdx = (G.qIdx + 1) % QBANK.length; postQuestion(QBANK[G.qIdx]); }
+  if (wk() !== prevW) closeWeek(prevW);
+}
+function advanceDay(){
+  if (G.finished) return toast('프로그램이 이미 끝났어요', 'warn');
+  demoTurn(); stepDay(); render();
+  toast(G.finished ? '마지막 날이 지나 프로그램을 마쳤어요' : `${wk()}주차 ${G.day}일째가 되었어요`);
+}
+
+/* ===== 그리기 ===== */
+const VIEWS = { home:homeHTML, talk:talkHTML, diary:diaryHTML, community:commHTML, best:bestHTML };
+function render(){
+  syncDay();
+  const role = DB.session.role, kid = role === 'user' && S, kidApp = kid && S.screen === 'app';
+  $('#adm').hidden = role !== 'admin';
+  $('#onb').hidden = role === 'admin' || !!kidApp;
+  $('#app').hidden = !kidApp; $('#tabs').hidden = !kidApp;
+  // 지금 보이지 않는 화면은 비워 둬요 (다음 사람이 숨은 내용을 볼 수 없게)
+  $('#adm').innerHTML = role === 'admin' ? adminHTML() : '';
+  $('#top').innerHTML = kidApp ? topHTML() : '';
+  $('#view').innerHTML = kidApp ? VIEWS[S.tab]() : '';
+  $('#book').innerHTML = role === 'admin' || kidApp ? '' : kid ? OV[S.screen]() : loginHTML();
+  if (kidApp){
+    document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.t === S.tab; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+    const th = $('#thread'); if (th) th.scrollTop = th.scrollHeight;
+  }
+  save();
+}
+function go(t, mode){ S.tab = t; if (mode) S.mode = mode; render(); window.scrollTo(0, 0); }
+function seed(){
+  G.start = dayNo(); G.days = DEFAULT_DAYS;
+  if (SEED){
+    // 운영용: 미리 발급한 운영진 코드와 아이 코드 (해시와 암호문만 있어요)
+    G.admins = SEED.admins.map(a => ({ ...a }));
+    SEED.kids.forEach(k => { const u = newUser(k.slot, k); DB.users[u.id] = u; });
+    G.qIdx = 0; postQuestion(QBANK[0]); return;
+  }
+  // 시연: 이 기기에서 쓸 열쇠와 코드를 만들어요
+  MK = randHex(32);
+  const ad = kdf(DEMO_ADMIN);
+  G.admins = [{ id:'a1', label:'시연 운영진', hash:idHash(ad), wrap:xorHex(MK, wrapHash(ad)), enc:seal('a1', DEMO_ADMIN) }];
+  // 알을 이미 만든 친구 6명 + 처음 들어올 아이 2명
+  DEMO_KIDS.forEach((d, i) => {
+    const u = newUser(d.name, { demo:true }); setKidCode(u);
+    u.consent = { at:new Date().toISOString(), guardian:'시연 보호자', rel:'어머니', photo:false, ver:'1.0' };
+    u.egg = { name:d.egg, story:d.story, design:{ moods:d.moods, topic:d.topic, band:d.band }, day:1 };
+    u.screen = 'app'; u.seen = 1; DB.users[u.id] = u;
+    // 시연: 두 친구는 이미 동물로 태어났어요. 건넨 말은 그 알의 마음에 맞는 말로 채워요
+    u.love = i === 0 ? mins()[3] + 120 : i === 1 ? mins()[2] + 60 : rnd(0, 120);
+    [...MOOD_TIPS[d.moods[0]], MOOD_TIPS[d.moods[1]][1]].forEach(t => u.talks.push({ who:'me', kind:'talk', text:t, day:1 }, { who:'chick', text:pick(CHICK_REPLY[1]), day:1, stage:1 }));
+    u.shownStage = stageIdx(u.love);
+  });
+  const n1 = newUser('새 아동 1'); n1.hash = idHash(kdf(DEMO_CODE)); n1.enc = seal(n1.id, DEMO_CODE); DB.users[n1.id] = n1;
+  const n2 = newUser('새 아동 2'); setKidCode(n2); DB.users[n2.id] = n2;
+  MK = null;
+  G.qIdx = 0; postQuestion(QBANK[0]); demoTurn();
+}
+
+/* ===== 관리자 페이지 (운영진만, 아이들 화면에는 이름 대신 알 이름만 보여요) ===== */
+const AT = [['overview', '현황'], ['kids', '아동 기록'], ['comm', '커뮤니티'], ['q', '오늘의 질문'], ['codes', '초대코드'], ['reveal', '누구의 알?'], ['set', DEMO ? '설정·시연' : '설정']];
+function adminHTML(){
+  const av = DB.session.av;
+  if (av.tab === 'reveal' && av.big) return `<main class="bigview">${aReveal()}</main>`;
+  const me = G.admins.find(a => a.id === DB.session.aid);
+  return `<header class="ahead"><div class="brand"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="${EGG_PATH}" fill="#FFCDB8"/></svg>마음 히어로즈<span class="atag">${esc(me ? me.label : '관리자')}</span></div>
+    <span class="daypill">${wk()}주차 · ${G.day}/${G.days}일째</span><button class="btn sm ghost" onclick="logout()">나가기</button></header>
+  <nav class="atabs" aria-label="관리자 메뉴">${AT.map(([id, l]) => `<button class="${av.tab === id ? 'on' : ''}" aria-current="${av.tab === id ? 'page' : 'false'}" onclick="atab('${id}')">${l}</button>`).join('')}</nav>
+  <main>${({ overview:aOverview, kids:aKids, comm:aComm, q:aQuestions, codes:aCodes, reveal:aReveal, set:aSettings })[av.tab]()}</main>`;
+}
+function atab(t){ DB.session.av.tab = t; DB.session.av.big = false; render(); window.scrollTo(0, 0); }
+function openKid(id){ DB.session.av.tab = 'kids'; DB.session.av.kid = id; render(); window.scrollTo(0, 0); }
+const fives = u => u.moodLog.filter(x => x.face === 5).length;
+const needsCare = u => { const l = u.moodLog.slice(-1)[0]; return fives(u) >= 2 || !!(l && l.face === 5 && l.day === G.day); };
+const careReason = u => fives(u) >= 2 ? `'엄청 속상해'를 ${fives(u)}번 골랐어요` : `오늘 '엄청 속상해'를 골랐어요`;
+function todayLine(u){
+  if (!u.egg) return '<span class="muted">-</span>';
+  const n = cnt('talk', u) + cnt('story', u);
+  const bits = [n ? `알 ${n}` : '', cnt('comment', u) ? `댓글 ${cnt('comment', u)}` : '', cnt('like', u) ? `💛${cnt('like', u)}` : '', isDone('answer', u) ? '질문 ✔' : '', isDone('diary', u) ? '일기 ✔' : ''].filter(Boolean);
+  return bits.length ? bits.join(' · ') : '<span class="muted">아직</span>';
+}
+function aOverview(){
+  const list = users(), made = list.filter(u => u.egg), q = todayQ();
+  const avg = made.length ? Math.round(made.reduce((a, u) => a + u.love, 0) / made.length) : 0, warn = list.filter(needsCare);
+  return `<section class="acard"><div class="stats">
+      <div><b>${made.length}<small> / ${list.length}명</small></b>알을 품는 아이</div>
+      <div><b>${list.filter(u => u.seen === G.day).length}명</b>오늘 들어온 아이</div>
+      <div><b>${made.filter(u => isDone('answer', u)).length}명</b>오늘의 질문에 답함</div>
+      <div><b>♥ ${avg}</b>평균 호감도</div></div>
+    <p class="muted" style="margin-top:12px">${q ? `오늘의 질문: ${esc(q.text)}` : '아직 오늘의 질문이 없어요. 오늘의 질문 탭에서 올려 주세요.'}</p></section>
+  ${warn.length ? `<section class="acard warn"><h2 class="sec">살펴볼 아이</h2>${warn.map(u => `<button class="arow" onclick="openKid('${u.id}')"><b>${esc(u.name)}</b> · ${u.egg ? esc(u.egg.name) : '알 만들기 전'} · ${careReason(u)}</button>`).join('')}
+    <p class="hint" style="margin-top:8px">센터 선생님과 이야기 나누고 아이에게 안부를 물어 주세요.</p></section>` : ''}
+  <section class="acard"><h2 class="sec">아동별 현황</h2>
+    <div class="tscroll"><table class="atable"><tr><th>이름</th><th>알</th><th>단계 · 호감도</th><th>오늘</th><th>최근 마음</th><th>마지막 접속</th><th>동의</th></tr>
+    ${list.map(u => `<tr class="click" onclick="openKid('${u.id}')"><td><b>${esc(u.name)}</b>${u.demo ? ' <small class="muted">시연</small>' : ''}</td>
+      <td>${u.egg ? `<span class="eggcell">${eggAva(u.id, true)}${esc(u.egg.name)}</span>` : '<span class="muted">알 만들기 전</span>'}</td>
+      <td>${u.egg ? `${stageName(stageIdx(u.love), u)}<br><small class="muted">♥ ${u.love}</small>` : '-'}</td>
+      <td>${todayLine(u)}</td>
+      <td><span class="mlog">${u.moodLog.slice(-3).map(x => faceSVG(x.face)).join('') || '<span class="muted">-</span>'}</span></td>
+      <td>${u.seen ? `${u.seen}일째` : '<span class="muted">아직</span>'}</td><td>${u.consent ? '✔' : '<span class="muted">대기</span>'}</td></tr>`).join('')}</table></div>
+    <p class="hint" style="margin-top:8px">줄을 누르면 그 아이의 사연, 답, 댓글, 알에게 건넨 말을 볼 수 있어요.</p></section>`;
+}
+function aKids(){
+  const list = users(); let id = DB.session.av.kid; if (!userOf(id)) id = list.length ? list[0].id : null;
+  if (!id) return '<section class="acard"><p>아직 등록된 아이가 없어요. 초대코드 탭에서 먼저 등록해 주세요.</p></section>';
+  const u = userOf(id), posts = G.posts.filter(p => p.uid === id), cms = [], talks = u.talks.filter(t => t.who === 'me');
+  G.posts.forEach(p => p.comments.forEach(c => { if (c.uid === id) cms.push({ p, c }); }));
+  const d = u.egg && u.egg.design;
+  return `<section class="acard"><label class="muted" for="kidSel">아이 고르기</label>
+    <select id="kidSel" class="asel" onchange="openKid(this.value)">${list.map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${esc(x.name)}${x.egg ? ` (${esc(x.egg.name)})` : ''}</option>`).join('')}</select></section>
+  <section class="acard kidhead"><div class="kidart">${u.egg ? art(undefined, undefined, u) : eggSVG(MYSTERY, { label:'아직 없는 알' })}</div>
+    <div><h2 class="jua" style="font-size:24px">${esc(u.name)}</h2>
+      <p>${u.egg ? `${esc(u.egg.name)} · ${stageName(stageIdx(u.love), u)} · ♥ ${u.love}` : '아직 알을 만들지 않았어요'}</p>
+      <p class="muted">${u.slot ? esc(u.slot) + ' · ' : ''}${u.consent ? `동의: ${esc(u.consent.guardian)}(${esc(u.consent.rel)}), 사진 ${u.consent.photo ? '동의' : '미동의'}` : '동의 전'}</p>
+      ${u.egg ? `<div class="row2" style="margin-top:10px"><button class="btn sm sky" onclick="parentLetter('${id}')">보호자 전달 내용</button><button class="btn sm butter" onclick="printCard('${id}')">알 카드 인쇄</button></div>` : ''}</div></section>
+  ${u.egg ? `<section class="acard"><h2 class="sec">알에 담은 사연</h2><p class="story">${esc(u.egg.story)}</p>
+    <div class="tags">${d.moods.filter((x, i, a) => a.indexOf(x) === i).map(m => `<span class="tag">${moodOf(m).label}</span>`).join('')}<span class="tag">${topicOf(d.topic).label}</span></div></section>` : ''}
+  ${u.egg ? `<section class="acard"><h2 class="sec">알에서 태어난 동물</h2>${animalOf(u)
+    ? `<p><b>${stageName(3, u)}</b> · 이 말들을 듣고 태어났어요: ${(u.animalWhy || []).map(quote).join(', ') || '-'}</p><p class="story" style="margin-top:8px">${animalStory(u)}</p>`
+    : `<p class="muted">아직 알 속이에요. 지금까지 건넨 말로는 <b>${ANIMALS[animalScore(u).best].name}</b>에 가까워요. 알을 깨고 나올 때(2단계) 정해져요.</p>`}</section>` : ''}
+  <section class="acard"><h2 class="sec">오늘의 질문에 쓴 답 (${posts.length})</h2>${posts.length ? posts.map(p => apost(p, true)).join('') : '<p class="muted">아직 없어요.</p>'}</section>
+  <section class="acard"><h2 class="sec">친구 글에 쓴 마음 댓글 (${cms.length})</h2>${cms.length ? cms.map(({ p, c }) => `<div class="aline ${c.hidden ? 'dim' : ''}"><small class="muted">${c.day}일째 · ${esc(eggName(p.uid))}(${esc((userOf(p.uid) || {}).name || '')})의 글에</small><br>${ctag(c.type)} ${esc(c.text)}${c.hidden ? ' <span class="flag">숨김</span>' : ''}</div>`).join('') : '<p class="muted">아직 없어요.</p>'}</section>
+  <section class="acard"><h2 class="sec">알에게 건넨 말 (${talks.length})</h2>${talks.length ? talks.map(t => `<div class="aline"><small class="muted">${t.day}일째 · ${t.kind === 'story' ? '그 뒤 이야기' : '응원 한마디'}</small><br>${esc(t.text)}</div>`).join('') : '<p class="muted">아직 없어요.</p>'}</section>
+  <section class="acard"><h2 class="sec">마음 표정 기록</h2>${u.moodLog.length ? `<div class="mlog">${u.moodLog.map(x => `<span>${faceSVG(x.face)}${x.day}일 ${x.src}</span>`).join('')}</div>` : '<p class="muted">아직 없어요.</p>'}
+    <p class="hint" style="margin-top:8px">비밀 일기는 ${u.diaries.length}번 썼어요. 내용은 아이와의 약속대로 보여 주지 않아요.</p></section>`;
+}
+function apost(p, withQ){
+  const au = userOf(p.uid), q = qById(p.qid);
+  return `<article class="apost ${visible(p) ? '' : 'dim'}">
+    <header>${eggAva(p.uid, true)}<span><b>${esc(eggName(p.uid))}</b> <span class="realname">${esc(au ? au.name : '')}</span></span><span class="muted" style="margin-left:auto">${p.day}일째</span></header>
+    ${withQ && q ? `<p class="qref">Q. ${esc(q.short)}</p>` : ''}${p.lines.map(l => `<p>${esc(l)}</p>`).join('')}
+    <p class="muted" style="margin-top:6px">💛 ${p.likes} · 💬 ${p.comments.length}${p.src === 'diary' ? ' · 일기에서 나눔' : ''}${p.reported ? ' · <span class="flag">신고됨</span>' : ''}${p.hidden ? ' · <span class="flag">숨김</span>' : ''}</p>
+    ${p.comments.map(c => `<div class="acmt ${c.hidden ? 'dim' : ''}">${eggAva(c.uid, true)}<div><b>${esc(eggName(c.uid))}</b> <span class="realname">${esc((userOf(c.uid) || {}).name || '')}</span> ${ctag(c.type)}<br>${esc(c.text)}</div>
+      <button class="btn sm ghost" onclick="toggleCmt('${p.id}','${c.id}')">${c.hidden ? '다시 보이기' : '숨기기'}</button></div>`).join('')}
+    <button class="btn sm ghost" style="margin-top:10px" onclick="togglePost('${p.id}')">${visible(p) ? '글 숨기기' : '다시 보이기'}</button></article>`;
+}
+function togglePost(id){ const p = findP(id); if (visible(p)) p.hidden = true; else { p.hidden = false; p.reported = false; } render(); }
+function toggleCmt(pid, cid){ const c = findP(pid).comments.find(x => x.id === cid); c.hidden = !c.hidden; render(); }
+function aComm(){
+  const av = DB.session.av, q = todayQ();
+  const list = av.cf === 'all' ? G.posts : av.cf === 'flag' ? G.posts.filter(p => !visible(p) || p.comments.some(c => c.hidden)) : G.posts.filter(p => q && p.qid === q.id);
+  return `<section class="acard"><div class="filters" style="margin:0">${[['today', '오늘 질문'], ['all', '전체'], ['flag', '신고·숨김']].map(([f, l]) => `<button class="${av.cf === f ? 'on' : ''}" onclick="DB.session.av.cf='${f}';render()">${l}</button>`).join('')}</div>
+    <p class="hint" style="margin-top:10px">아이들 화면에는 알 이름만 보여요. 여기서만 누가 썼는지 함께 보여요. 신고된 글은 확인할 때까지 아이들 화면에서 가려져요.</p></section>
+  <section class="acard">${list.length ? list.map(p => apost(p, true)).join('') : '<p class="muted">글이 없어요.</p>'}</section>`;
+}
+function parentLetter(id){
+  const u = userOf(id), mine = u.talks.filter(t => t.who === 'me');
+  showModal(`<div class="admin"><h2 class="m-title">보호자께 전달될 내용</h2>
+    <p class="m-sub">${esc(u.name)} 어린이가 자기 알(${esc(u.egg.name)})에게 건넨 따뜻한 말과 이야기예요.</p>
+    ${mine.length ? mine.map(t => `<div class="pv"><small class="muted">${t.kind === 'story' ? '그 뒤 이야기' : '응원 한마디'} · ${t.day}일째</small><p>${esc(t.text)}</p></div>`).join('') : '<p class="muted">아직 건넨 말이 없어요.</p>'}
+    <button class="btn big ghost" onclick="closeModal()">닫기</button></div>`);
+}
+
+/* ===== 관리자: 오늘의 질문 ===== */
+const placeOf = id => PLACES.find(p => p.id === id) || { icon:'', label:'' };
+const answersOf = qid => G.posts.filter(p => p.qid === qid).length;
+function aQuestions(){
+  const q = todayQ(), used = new Set(G.questions.map(x => x.text));
+  return `<section class="acard"><h2 class="sec">오늘의 질문</h2>
+    ${q ? `<div class="aline"><small class="muted">${G.day}일째 · ${placeOf(q.place).icon} ${placeOf(q.place).label} · 답 ${answersOf(q.id)}개</small><br><b>${esc(q.text)}</b>${q.ex ? `<br><small class="muted">선생님 이야기: ${esc(q.ex)}</small>` : ''}</div>`
+      : '<p class="muted">아직 오늘의 질문이 없어요. 아래에서 올려 주세요.</p>'}
+    <label class="ck" style="margin-top:6px"><input type="checkbox" ${G.autoQ ? 'checked' : ''} onchange="G.autoQ=this.checked;save()"><span>날이 바뀌면 질문 은행의 다음 질문을 저절로 올려요</span></label></section>
+  <section class="acard"><h2 class="sec">새 질문 직접 올리기</h2>
+    <label class="muted" for="qPlace">어디에서 있었던 일을 물어볼까요?</label>
+    <select id="qPlace" class="asel">${PLACES.map(p => `<option value="${p.id}">${p.icon} ${p.label}</option>`).join('')}</select>
+    <label class="muted" for="qText" style="display:block;margin-top:8px">질문</label>
+    <textarea id="qText" class="text" maxlength="100" placeholder="예: 오늘 학원에서 마음대로 안 된 일이 있었나요?"></textarea>
+    <label class="muted" for="qEx" style="display:block;margin-top:8px">선생님 이야기 (선택) · 선생님의 실패 경험을 먼저 들려주면 아이들이 더 쉽게 꺼내요</label>
+    <textarea id="qEx" class="text" maxlength="140" style="min-height:80px" placeholder="예: 선생님은 어릴 때 받아쓰기에서 빵점을 받은 적이 있어요. 그날 집에 가는 길이 정말 길었어요."></textarea>
+    <button class="btn big" style="margin-top:12px" onclick="postCustom()">오늘의 질문으로 올리기</button></section>
+  <section class="acard"><h2 class="sec">질문 은행</h2>${QBANK.map((b, i) => `<div class="aline"><small class="muted">${placeOf(b.place).icon} ${placeOf(b.place).label}</small><br>${esc(b.text)}
+      <div style="margin-top:6px"><button class="btn sm ${used.has(b.text) ? 'ghost' : 'sky'}" onclick="postFromBank(${i})">${used.has(b.text) ? '다시 올리기' : '올리기'}</button></div></div>`).join('')}</section>
+  <section class="acard"><h2 class="sec">지난 질문</h2>${G.questions.slice().reverse().map(x => `<div class="aline"><small class="muted">${x.day}일째 · 답 ${answersOf(x.id)}개</small><br>${esc(x.text)}</div>`).join('') || '<p class="muted">아직 없어요.</p>'}</section>`;
+}
+function postFromBank(i){ G.qIdx = i; postQuestion(QBANK[i]); render(); toast('오늘의 질문을 올렸어요'); }
+function postCustom(){
+  const text = $('#qText').value.trim();
+  if (text.length < 5) return toast('질문을 조금 더 써 주세요', 'warn');
+  postQuestion({ place:$('#qPlace').value, text, short:text, ex:$('#qEx').value.trim() });
+  render(); toast('오늘의 질문을 올렸어요');
+}
+
+/* ===== 관리자: 초대코드 (코드는 운영진이 들어와 있을 때만 풀어서 보여 줘요) ===== */
+const kidLabel = u => u.slot ? (u.name && u.name !== u.slot ? `${u.slot} · ${u.name}` : u.slot) : u.name;
+function aCodes(){
+  const list = users(), show = DB.session.av.showCodes;
+  const cell = x => { const c = unseal(x); return c ? `<code class="code">${show ? esc(c) : '••••••'}</code>` : '<span class="muted">다시 들어오면 보여요</span>'; };
+  return `<section class="acard"><div class="ahead2"><h2 class="sec" style="margin:0">아이 초대코드 (${list.length}명)</h2>
+      <button class="btn sm ${show ? 'butter' : 'ghost'}" onclick="DB.session.av.showCodes=!DB.session.av.showCodes;render()">${show ? '코드 가리기' : '코드 보기'}</button></div>
+    <p class="hint">이름 칸은 운영진만 봐요. 비워 두면 '아동 01'처럼 번호로 보여요. 아이들 화면에는 아이가 지은 알 이름만 보여요.</p>
+    <div class="tscroll"><table class="atable"><tr><th>번호</th><th>이름 (운영진만)</th><th>초대코드</th><th>알</th><th>관리</th></tr>
+    ${list.map(u => `<tr><td class="nowrap">${esc(u.slot || '-')}${u.demo ? ' <small class="muted">시연</small>' : ''}</td>
+      <td><input class="cell-in" maxlength="12" value="${esc(u.slot && u.name === u.slot ? '' : u.name)}" placeholder="${esc(u.slot || '이름')}" aria-label="${esc(u.slot || u.name)} 이름" onchange="renameKid('${u.id}', this)"></td>
+      <td>${cell(u)}</td>
+      <td>${u.egg ? `<span class="eggcell">${eggAva(u.id, true)}${esc(u.egg.name)}</span>` : '<span class="muted">아직</span>'}</td>
+      <td class="nowrap"><button class="btn sm ghost" onclick="askReissue('kid','${u.id}')">새 코드</button> <button class="btn sm ghost" onclick="askRemove('${u.id}')">지우기</button></td></tr>`).join('')}</table></div>
+    <div class="row2" style="margin-top:14px"><button class="btn sky" onclick="printCodes()">코드 쪽지 인쇄</button><button class="btn ghost" onclick="addKid()">아이 한 명 더</button></div>
+    <p class="hint" style="margin-top:8px">쪽지를 잘라 아이에게 한 장씩 나눠 주세요. 코드를 잃어버리면 여기서 다시 보여 주면 되고, 다른 친구가 알게 됐다면 '새 코드'를 눌러요. 기록은 그대로 남아요.</p></section>
+  <section class="acard"><h2 class="sec">운영진 코드 (${G.admins.length}개)</h2>
+    <p class="hint">운영진 코드로 들어오면 이 관리자 페이지가 열려요. 운영진끼리만 나누고, 아이들 앞에서 입력하거나 화면에 띄우지 않도록 조심해 주세요.</p>
+    <div class="tscroll"><table class="atable" style="min-width:520px"><tr><th>이름</th><th>운영진 코드</th><th>관리</th></tr>
+    ${G.admins.map(a => `<tr><td><input class="cell-in" maxlength="12" value="${esc(a.label)}" aria-label="운영진 이름" onchange="renameAdmin('${a.id}', this)">${a.id === DB.session.aid ? ' <small class="muted">지금 나</small>' : ''}</td>
+      <td>${cell(a)}</td>
+      <td class="nowrap"><button class="btn sm ghost" onclick="askReissue('admin','${a.id}')">새 코드</button>${G.admins.length > 1 && a.id !== DB.session.aid ? ` <button class="btn sm ghost" onclick="askRemoveAdmin('${a.id}')">지우기</button>` : ''}</td></tr>`).join('')}</table></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="addAdmin()">운영진 코드 하나 더</button></section>`;
+}
+function renameKid(id, el){
+  const u = userOf(id), v = el.value.trim();
+  if (v && users().some(x => x.id !== id && x.name === v)) { el.value = u.name === u.slot ? '' : u.name; return toast('같은 이름이 있어요. 반이나 성을 붙여 구분해 주세요', 'warn'); }
+  u.name = v || u.slot || u.name; save(); toast('이름을 적었어요. 운영진만 볼 수 있어요');
+}
+function renameAdmin(id, el){ const a = G.admins.find(x => x.id === id), v = el.value.trim(); if (!v){ el.value = a.label; return; } a.label = v; render(); }
+function showCode(title, code, note, kidId){
+  showModal(`<div class="admin"><h2 class="m-title">${esc(title)}</h2><p class="bigcode">${esc(code)}</p><p class="m-sub">${note}</p>
+    ${kidId ? `<button class="btn big sky" onclick="printCodes('${kidId}')">이 아이 쪽지 인쇄</button>` : ''}<button class="btn big ghost" onclick="closeModal()">닫기</button></div>`);
+}
+function addKid(){
+  if (!MK) return toast('코드를 만들려면 운영진 코드로 다시 들어와 주세요', 'warn');
+  const nums = users().map(u => parseInt((u.slot || '').replace(/\D/g, ''), 10) || 0), slot = `아동 ${String(Math.max(0, ...nums) + 1).padStart(2, '0')}`;
+  const u = newUser(slot, { slot }); DB.users[u.id] = u; const code = setKidCode(u);
+  render(); showCode(`${slot} 초대코드`, code, '이름 칸에 아이 이름을 적어 두면 운영진이 알아보기 쉬워요.', u.id);
+}
+function askReissue(kind, id){
+  const x = kind === 'kid' ? userOf(id) : G.admins.find(a => a.id === id), who = kind === 'kid' ? kidLabel(x) : x.label;
+  showModal(`<h2 class="m-title">${esc(who)}의 코드를 새로 만들까요?</h2>
+    <p class="m-sub">지금 코드는 더 이상 쓸 수 없어요.${kind === 'admin' && id === DB.session.aid ? ' 내 코드라서, 새 코드를 꼭 적어 두세요.' : ''} 기록은 그대로 남아요.</p>
+    <button class="btn big" onclick="reissue('${kind}','${id}')">새 코드 만들기</button><button class="btn big ghost" onclick="closeModal()">취소</button>`);
+}
+function reissue(kind, id){
+  closeModal();
+  if (!MK) return toast('코드를 만들려면 운영진 코드로 다시 들어와 주세요', 'warn');
+  if (kind === 'kid'){ const u = userOf(id), code = setKidCode(u); render(); showCode(`${kidLabel(u)} 새 초대코드`, code, '예전 코드는 이제 쓸 수 없어요.', id); }
+  else { const a = G.admins.find(x => x.id === id), code = setAdminCode(a); render(); showCode(`${a.label} 새 운영진 코드`, code, '예전 코드는 이제 쓸 수 없어요. 운영진끼리만 나눠 주세요.'); }
+}
+function addAdmin(){
+  if (!MK) return toast('코드를 만들려면 운영진 코드로 다시 들어와 주세요', 'warn');
+  const a = { id:'a' + nid(), label:`운영진 ${G.admins.length + 1}` }; G.admins.push(a); const code = setAdminCode(a);
+  render(); showCode(`${a.label} 코드`, code, '운영진끼리만 나눠 주세요. 이름 칸에서 이름을 바꿀 수 있어요.');
+}
+function askRemoveAdmin(id){
+  const a = G.admins.find(x => x.id === id);
+  showModal(`<h2 class="m-title">${esc(a.label)}의 코드를 지울까요?</h2><p class="m-sub">이 코드로는 더 이상 들어올 수 없어요.</p>
+    <button class="btn big" onclick="G.admins=G.admins.filter(x=>x.id!=='${id}');closeModal();render();toast('지웠어요')">지우기</button><button class="btn big ghost" onclick="closeModal()">취소</button>`);
+}
+function askRemove(id){
+  const u = userOf(id);
+  showModal(`<h2 class="m-title">${esc(kidLabel(u))} 어린이의 기록을 지울까요?</h2>
+    <p class="m-sub">알, 커뮤니티 글과 댓글, 공감, 일기, 마음 표정이 모두 지워지고 되돌릴 수 없어요. 보호자님이 동의를 거두셨을 때 써 주세요.</p>
+    <button class="btn big" onclick="removeKid('${id}')">모두 지우기</button><button class="btn big ghost" onclick="closeModal()">취소</button>`);
+}
+function removeKid(id){
+  G.posts = G.posts.filter(p => p.uid !== id);
+  G.posts.forEach(p => {
+    p.comments = p.comments.filter(c => c.uid !== id);
+    p.likedBy = p.likedBy.filter(x => x !== id); p.likes = p.likedBy.length;
+    p.comments.forEach(c => { c.likedBy = c.likedBy.filter(x => x !== id); c.likes = c.likedBy.length; });
+  });
+  G.hall.forEach(h => { if (h.post && h.post.uid === id) h.post = null; if (h.comment && h.comment.uid === id) h.comment = null; });
+  delete DB.users[id];
+  if (DB.session.av.kid === id) DB.session.av.kid = null;
+  closeModal(); render(); toast('기록을 모두 지웠어요');
+}
+function printCodes(only){
+  if (!MK) return toast('코드를 보려면 운영진 코드로 다시 들어와 주세요', 'warn');
+  const list = users().filter(u => !only || u.id === only).map(u => ({ u, c:unseal(u) })).filter(x => x.c);
+  $('#print').innerHTML = `<div class="pcodes">${list.map(({ u, c }) => `<div class="pslip"><b>마음 히어로즈 초대코드</b><span class="pc">${esc(c)}</span>
+    <small>${esc(kidLabel(u))}</small><small>다른 친구에게 보여 주지 않아요 · 다 쓰면 '나가기'</small></div>`).join('')}</div>`;
+  doPrint('마음히어로즈_초대코드_쪽지');
+}
+
+/* ===== 관리자: "○○알을 키운 사람은 누구일까요?" ===== */
+function aReveal(){
+  const eggs = users().filter(u => u.egg), av = DB.session.av;
+  if (!eggs.length) return '<section class="acard"><p>아직 알을 만든 아이가 없어요.</p></section>';
+  const i = ((av.rv % eggs.length) + eggs.length) % eggs.length, u = eggs[i], st = stageIdx(u.love), lv = accNow(u), mt = metrics(u);
+  const items = st === 3 ? ACC.filter(a => lv[a.key]).map(a => `${a.icon} ${lv[a.key] > 1 ? '반짝 ' : ''}${a.name}`) : [];
+  const ok = u.reveal === 'yes', no = u.reveal === 'no';
+  const card = `<section class="acard reveal">
+    <p class="rv-count">${i + 1} / ${eggs.length}</p>
+    <div class="rv-art">${art(undefined, undefined, u)}</div>
+    <h2 class="rv-name">${esc(u.egg.name)}</h2>
+    <p class="rv-stage">${stageName(st, u)}${items.length ? ` · ${items.join(' ')}` : ''}</p>
+    <p class="rv-stage">응원 한마디 ${mt.ment}번 · 그 뒤 이야기 ${mt.story}번 · 찾아온 날 ${mt.care}일</p>
+    <p class="rv-q">${esc(jo(u.egg.name, '을', '를'))} 키운 사람은 누구일까요?</p>
+    ${ok && av.shown ? `<p class="rv-who">${esc(u.name)}</p>` : ''}
+    <div class="rv-nav"><button class="btn ghost" onclick="rvGo(-1)" aria-label="이전 알">◀</button>
+      ${ok ? (av.shown ? '<span></span>' : '<button class="btn butter" onclick="DB.session.av.shown=true;render()">주인공 공개!</button>') : '<span></span>'}
+      <button class="btn ghost" onclick="rvGo(1)" aria-label="다음 알">▶</button></div>
+    ${no ? '<p class="rv-note">🤫 주인은 비밀이에요. 그래도 이만큼 자란 알에게 박수!</p>'
+      : ok ? '' : `<p class="rv-note">아직 공개할지 정하지 않았어요. 주인공이 스스로 손을 들면 그때 공개해요.</p><button class="btn sm sky" style="margin-top:8px" onclick="setReveal('${u.id}','yes',true)">주인공이 손을 들었어요</button>`}
+    <button class="btn sm ghost" style="margin-top:14px" onclick="DB.session.av.big=!DB.session.av.big;render();window.scrollTo(0,0)">${av.big ? '작게 보기' : '크게 띄우기 (발표용)'}</button>
+  </section>`;
+  if (av.big) return card;
+  return card + `<section class="acard"><h2 class="sec">모든 알</h2>
+    <div class="eggrid">${eggs.map((x, j) => `<button class="eggtile ${j === i ? 'on' : ''}" onclick="DB.session.av.rv=${j};DB.session.av.shown=false;render()">${art(undefined, undefined, x)}<b>${esc(x.egg.name)}</b>
+      <small>${x.reveal === 'yes' ? '🙋 공개 OK' : x.reveal === 'no' ? '🤫 비밀' : '아직 몰라요'}</small></button>`).join('')}</div>
+    <p class="hint" style="margin-top:10px">아이들 앞에 화면을 띄울 때는 '크게 띄우기'를 눌러 이 카드만 보여 주세요. 주인을 밝히면 그 알 이름으로 쓴 커뮤니티 글도 누가 썼는지 알게 돼요. 그래서 아이가 앱에서 '공개할래요'를 골랐거나 스스로 손을 든 알만 공개해요.</p></section>`;
+}
+function rvGo(d){ DB.session.av.rv += d; DB.session.av.shown = false; render(); }
+function setReveal(id, v, show){ userOf(id).reveal = v; if (show) DB.session.av.shown = true; render(); }
+
+/* ===== 관리자: 설정 · 시연 ===== */
+function aSettings(){
+  const m = mins(), w = wk();
+  const rows = [['과제 ① 알에게 말 걸기 (응원 한마디, 그 뒤 이야기)', `${LOVE.talk} → ${LOVE.more}`, `하루 처음 ${LIMIT.talk}번은 ♥${LOVE.talk}, 그다음부터 끝없이 ♥${LOVE.more}씩 (오늘 한 똑같은 말은 빼요)`],
+    ['과제 ② 마음 댓글 (공감·위로·응원)', `${LOVE.comment} → ${LOVE.more}`, `하루 처음 ${LIMIT.comment}개는 ♥${LOVE.comment}, 그다음부터 끝없이 ♥${LOVE.more}씩 (같은 글에 똑같은 댓글은 빼요)`],
+    ['숨은 보너스: 글·댓글에 💛 공감', LOVE.like, `하루 ${LIMIT.like}번까지`], ['주간 베스트', LOVE.weekly, '한 주에 1번'],
+    ['오늘의 질문 답하기, 비밀 일기', '-', '선택 활동이라 호감도는 없어요']];
+  const before = !DEMO && dayNo() < G.start;
+  return `<section class="acard"><h2 class="sec">진행 날짜</h2>
+    <p>${w}주차 · ${G.day}/${G.days}일째${G.finished ? ' · 프로그램을 마쳤어요' : ''}${before ? ` · 시작까지 ${G.start - dayNo()}일` : ''}</p>
+    ${DEMO ? `<div class="row2" style="margin-top:10px"><button class="btn" onclick="advanceDay()">하루 넘기기 (시연)</button><button class="btn ghost" onclick="closeWeekNow()">이번 주 베스트 발표</button></div>
+    <p class="hint" style="margin-top:8px">하루를 넘기면 질문이 바뀌고, 7일마다 주간 베스트를 발표해요. 시연 친구들도 함께 답하고 댓글을 달아요.</p>`
+    : `<label class="muted" for="startDate" style="display:block;margin-top:10px">시작일 (첫 회기 날)</label>
+    <input id="startDate" type="date" class="asel" style="max-width:240px" value="${isoOf(G.start)}" onchange="setStart(this.value)">
+    <p class="hint">날짜는 이 기기의 달력을 따라 저절로 넘어가요. 하루가 바뀌면 질문이 바뀌고, 7일마다 주간 베스트를 발표해요.</p>
+    <button class="btn ghost" style="margin-top:10px" onclick="closeWeekNow()">이번 주 베스트 지금 발표</button>`}
+    <p class="muted" style="margin-top:12px">운영 기간</p>
+    <div class="row2">${[14, 28].map(n => `<button class="btn sm ${G.days === n ? 'sky' : 'ghost'}" onclick="setDays(${n})">${n / 7}주 (${n}일)</button>`).join('')}</div></section>
+  <section class="acard"><h2 class="sec">호감도와 성장</h2>
+    <div class="tscroll"><table class="atable" style="min-width:0"><tr><th>활동</th><th>호감도</th><th>규칙</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>♥ ${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
+    <p style="margin-top:10px">${STAGE_NAMES.map((n, i) => `${n} ♥ ${m[i]}`).join(' → ')}</p>
+    <p class="hint">꾸준히 참여하면 하루 ♥ ${PACE} 정도 모여서 ${G.days / 7}주 안에 다 자란 동물이 될 수 있게 맞췄어요. 어떤 동물로 태어날지는 아이가 알에게 건넨 말로 정해져요.</p></section>
+  <section class="acard"><h2 class="sec">보호자 앱 가이드</h2><div class="row2"><button class="btn sm sky" onclick="openGuide()">가이드 열기</button><button class="btn sm ghost" onclick="printGuide()">인쇄</button></div></section>
+  <section class="acard"><h2 class="sec">기록 내려받기</h2>
+    <p class="hint">결과 보고서용 기록을 파일(JSON)로 내려받아요. 이름, 초대코드, 보호자 성함은 '아동 01'처럼 바꾸고, 비밀 일기 내용은 빼고 날짜와 마음 표정만 담아요.</p>
+    <button class="btn sky" style="margin-top:10px" onclick="exportJSON()">기록 내려받기</button></section>
+  <section class="acard"><h2 class="sec">처음부터 다시</h2>
+    <p class="hint">이 기기에 저장된 모든 기록을 지우고 ${DEMO ? '시연 데이터로' : '처음 발급한 코드 상태로'} 다시 시작해요.</p>
+    <button class="btn ghost" style="margin-top:10px" onclick="askReset()">모두 지우기</button></section>`;
+}
+function setDays(n){ if (G.day > n) return toast('이미 그 날짜를 지났어요', 'warn'); G.days = n; G.finished = false; render(); toast(`운영 기간을 ${n / 7}주로 정했어요`); }
+function setStart(v){
+  const [y, m, d] = v.split('-').map(Number); if (!y) return;
+  const n = Math.floor(Date.UTC(y, m - 1, d) / 864e5);
+  if (G.day > 1 && dayNo() - n + 1 < G.day) { render(); return toast('이미 지난 날을 되돌릴 수는 없어요. 처음부터 하려면 \'모두 지우기\'를 써 주세요', 'warn'); }
+  G.start = n; render(); toast(`시작일을 ${v}로 정했어요`);
+}
+function closeWeekNow(){
+  if (G.closed[wk()]) return toast('이번 주는 이미 발표했어요', 'warn');
+  closeWeek(wk()); render(); toast('발표했어요. 아이들이 다음에 들어오면 결과를 봐요');
+}
+function exportJSON(){
+  const alias = {}; users().forEach((u, i) => { alias[u.id] = '아동 ' + String(i + 1).padStart(2, '0'); });
+  const by = id => alias[id] || '지워진 아동';
+  const data = {
+    exported:new Date().toISOString(), note:'이름, 초대코드, 보호자 성함, 비밀 일기 내용은 담지 않았어요.',
+    day:G.day, days:G.days,
+    questions:G.questions.map(q => ({ day:q.day, place:q.place, text:q.text, answers:answersOf(q.id) })),
+    kids:users().map(u => ({ id:by(u.id), demo:u.demo, consented:!!u.consent, photoOk:u.consent ? u.consent.photo : null,
+      egg:u.egg ? { name:u.egg.name, story:u.egg.story, moods:u.egg.design.moods, topic:u.egg.design.topic } : null,
+      love:u.love, stage:u.egg ? stageName(stageIdx(u.love), u) : null, animal:u.egg && animalOf(u) ? ANIMALS[u.animal].name : null, animalWhy:u.animalWhy || [], metrics:u.egg ? metrics(u) : null, activeDays:Object.keys(u.active).length,
+      talks:u.talks.filter(t => t.who === 'me').map(t => ({ day:t.day, kind:t.kind, text:t.text })),
+      moodLog:u.moodLog, diaries:u.diaries.map(d => ({ day:d.day, face:d.face, shared:d.shared })), reveal:u.reveal })),
+    posts:G.posts.map(p => ({ day:p.day, question:(qById(p.qid) || {}).text || null, by:by(p.uid), src:p.src, text:p.lines.join(' / '), likes:p.likes, reported:p.reported, hidden:p.hidden,
+      comments:p.comments.map(c => ({ day:c.day, by:by(c.uid), type:c.type, text:c.text, likes:c.likes, hidden:c.hidden })) })),
+    weeklyBest:G.hall.map(h => ({ week:h.week, post:h.post && { by:by(h.post.uid), text:h.post.text, likes:h.post.likes }, comment:h.comment && { by:by(h.comment.uid), text:h.comment.text, likes:h.comment.likes } })),
+  };
+  if (IN_SITE){ saveFile(`maeum-heroes-${G.day}일째.json`, JSON.stringify(data, null, 2)).then(ok => { if (ok) toast('기록을 내려받았어요'); }); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }));
+  a.download = `maeum-heroes-${G.day}일째.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('기록을 내려받았어요');
+}
+function askReset(){
+  showModal(`<h2 class="m-title">모든 기록을 지울까요?</h2><p class="m-sub">아이들의 알, 글, 댓글, 일기가 모두 지워지고 되돌릴 수 없어요.</p>
+    <button class="btn big" onclick="resetAll()">모두 지우기</button><button class="btn big ghost" onclick="closeModal()">취소</button>`);
+}
+function resetAll(){
+  closeModal(); MK = null; DB = freshDB(); G = DB.g; S = null; seed();
+  render(); window.scrollTo(0, 0); toast('처음 상태로 돌아왔어요. 운영진 코드로 다시 들어와 주세요');
+}
+
+/* ===== 시작 ===== */
+function init(){
+  const adm = document.createElement('div'); adm.id = 'adm'; adm.className = 'adm'; adm.hidden = true;
+  document.body.insertBefore(adm, $('#modal'));
+  DB = load();
+  if (DB) G = DB.g; else { DB = freshDB(); G = DB.g; seed(); }
+  // 운영진은 새로 열 때마다 다시 들어와요(열쇠가 메모리에만 있어서). 아이도 15분 넘게 쉬었으면 나가요
+  const s = DB.session;
+  if (s.role === 'admin' || (s.role === 'user' && Date.now() - (s.at || 0) > IDLE_MS)) Object.assign(s, { role:null, uid:null, aid:null });
+  S = s.role === 'user' ? userOf(s.uid) || null : null;
+  if (s.role === 'user' && !S) s.role = null;
+  ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive:true, capture:true }));
+  setInterval(idleCheck, 30000);
+  render();
+  if (S){ if (!S.consent) showConsent(); else showNotices(); }
+  // 이 브라우저가 기록을 저장할 수 있는지 확인해요
+  try { localStorage.setItem('__mh', '1'); localStorage.removeItem('__mh'); } catch (e) { toast('이 브라우저에서는 기록이 저장되지 않아요. 다른 브라우저(크롬, 사파리)로 열어 주세요', 'warn'); }
+}
+
+init();
+</script>
+</body>
+</html>
